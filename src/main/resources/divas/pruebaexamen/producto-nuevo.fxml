@@ -3,7 +3,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="707.0" prefWidth="363.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="707.0" prefWidth="363.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+fx:controller="divas.pruebaexamen.controller.MainController">
    <children>
       <Label layoutX="142.0" layoutY="6.0" text="Producto nuevo" />
       <GridPane layoutX="42.0" layoutY="42.0" prefHeight="152.0" prefWidth="280.0">
@@ -24,11 +25,11 @@
             <Label text="Precio Unitario" GridPane.rowIndex="2" />
             <Label text="Stock" GridPane.rowIndex="3" />
             <Label text="Volumne ml." GridPane.rowIndex="4" />
-            <TextField GridPane.columnIndex="1" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <TextField prefHeight="26.0" prefWidth="149.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <TextField fx:id="textFieldCodigo" GridPane.columnIndex="1" />
+            <TextField fx:id="textFieldNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="textFieldPrecioUnitario" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextField fx:id="textFieldStock" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <TextField fx:id="textFieldVolumen" prefHeight="26.0" prefWidth="149.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
       </GridPane>
       <Pane layoutX="42.0" layoutY="281.0" prefHeight="114.0" prefWidth="280.0">
@@ -46,8 +47,8 @@
                <children>
                   <Label text="Nivel Gasificacion" />
                   <Label text="Sabor" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" />
-                  <TextField prefHeight="24.0" prefWidth="163.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="tfNivelGasificacion" GridPane.columnIndex="1" />
+                  <TextField fx:id="tfSabor" prefHeight="24.0" prefWidth="163.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
             </GridPane>
          </children>
@@ -65,10 +66,10 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Label text="Label" />
-                  <Label text="Label" GridPane.rowIndex="1" />
-                  <TextField GridPane.columnIndex="1" />
-                  <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Tipo de Agua" />
+                  <Label text="Origen" GridPane.rowIndex="1" />
+                  <TextField fx:id="tfTipoAgua" GridPane.columnIndex="1" />
+                  <TextField fx:id="tfOrigen" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
             </GridPane>
          </children>
@@ -87,8 +88,8 @@
                </rowConstraints>
                <children>
                   <Label text="Porcentaje Fruta" />
-                  <TextField prefHeight="26.0" prefWidth="133.0" GridPane.columnIndex="1" />
-                  <CheckBox mnemonicParsing="false" text="Tiene Conservantes" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <TextField fx:id="tfPorcentajeFruta" prefHeight="26.0" prefWidth="133.0" GridPane.columnIndex="1" />
+                  <CheckBox fx:id="chkConservantes" mnemonicParsing="false" text="Tiene Conservantes" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
             </GridPane>
          </children>
@@ -96,6 +97,6 @@
       <Button layoutX="75.0" layoutY="660.0" mnemonicParsing="false" text="Guardar" />
       <Button layoutX="222.0" layoutY="660.0" mnemonicParsing="false" text="Cancelar" />
       <Label layoutX="43.0" layoutY="227.0" text="Tipo Bebida" />
-      <ComboBox layoutX="185.0" layoutY="223.0" prefHeight="26.0" prefWidth="140.0" promptText="Seleccione tipo Bebida" />
+      <ComboBox fx:id="cbTipoBebida" layoutX="185.0" layoutY="223.0" prefHeight="26.0" prefWidth="140.0" promptText="Seleccione tipo Bebida" />
    </children>
 </Pane>

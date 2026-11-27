@@ -36,7 +36,8 @@ public class BebidaCarbonatada extends Producto{
 
     @Override
     public double calcularPrecio() {
-        return 0;
+        double resultado=super.precio_unitario * super.stock;
+        return ((resultado/100)*nivelGasificacion)+resultado;
     }
 
     @Override

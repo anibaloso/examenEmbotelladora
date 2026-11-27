@@ -36,7 +36,9 @@ public class BebidaNatural extends Producto{
 
     @Override
     public double calcularPrecio() {
-        return (super.precio_unitario * super.stock)*porcentajeFfruta;
+
+        double resultado=super.precio_unitario * super.stock;
+        return ((resultado/100)*porcentajeFfruta)+resultado;
     }
 
     @Override

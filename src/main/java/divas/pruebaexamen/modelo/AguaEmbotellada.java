@@ -8,8 +8,8 @@ public class AguaEmbotellada extends Producto{
     public AguaEmbotellada() {
     }
 
-    public AguaEmbotellada(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumenMl, String tipo_agua, String origen) {
-        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumenMl);
+    public AguaEmbotellada(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml, String tipo_agua, String origen) {
+        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumen_ml);
         this.tipo_agua = tipo_agua;
         this.origen = origen;
     }

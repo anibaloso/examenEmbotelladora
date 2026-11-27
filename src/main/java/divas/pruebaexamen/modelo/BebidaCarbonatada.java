@@ -8,8 +8,8 @@ public class BebidaCarbonatada extends Producto{
     public BebidaCarbonatada() {
     }
 
-    public BebidaCarbonatada(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumenMl, double nivelGasificacion, String sabor) {
-        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumenMl);
+    public BebidaCarbonatada(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml, double nivelGasificacion, String sabor) {
+        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumen_ml);
         this.nivelGasificacion = nivelGasificacion;
         this.sabor = sabor;
     }

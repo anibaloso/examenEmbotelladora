@@ -7,18 +7,18 @@ public  abstract class Producto {
     protected String nombre;
     protected double precio_unitario;
     protected int stock;
-    protected int volumenMl;
+    protected int volumen_ml;
 
     public Producto() {
     }
 
-    public Producto(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumenMl) {
+    public Producto(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml) {
         this.codigo = codigo;
         this.tipo_producto=tipo_producto;
         this.nombre = nombre;
         this.precio_unitario = precio_unitario;
         this.stock = stock;
-        this.volumenMl = volumenMl;
+        this.volumen_ml = volumen_ml;
     }
 
     public String getCodigo() {
@@ -61,12 +61,12 @@ public  abstract class Producto {
         this.stock = stock;
     }
 
-    public int getVolumenMl() {
-        return volumenMl;
+    public int getVolumen_ml() {
+        return volumen_ml;
     }
 
-    public void setVolumenMl(int volumenMl) {
-        this.volumenMl = volumenMl;
+    public void setVolumen_ml(int volumenMl) {
+        this.volumen_ml = volumen_ml;
     }
 
     public abstract double calcularPrecio();
@@ -80,7 +80,7 @@ public  abstract class Producto {
                 ", nombre='" + nombre + '\'' +
                 ", precio_unitario=" + precio_unitario +
                 ", stock=" + stock +
-                ", volumenMl=" + volumenMl +
+                ", volumen_ml=" + volumen_ml +
                 '}';
     }
 

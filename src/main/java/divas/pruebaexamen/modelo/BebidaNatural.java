@@ -8,8 +8,8 @@ public class BebidaNatural extends Producto{
     public BebidaNatural() {
     }
 
-    public BebidaNatural(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumenMl, double porcentajeFfruta, boolean contieneConservantes) {
-        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumenMl);
+    public BebidaNatural(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml, double porcentajeFfruta, boolean contieneConservantes) {
+        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumen_ml);
         this.porcentajeFfruta = porcentajeFfruta;
         this.contieneConservantes = contieneConservantes;
     }
@@ -36,7 +36,7 @@ public class BebidaNatural extends Producto{
 
     @Override
     public double calcularPrecio() {
-        return 0;
+        return (super.precio_unitario * super.stock)*porcentajeFfruta;
     }
 
     @Override

@@ -99,7 +99,7 @@ public class ProductoDAO {
             ps.setString(3, producto.getNombre());
             ps.setDouble(4,producto.getPrecio_unitario());
             ps.setInt(5,producto.getStock());
-            ps.setInt(6,producto.getVolumenMl());
+            ps.setInt(6,producto.getVolumen_ml());
             if(producto instanceof BebidaCarbonatada bebidaCarbonatada){
                 ps.setDouble(7,bebidaCarbonatada.getNivelGasificacion());
                 ps.setString(8, bebidaCarbonatada.getSabor());

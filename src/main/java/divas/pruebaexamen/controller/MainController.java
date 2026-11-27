@@ -34,7 +34,7 @@ public class MainController {
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precio_unitario"));
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumen"));
+        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumen_ml"));
         colValorTotal.setCellValueFactory(new PropertyValueFactory<>("valor_total"));
         cargarTabla();
     }

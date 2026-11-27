@@ -3,8 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="707.0" prefWidth="363.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-fx:controller="divas.pruebaexamen.controller.MainController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="707.0" prefWidth="363.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.ProductoNuevoController">
    <children>
       <Label layoutX="142.0" layoutY="6.0" text="Producto nuevo" />
       <GridPane layoutX="42.0" layoutY="42.0" prefHeight="152.0" prefWidth="280.0">
@@ -32,7 +31,7 @@ fx:controller="divas.pruebaexamen.controller.MainController">
             <TextField fx:id="textFieldVolumen" prefHeight="26.0" prefWidth="149.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
       </GridPane>
-      <Pane layoutX="42.0" layoutY="281.0" prefHeight="114.0" prefWidth="280.0">
+      <Pane fx:id="areaCarbonatada" layoutX="42.0" layoutY="281.0" prefHeight="114.0" prefWidth="280.0">
          <children>
             <Label layoutX="84.0" layoutY="6.0" text="Bebida Carbonatada" />
             <GridPane layoutY="32.0" prefHeight="60.0" prefWidth="280.0">
@@ -53,7 +52,7 @@ fx:controller="divas.pruebaexamen.controller.MainController">
             </GridPane>
          </children>
       </Pane>
-      <Pane layoutX="42.0" layoutY="521.0" prefHeight="114.0" prefWidth="280.0">
+      <Pane fx:id="areaAgua" layoutX="42.0" layoutY="521.0" prefHeight="114.0" prefWidth="280.0">
          <children>
             <Label layoutX="90.0" layoutY="6.0" text="Agua Embotellada" />
             <GridPane layoutX="6.0" layoutY="32.0" prefHeight="60.0" prefWidth="280.0">
@@ -74,7 +73,7 @@ fx:controller="divas.pruebaexamen.controller.MainController">
             </GridPane>
          </children>
       </Pane>
-      <Pane layoutX="42.0" layoutY="395.0" prefHeight="114.0" prefWidth="280.0">
+      <Pane fx:id="areaNatural" layoutX="42.0" layoutY="395.0" prefHeight="114.0" prefWidth="280.0">
          <children>
             <Label layoutX="100.0" layoutY="6.0" text="Bebida Natural" />
             <GridPane layoutY="33.0" prefHeight="60.0" prefWidth="280.0">
@@ -94,7 +93,7 @@ fx:controller="divas.pruebaexamen.controller.MainController">
             </GridPane>
          </children>
       </Pane>
-      <Button layoutX="75.0" layoutY="660.0" mnemonicParsing="false" text="Guardar" />
+      <Button layoutX="75.0" layoutY="660.0" mnemonicParsing="false" text="Guardar" onAction="#guardarProducto" />
       <Button layoutX="222.0" layoutY="660.0" mnemonicParsing="false" text="Cancelar" />
       <Label layoutX="43.0" layoutY="227.0" text="Tipo Bebida" />
       <ComboBox fx:id="cbTipoBebida" layoutX="185.0" layoutY="223.0" prefHeight="26.0" prefWidth="140.0" promptText="Seleccione tipo Bebida" />

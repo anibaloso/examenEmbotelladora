@@ -108,11 +108,15 @@ public class ProductoDAO {
                 ps.setObject(11,null);
                 ps.setObject(12,null);
             } else if (producto instanceof BebidaNatural bebidaNatural) {
+                ps.setObject(7,null);
+                ps.setObject(8,null);
                 ps.setDouble(9,bebidaNatural.getPorcentajeFfruta());
                 ps.setBoolean(10,bebidaNatural.isContieneConservantes());
                 ps.setObject(11,null);
                 ps.setObject(12,null);
             } else if (producto instanceof AguaEmbotellada aguaEmbotellada) {
+                ps.setObject(7,null);
+                ps.setObject(8,null);
                 ps.setObject(9,null);
                 ps.setObject(10,null);
                 ps.setString(11,aguaEmbotellada.getTipo_agua());

@@ -86,4 +86,44 @@ public class ProductoDAO {
         return listaProductos;
     }
 
+    public void agregar(Producto producto) throws SQLException {
+        String sql="INSERT INTO producto (codigo,tipo_bebida,nombre,precio_unitario,stock,volumen_ml,nivel_gasificacion,sabor,porcentaje_fruta,contiene_conservantes,tipo_agua,origen)"+
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+
+        try(
+                Connection con = ConexionBD.getConnection();
+                PreparedStatement ps= con.prepareStatement(sql);
+                ){
+            ps.setString(1,producto.getCodigo());
+            ps.setString(2, producto.getTipo_producto());
+            ps.setString(3, producto.getNombre());
+            ps.setDouble(4,producto.getPrecio_unitario());
+            ps.setInt(5,producto.getStock());
+            ps.setInt(6,producto.getVolumenMl());
+            if(producto instanceof BebidaCarbonatada bebidaCarbonatada){
+                ps.setDouble(7,bebidaCarbonatada.getNivelGasificacion());
+                ps.setString(8, bebidaCarbonatada.getSabor());
+                ps.setObject(9,null);
+                ps.setObject(10,null);
+                ps.setObject(11,null);
+                ps.setObject(12,null);
+            } else if (producto instanceof BebidaNatural bebidaNatural) {
+                ps.setDouble(9,bebidaNatural.getPorcentajeFfruta());
+                ps.setBoolean(10,bebidaNatural.isContieneConservantes());
+                ps.setObject(11,null);
+                ps.setObject(12,null);
+            } else if (producto instanceof AguaEmbotellada aguaEmbotellada) {
+                ps.setObject(9,null);
+                ps.setObject(10,null);
+                ps.setString(11,aguaEmbotellada.getTipo_agua());
+                ps.setString(12,aguaEmbotellada.getOrigen());
+            }
+            ps.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
 }

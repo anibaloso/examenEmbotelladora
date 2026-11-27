@@ -8,7 +8,7 @@ public class ConexionBD {
 
     public static final String URL = "jdbc:mysql://localhost:3306/embotelladora";
     public static final String USER = "root";
-    public static final String PASS = "root";
+    public static final String PASS = "";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL,USER,PASS);

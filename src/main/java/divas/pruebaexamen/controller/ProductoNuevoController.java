@@ -1,15 +1,13 @@
 package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.DAO.ProductoDAO;
+import divas.pruebaexamen.DAO.ProductoDuplicadoException;
 import divas.pruebaexamen.modelo.AguaEmbotellada;
 import divas.pruebaexamen.modelo.BebidaCarbonatada;
 import divas.pruebaexamen.modelo.BebidaNatural;
 import divas.pruebaexamen.modelo.Producto;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 
 import java.sql.SQLException;
@@ -48,7 +46,8 @@ public class ProductoNuevoController {
             mostrarAlerta(Alert.AlertType.INFORMATION,"Felicidades","Producto guardado correctamente ");
             limpiar();
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new ProductoDuplicadoException(e.getMessage());
+
         }
     }
 

@@ -46,4 +46,23 @@ public class MenuPrincipalController {
         }
     }
 
+    @FXML
+    private void agregarCliente(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/cliente-nuevo.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Cliente nuevo");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }

@@ -124,8 +124,8 @@ public class ProductoDAO {
             }
             ps.executeUpdate();
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new ProductoDuplicadoException(e.getMessage());
         }
 
     }

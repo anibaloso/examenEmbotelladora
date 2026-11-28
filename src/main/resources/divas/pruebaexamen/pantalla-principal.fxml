@@ -4,8 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="401.0" prefWidth="264.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="476.0" prefWidth="264.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
    <children>
       <GridPane layoutX="5.0" layoutY="13.0" prefHeight="378.0" prefWidth="235.0">
         <columnConstraints>
@@ -25,7 +24,7 @@
         </rowConstraints>
          <children>
             <Button mnemonicParsing="false" onAction="#abrirRegistrarProducto" prefHeight="26.0" prefWidth="220.0" text="Registrar Producto" />
-            <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="220.0" text="Listar Productos" GridPane.rowIndex="1" onAction="#abrirMostrarProducto"/>
+            <Button mnemonicParsing="false" onAction="#abrirMostrarProducto" prefHeight="26.0" prefWidth="220.0" text="Listar Productos" GridPane.rowIndex="1" />
             <Button mnemonicParsing="false" prefWidth="220.0" text="Registrar Produccion" GridPane.rowIndex="2" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="220.0" text="Consultar inventario." GridPane.rowIndex="3" />
             <Button mnemonicParsing="false" prefHeight="26.0" prefWidth="220.0" text="Crear despacho" GridPane.rowIndex="4" />
@@ -39,5 +38,6 @@
             <Insets left="20.0" />
          </padding>
       </GridPane>
+      <Button layoutX="97.0" layoutY="430.0" mnemonicParsing="false" onAction="#agregarCliente" text="Cliente Nuevo" />
    </children>
 </Pane>

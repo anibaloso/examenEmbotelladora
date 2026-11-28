@@ -57,7 +57,8 @@ public class MainController {
     }
 
     private void cargarTabla() {
-            tableViewProductos.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+
+        tableViewProductos.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
 
     }
 

@@ -23,7 +23,7 @@
             <Label text="Nombre" GridPane.rowIndex="1" />
             <Label text="Precio Unitario" GridPane.rowIndex="2" />
             <Label text="Stock" GridPane.rowIndex="3" />
-            <Label text="Volumne ml." GridPane.rowIndex="4" />
+            <Label text="Volumen ml." GridPane.rowIndex="4" />
             <TextField fx:id="textFieldCodigo" GridPane.columnIndex="1" />
             <TextField fx:id="textFieldNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <TextField fx:id="textFieldPrecioUnitario" GridPane.columnIndex="1" GridPane.rowIndex="2" />
@@ -93,8 +93,8 @@
             </GridPane>
          </children>
       </Pane>
-      <Button layoutX="75.0" layoutY="660.0" mnemonicParsing="false" text="Guardar" onAction="#guardarProducto" />
-      <Button layoutX="222.0" layoutY="660.0" mnemonicParsing="false" text="Cancelar" />
+      <Button layoutX="76.0" layoutY="648.0" mnemonicParsing="false" onAction="#guardarProducto" text="Guardar" />
+      <Button layoutX="224.0" layoutY="648.0" mnemonicParsing="false" text="Cancelar" />
       <Label layoutX="43.0" layoutY="227.0" text="Tipo Bebida" />
       <ComboBox fx:id="cbTipoBebida" layoutX="185.0" layoutY="223.0" prefHeight="26.0" prefWidth="140.0" promptText="Seleccione tipo Bebida" />
    </children>

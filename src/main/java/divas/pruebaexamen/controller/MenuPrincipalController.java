@@ -47,6 +47,42 @@ public class MenuPrincipalController {
     }
 
     @FXML
+    private void registrarProduccion(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/registrar-produccion.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Registrar nueva Produccion");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void consultarInventario(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/consultar-inventario.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Cliente nuevo");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
     private void agregarCliente(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -64,5 +100,95 @@ public class MenuPrincipalController {
         }
     }
 
+    @FXML
+    private void crearDespacho(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/crear-despacho.fxml")
+            );
+            Parent root = loader.load();
 
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void agregarProductoDespacho(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
+    private void confirmarDespacho(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/confirmar-despacho.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
+    private void consultarHistorialDespacho(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/historial-despachos.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void consultarDetalleDespacho(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/consultar-despacho.fxml")
+            );
+            Parent root = loader.load();
+
+            Stage nuevaVentana = new Stage();
+            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setScene(new Scene(root));
+            nuevaVentana.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

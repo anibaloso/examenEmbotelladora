@@ -2,11 +2,11 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="508.0" prefWidth="738.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-fx:controller="divas.pruebaexamen.controller.MainController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="508.0" prefWidth="738.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MainController">
    <children>
-      <TableView fx:id="tableViewProductos" layoutY="61.0" prefHeight="371.0" prefWidth="738.0">
+      <TableView fx:id="tableViewProductos" layoutY="76.0" prefHeight="344.0" prefWidth="738.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
             <TableColumn fx:id="colTipoProducto" prefWidth="75.0" text="Tipo Producto" />
@@ -20,6 +20,11 @@ fx:controller="divas.pruebaexamen.controller.MainController">
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <HBox layoutY="-7.0" prefHeight="68.0" prefWidth="738.0" />
+      <Button layoutX="311.0" layoutY="455.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="117.0" text="Cerrar" />
+      <Label layoutX="286.0" layoutY="14.0" text="Listado de Productos">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
    </children>
 </Pane>

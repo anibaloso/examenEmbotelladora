@@ -1,6 +1,8 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.DAO.ClienteDAO;
+import divas.pruebaexamen.exception.ProductoDuplicadoException;
+import java.sql.SQLException;
+import divas.pruebaexamen.repository.ClienteRepository;;
 import divas.pruebaexamen.modelo.Cliente;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,7 +11,7 @@ import javafx.scene.control.TextField;
 
 public class ClienteNuevoController {
 
-    ClienteDAO dao = new ClienteDAO();
+    private final ClienteRepository clienteRepository = new ClienteRepository();
 
     @FXML private TextField tfRut;
     @FXML private TextField tfNombre;
@@ -17,11 +19,17 @@ public class ClienteNuevoController {
     @FXML private TextField tfTelefono;
 
     @FXML
-    private void guardarCliente(){
-        Cliente cliente=agregarCliente();
-        dao.agregarCliente(cliente);
-        limpiar();
-        mostrarAlerta(Alert.AlertType.CONFIRMATION,"Felicidades","Cliente nuevo agregado exitosamente.");
+    private void guardarCliente() {
+        try {
+            Cliente cliente = agregarCliente();
+            clienteRepository.agregarCliente(cliente); // o el nombre que le diste
+            limpiar();
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Felicidades", "Cliente nuevo agregado exitosamente.");
+        } catch (ProductoDuplicadoException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Cliente duplicado", e.getMessage());
+        } catch (SQLException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", "No se pudo guardar el cliente.");
+        }
     }
 
     public Cliente agregarCliente() {

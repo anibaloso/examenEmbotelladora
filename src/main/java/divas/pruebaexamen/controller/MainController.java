@@ -1,6 +1,6 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.DAO.ProductoDAO;
+import divas.pruebaexamen.repository.ProductoRepository;
 import divas.pruebaexamen.modelo.AguaEmbotellada;
 import divas.pruebaexamen.modelo.BebidaCarbonatada;
 import divas.pruebaexamen.modelo.BebidaNatural;
@@ -20,7 +20,7 @@ import javafx.stage.Stage;
 import java.sql.SQLException;
 
 public class MainController {
-    private final ProductoDAO dao = new ProductoDAO();
+    private final ProductoRepository productoRepository = new ProductoRepository();
 
     @FXML private ComboBox<String> cbTipoBebida;
     @FXML private TextField textFieldCodigo;
@@ -59,7 +59,7 @@ public class MainController {
 
     private void cargarTabla() {
 
-        tableViewProductos.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+        tableViewProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
 
     }
 

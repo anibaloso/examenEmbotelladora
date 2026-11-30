@@ -23,7 +23,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" prefWidth="220.0" text="Salir" GridPane.rowIndex="9" />
+            <Button mnemonicParsing="false" onAction="#salir" prefWidth="220.0" text="Salir" GridPane.rowIndex="9" />
             <Button mnemonicParsing="false" onAction="#consultarDetalleDespacho" prefWidth="220.0" text="Consultar detalle de un despacho" GridPane.rowIndex="8" />
             <Button mnemonicParsing="false" onAction="#consultarHistorialDespacho" prefHeight="26.0" prefWidth="220.0" text="Consultar historial de despachos" GridPane.rowIndex="7" />
             <Button mnemonicParsing="false" onAction="#confirmarDespacho" prefHeight="26.0" prefWidth="220.0" text="Confirmar despacho." GridPane.rowIndex="6" />

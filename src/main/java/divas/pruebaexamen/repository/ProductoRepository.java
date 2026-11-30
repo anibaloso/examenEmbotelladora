@@ -169,4 +169,28 @@ public class ProductoRepository {
         }
         return null;
     }
+
+    public boolean registrarProduccion(String nombre,int cantidad){
+        if(nombre==null || nombre.isBlank() ||cantidad<=0){
+            return false;
+        }
+
+        String sql="UPDATE producto SET stock = stock + ? WHERE nombre = ? ";
+
+        try(
+                Connection con = ConexionBD.getConnection();
+                PreparedStatement ps= con.prepareStatement(sql);
+                ){
+
+                ps.setDouble(1,cantidad);
+                ps.setString(2,nombre);
+
+                return ps.executeUpdate()>0;
+
+        }catch (SQLException e){
+            e.printStackTrace();
+            return false;
+        }
+
+    }
 }

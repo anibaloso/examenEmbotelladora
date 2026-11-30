@@ -1,0 +1,144 @@
+package divas.pruebaexamen.controller;
+
+import divas.pruebaexamen.modelo.Despacho;
+import divas.pruebaexamen.modelo.DetalleDespacho;
+import divas.pruebaexamen.modelo.Producto;
+import divas.pruebaexamen.repository.DespachoRepository;
+import divas.pruebaexamen.repository.ProductoRepository;
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.Node;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ConfirmarDespachoController {
+
+    @FXML ComboBox<String> cbBusquedaNumeroDespacho;
+    @FXML TableView<DetalleDespacho> tvConfirmarDespacho;
+    @FXML TableColumn<DetalleDespacho,String> colCodigo;
+    @FXML TableColumn<DetalleDespacho,String> colNombre;
+    @FXML TableColumn<DetalleDespacho,Integer> colCantidad;
+    @FXML TableColumn<DetalleDespacho,Double> colValorTotal;
+
+    ProductoRepository productoRepository= new ProductoRepository();
+    DespachoRepository despachoRepository = new DespachoRepository();
+
+    @FXML
+    public void initialize(){
+//        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+//        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+//        colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
+        // -----------------------------revisar-----------------------------
+        // 1. Código del producto (desde DetalleDespacho -> Producto)
+        colCodigo.setCellValueFactory(cellData -> {
+            DetalleDespacho det = cellData.getValue();
+            String codigo = (det != null && det.getProducto() != null) ? det.getProducto().getCodigo() : "";
+            return new javafx.beans.property.SimpleStringProperty(codigo);
+        });
+
+// 2. Nombre del producto (desde DetalleDespacho -> Producto)
+        colNombre.setCellValueFactory(cellData -> {
+            DetalleDespacho det = cellData.getValue();
+            String nombre = (det != null && det.getProducto() != null) ? det.getProducto().getNombre() : "";
+            return new javafx.beans.property.SimpleStringProperty(nombre);
+        });
+
+// 3. Cantidad del detalle (ajusta getCantidad() si tu getter se llama distinto)
+        colCantidad.setCellValueFactory(cellData -> {
+            DetalleDespacho det = cellData.getValue();
+            Integer cant = (det != null) ? det.getCantidad() : 0;
+            return new javafx.beans.property.SimpleObjectProperty<>(cant);
+        });
+
+// 4. Nueva columna: Valor Total (cantidad * precioUnitario)
+        colValorTotal.setCellValueFactory(cellData -> {
+            DetalleDespacho det = cellData.getValue();
+            double total = 0.0;
+            if (det != null) {
+                total = det.getCantidad() * det.getPrecio(); // o det.getValorTotal() si ya lo calculas en el modelo
+            }
+            return new javafx.beans.property.SimpleObjectProperty<>(total);
+        });
+        // -----------------------------revisar-----------------------------
+
+
+        busquedaNumeroDespacho();
+
+        cbBusquedaNumeroDespacho.getSelectionModel().selectedItemProperty().addListener((observableValue, oldValue, newValue) ->{
+            if(newValue!=null && !newValue.isBlank()){
+                try{
+                        cargarTabla(Integer.parseInt(newValue.trim()));
+                } catch (NumberFormatException e) {
+                    tvConfirmarDespacho.getItems().clear();
+                }
+
+            }else {
+                tvConfirmarDespacho.getItems().clear();
+            }
+        });
+
+        if(!cbBusquedaNumeroDespacho.getItems().isEmpty()){
+            cbBusquedaNumeroDespacho.getSelectionModel().selectFirst();
+        }
+
+    }
+    private void cargarTabla(int numDespacho) {
+        List<DetalleDespacho> detalles = despachoRepository.obtenerPorNumeroDespacho(String.valueOf(numDespacho));
+        tvConfirmarDespacho.setItems(FXCollections.observableArrayList(detalles));
+    }
+//    private void cargarTabla(int numDespacho) {
+//
+//        List<Despacho> listaDespachos= despachoRepository.mostrarTodosDespachos();
+////        List<String> tablaDespachos= new ArrayList<>();
+//        for (Despacho despacho:listaDespachos){
+//            if (despacho.getNumeroDespacho() != null && Integer.parseInt(despacho.getNumeroDespacho().trim()) == numDespacho){
+//
+//                List<DetalleDespacho> detalles = despacho.getDetalles();
+//
+//                if(detalles!=null){
+//                    tvConfirmarDespacho.setItems(FXCollections.observableArrayList(detalles));
+//                }else{
+//                    tvConfirmarDespacho.getItems().clear();
+//                }
+//
+//                return;
+//            }
+//        }
+//        tvConfirmarDespacho.getItems().clear();
+//    }
+
+    @FXML
+    public void confirmarPedido(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void cancelarPedido(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void busquedaNumeroDespacho() {
+        List<Despacho> listaDespachos= despachoRepository.mostrarTodosDespachos();
+        List<String> numDespachos= new ArrayList<>();
+
+        for (Despacho despacho: listaDespachos){
+            if(!despacho.getNumeroDespacho().isBlank()){
+                numDespachos.add(despacho.getNumeroDespacho());
+            }
+        }
+        cbBusquedaNumeroDespacho.setItems(FXCollections.observableArrayList(numDespachos));
+
+    }
+
+    @FXML
+    private void cancelar(ActionEvent event){
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+}

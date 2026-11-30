@@ -3,23 +3,24 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="425.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="425.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.ConfirmarDespachoController">
    <children>
       <Label layoutX="158.0" layoutY="14.0" text="Confirmar Despacho" />
       <Label layoutX="59.0" layoutY="59.0" text="N° Despacho:" />
-      <Label fx:id="lblConfirmarNumDespacho" layoutX="169.0" layoutY="59.0" text="lblConfirmarNumDespacho" />
       <TableView fx:id="tvConfirmarDespacho" layoutX="13.0" layoutY="96.0" prefHeight="191.0" prefWidth="399.0">
         <columns>
-          <TableColumn prefWidth="75.0" text="Codigo" />
-          <TableColumn prefWidth="75.0" text="Nombre" />
-            <TableColumn prefWidth="75.0" text="Cantidad" />
-            <TableColumn prefWidth="75.0" text="Valor Total" />
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
+          <TableColumn fx:id="colNombre" prefWidth="75.0" text="Nombre" />
+            <TableColumn fx:id="colCantidad" prefWidth="75.0" text="Cantidad" />
+            <TableColumn fx:id="colValorTotal" prefWidth="75.0" text="Valor Total" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="69.0" layoutY="324.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Confirmar" />
-      <Button layoutX="259.0" layoutY="324.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="89.0" text="Cancelar" />
+      <Button layoutX="14.0" layoutY="324.0" mnemonicParsing="false" onAction="#confirmarPedido" prefHeight="25.0" prefWidth="117.0" text="Confirmar pedido" />
+      <Button layoutX="154.0" layoutY="324.0" mnemonicParsing="false" onAction="#cancelarPedido" prefHeight="25.0" prefWidth="117.0" text="Cancelar Pedido" />
+      <ComboBox fx:id="cbBusquedaNumeroDespacho" layoutX="158.0" layoutY="55.0" onAction="#busquedaNumeroDespacho" prefWidth="150.0" />
+      <Button layoutX="290.0" layoutY="324.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="108.0" text="Salir" />
    </children>
 </Pane>

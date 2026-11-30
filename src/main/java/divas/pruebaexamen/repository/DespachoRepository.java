@@ -15,6 +15,7 @@ import java.util.Set;
 
 public class DespachoRepository {
     ClienteRepository clienteRepository= new ClienteRepository();
+    ProductoRepository productoRepository= new ProductoRepository();
     List<Despacho> listaDespachos;
     List<DetalleDespacho> listaDetalleDespacho= new ArrayList<>();
 
@@ -103,6 +104,37 @@ public class DespachoRepository {
             }
         }
         return null;
+    }
+
+
+    // -----------------------------revisar-----------------------------
+
+    public List<DetalleDespacho> obtenerPorNumeroDespacho(String numDespacho) {
+        List<DetalleDespacho> lista = new ArrayList<>();
+        // Ajusta los nombres de columnas ("num_despacho", "codigo_producto", "cantidad", etc.) a tu tabla detalle
+        String sql = "SELECT producto_codigo, cantidad, precio_unitario FROM detalle_despacho WHERE despacho_codigo = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, numDespacho);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String codigoProd = rs.getString("producto_codigo");
+                    int cantidad = rs.getInt("cantidad");
+                    double precioUnitario = rs.getDouble("precio_unitario");
+
+                    Producto producto = productoRepository.buscarProductoPorCodigo(codigoProd); // o productoRepository.buscarPorCodigo(codigoProd)
+                    DetalleDespacho detalle = new DetalleDespacho(producto, cantidad, precioUnitario);
+                    lista.add(detalle);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return lista;
     }
 
 }

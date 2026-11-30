@@ -193,4 +193,28 @@ public class ProductoRepository {
         }
 
     }
+    public Producto buscarProductoPorCodigo(String codigo) {
+        if (codigo == null || codigo.isBlank()) {
+            return null;
+        }
+
+        // Cambia "codigo" o el nombre de la tabla si en tu BD se llaman distinto
+        String sql = "SELECT * FROM producto WHERE codigo = ?";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, codigo.trim());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapearProducto(rs); // o construye new Producto(...) aquí mismo
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
 }

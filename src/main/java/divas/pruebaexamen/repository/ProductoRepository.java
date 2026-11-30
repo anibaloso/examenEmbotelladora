@@ -1,11 +1,12 @@
 package divas.pruebaexamen.repository;
 
-import divas.pruebaexamen.DAO.ProductoDuplicadoException;
+import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import divas.pruebaexamen.conexion.ConexionBD;
 import divas.pruebaexamen.modelo.AguaEmbotellada;
 import divas.pruebaexamen.modelo.BebidaCarbonatada;
 import divas.pruebaexamen.modelo.BebidaNatural;
 import divas.pruebaexamen.modelo.Producto;
+import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -80,7 +81,11 @@ public class ProductoRepository {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            throw new ProductoDuplicadoException(e.getMessage());
+            if (e.getErrorCode() == 1062) {
+                throw new ProductoDuplicadoException(
+                        "Ya existe un producto con el código " + producto.getCodigo() + ".", e);
+            }
+            throw e;
         }
 
     }
@@ -170,29 +175,35 @@ public class ProductoRepository {
         return null;
     }
 
-    public boolean registrarProduccion(String nombre,int cantidad){
-        if(nombre==null || nombre.isBlank() ||cantidad<=0){
+
+    public boolean registrarProduccion(String codigo, int cantidad)
+            throws ProductoNoEncontradoException, SQLException {
+
+        if (codigo == null || codigo.isBlank() || cantidad <= 0) {
             return false;
         }
 
-        String sql="UPDATE producto SET stock = stock + ? WHERE nombre = ? ";
+        String sql = "UPDATE producto SET stock = stock + ? WHERE codigo = ?";
 
-        try(
-                Connection con = ConexionBD.getConnection();
-                PreparedStatement ps= con.prepareStatement(sql);
-                ){
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-                ps.setDouble(1,cantidad);
-                ps.setString(2,nombre);
+            ps.setInt(1, cantidad);
+            ps.setString(2, codigo);
 
-                return ps.executeUpdate()>0;
+            int filasActualizadas = ps.executeUpdate();
 
-        }catch (SQLException e){
-            e.printStackTrace();
-            return false;
+            if (filasActualizadas == 0) {
+                throw new ProductoNoEncontradoException(
+                        "No se encontró el producto con código " + codigo + "."
+                );
+            }
+
+            return true;
         }
-
     }
+
+
     public Producto buscarProductoPorCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             return null;

@@ -1,6 +1,7 @@
 package divas.pruebaexamen.DAO;
 
 import divas.pruebaexamen.conexion.ConexionBD;
+import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import divas.pruebaexamen.modelo.Cliente;
 
 import java.sql.Connection;

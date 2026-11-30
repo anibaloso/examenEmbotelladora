@@ -2,6 +2,8 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.exception.ProductoNoEncontradoException;
+import java.sql.SQLException;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -32,8 +34,8 @@ public class CrearProduccionController {
         List<String> productos=new ArrayList<>();
 
         for(Producto producto:listaProductos){
-            if (producto.getNombre()!=null){
-                productos.add(producto.getNombre());
+            if (producto.getCodigo()!=null){
+                productos.add(producto.getCodigo());
             }
         }
         cbCodigoProducto.setItems(FXCollections.observableArrayList(productos));
@@ -61,7 +63,18 @@ public class CrearProduccionController {
             return;
         }
 
-        boolean guardado = productoRepository.registrarProduccion(nomProducto, cantidad);
+        boolean guardado;
+
+        try {
+            guardado = productoRepository.registrarProduccion(nomProducto, cantidad);
+        } catch (ProductoNoEncontradoException e) {
+            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+            return;
+        } catch (SQLException e) {
+            new Alert(Alert.AlertType.ERROR,
+                    "Ocurrió un error al actualizar el stock en la base de datos.").showAndWait();
+            return;
+        }
 
         if (guardado) {
             String mensaje = "Producción registrada para " + nomProducto

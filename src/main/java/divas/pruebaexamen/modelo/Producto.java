@@ -16,9 +16,9 @@ public  abstract class Producto {
         this.codigo = codigo;
         this.tipo_producto=tipo_producto;
         this.nombre = nombre;
-        this.precio_unitario = precio_unitario;
-        this.stock = stock;
-        this.volumen_ml = volumen_ml;
+        setPrecio_unitario(precio_unitario);
+        setStock(stock);
+        setVolumen_ml(volumen_ml);
     }
 
     public String getCodigo() {
@@ -50,6 +50,9 @@ public  abstract class Producto {
     }
 
     public void setPrecio_unitario(double precio_unitario) {
+        if (!Double.isFinite(precio_unitario) || precio_unitario <= 0) {
+            throw new IllegalArgumentException("El precio unitario debe ser mayor que cero.");
+        }
         this.precio_unitario = precio_unitario;
     }
 
@@ -58,6 +61,9 @@ public  abstract class Producto {
     }
 
     public void setStock(int stock) {
+        if (stock < 0) {
+            throw new IllegalArgumentException("El stock inicial debe ser cero o mayor.");
+        }
         this.stock = stock;
     }
 
@@ -66,7 +72,10 @@ public  abstract class Producto {
     }
 
     public void setVolumen_ml(int volumenMl) {
-        this.volumen_ml = volumen_ml;
+        if (volumenMl <= 0) {
+            throw new IllegalArgumentException("El volumen debe ser mayor que cero.");
+        }
+        this.volumen_ml = volumenMl;
     }
 
     public abstract double calcularPrecio();

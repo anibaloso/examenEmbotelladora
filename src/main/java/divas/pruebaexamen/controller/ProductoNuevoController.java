@@ -6,6 +6,7 @@ import divas.pruebaexamen.modelo.AguaEmbotellada;
 import divas.pruebaexamen.modelo.BebidaCarbonatada;
 import divas.pruebaexamen.modelo.BebidaNatural;
 import divas.pruebaexamen.modelo.Producto;
+import divas.pruebaexamen.repository.ProductoRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
@@ -31,18 +32,20 @@ public class ProductoNuevoController {
     @FXML private Pane areaAgua;
 
 
-    ProductoDAO dao= new ProductoDAO();
+    ProductoRepository productoRepository= new ProductoRepository();
+
     @FXML
     private void initialize(){
         cbTipoBebida.getItems().setAll("Carbonatada","Natural","Agua");
         cbTipoBebida.valueProperty().addListener((obs, oldVal,newVal)-> seleccionTipo());
         seleccionTipo();
     }
+
     @FXML
     private void guardarProducto() {
         try{
             Producto producto=registrar();
-            dao.agregar(producto);
+            productoRepository.agregar(producto);
             mostrarAlerta(Alert.AlertType.INFORMATION,"Felicidades","Producto guardado correctamente ");
             limpiar();
         } catch (SQLException e) {
@@ -59,26 +62,23 @@ public class ProductoNuevoController {
         double precioUnitario=Double.parseDouble(textFieldPrecioUnitario.getText());
         int stock= Integer.parseInt(textFieldStock.getText().trim());
         int volumen=Integer.parseInt(textFieldVolumen.getText().trim());
+
         if (tipoBebida.equals("Carbonatada")){
             double nivelGasificacion= Double.parseDouble(tfNivelGasificacion.getText().trim());
             String sabor= tfSabor.getText().trim();
-
             return new BebidaCarbonatada(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,nivelGasificacion,sabor);
 
         } else if (tipoBebida.equals("Natural")) {
             double porcentajeFruta=Double.parseDouble(tfPorcentajeFruta.getText().trim());
             boolean conservantes=chkConservantes.isSelected();
-
             return new BebidaNatural(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,porcentajeFruta,conservantes);
 
         }else{
             String tipoAgua=tfTipoAgua.getText().trim();
             String origen=tfOrigen.getText().trim();
-
             return new AguaEmbotellada(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,tipoAgua,origen);
 
         }
-
 
     }
 

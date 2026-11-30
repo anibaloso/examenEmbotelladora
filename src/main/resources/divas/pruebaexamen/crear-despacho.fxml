@@ -2,9 +2,9 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="433.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="433.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.CrearDespachoController">
    <children>
       <Label layoutX="175.0" layoutY="14.0" text="Crear Despacho" />
       <GridPane layoutX="67.0" layoutY="66.0" prefHeight="237.0" prefWidth="299.0">
@@ -25,11 +25,15 @@ fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
             <Label text="Cliente:" GridPane.rowIndex="2" />
             <Label text="Fecha:" GridPane.rowIndex="1" />
             <Label text="N° Despacho:" />
-            <TextField GridPane.columnIndex="1" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <TextField GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <ComboBox prefHeight="26.0" prefWidth="240.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <ComboBox prefHeight="26.0" prefWidth="217.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <ComboBox fx:id="cbNombreClientes" prefHeight="26.0" prefWidth="240.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Button mnemonicParsing="false" onAction="#agregarProductoDespacho" text="+" GridPane.columnIndex="1" GridPane.rowIndex="3">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Button>
+            <Label fx:id="lblFechaActual" prefHeight="18.0" prefWidth="198.0" text="lblFechaActual" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="lblNumeroDespacho" prefHeight="18.0" prefWidth="271.0" text="lblNumeroDespacho" GridPane.columnIndex="1" />
+            <Label prefHeight="18.0" prefWidth="258.0" text="PENDIENTE" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
       </GridPane>
       <Button layoutX="116.0" layoutY="323.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="84.0" text="Guardar" />

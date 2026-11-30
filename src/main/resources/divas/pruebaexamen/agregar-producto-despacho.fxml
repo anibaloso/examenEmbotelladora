@@ -3,8 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="467.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="467.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.CrearDetalleDespachoController">
    <children>
       <Label layoutX="145.0" layoutY="25.0" text="Agregar Producto a un Despacho" />
       <GridPane layoutX="101.0" layoutY="86.0" prefHeight="154.0" prefWidth="299.0">
@@ -22,8 +21,8 @@ fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
             <Label text="Producto:" GridPane.rowIndex="1" />
             <Label text="Cantidad:" GridPane.rowIndex="2" />
             <TextField fx:id="lblCantidadAgregProdDespacho" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <ComboBox fx:id="cbAgregar" prefHeight="26.0" prefWidth="246.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <ComboBox fx:id="cbAgregarProdDespacho" prefHeight="26.0" prefWidth="246.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cbCodigoProducto" prefHeight="26.0" prefWidth="246.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <ComboBox fx:id="cbNumeroDespachos" prefHeight="26.0" prefWidth="246.0" GridPane.columnIndex="1" />
          </children>
       </GridPane>
       <Button layoutX="119.0" layoutY="280.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="72.0" text="Guardar" />

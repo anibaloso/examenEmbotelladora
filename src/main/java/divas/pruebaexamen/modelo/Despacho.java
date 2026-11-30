@@ -9,17 +9,24 @@ public class Despacho {
     private Date fecha;
     private Cliente cliente;
     private List<DetalleDespacho> detalles;
-    private EstadoDespacho estadoDespacho;
+    private EstadoDespacho tipoEstadoDespacho;
 
     public Despacho() {
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, List<DetalleDespacho> detalles, EstadoDespacho estadoDespacho) {
+    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, List<DetalleDespacho> detalles,TipoEstadoDespacho tipoEstadoDespacho) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
         this.detalles = detalles;
-        this.estadoDespacho = estadoDespacho;
+        this.tipoEstadoDespacho = new EstadoDespacho();
+    }
+
+    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, EstadoDespacho tipoEstadoDespacho) {
+        this.numeroDespacho = numeroDespacho;
+        this.fecha = fecha;
+        this.cliente = cliente;
+        this.tipoEstadoDespacho = tipoEstadoDespacho;
     }
 
     public String getNumeroDespacho() {
@@ -54,12 +61,12 @@ public class Despacho {
         this.detalles = detalles;
     }
 
-    public EstadoDespacho getEstadoDespacho() {
-        return estadoDespacho;
+    public EstadoDespacho getTipoEstadoDespacho() {
+        return tipoEstadoDespacho;
     }
 
-    public void setEstadoDespacho(EstadoDespacho estadoDespacho) {
-        this.estadoDespacho = estadoDespacho;
+    public void setTipoEstadoDespacho(EstadoDespacho tipoEstadoDespacho) {
+        this.tipoEstadoDespacho = tipoEstadoDespacho;
     }
 
     public List<DetalleDespacho> agregarDetalle(Producto producto, int cantidad){
@@ -75,15 +82,16 @@ public class Despacho {
     }
 
     public void confirmarDespacho(){
-        if(this.estadoDespacho!=null ){
-            estadoDespacho.setEstado(TipoEstadoDespacho.CONFIRMADO);
+        if(this.tipoEstadoDespacho!=null ){
+            tipoEstadoDespacho.setEstado(TipoEstadoDespacho.CONFIRMADO);
+//                    setEstado(TipoEstadoDespacho.CONFIRMADO);
         }
 
     }
 
     public void cancelarDespacho(){
-        if(this.estadoDespacho!=null){
-            estadoDespacho.setEstado(TipoEstadoDespacho.CANCELADO);
+        if(this.tipoEstadoDespacho!=null){
+            tipoEstadoDespacho.setEstado(TipoEstadoDespacho.CANCELADO);
         }
     }
 

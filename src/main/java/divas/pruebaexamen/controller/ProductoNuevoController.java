@@ -1,7 +1,6 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.DAO.ProductoDAO;
-import divas.pruebaexamen.DAO.ProductoDuplicadoException;
+import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import divas.pruebaexamen.modelo.AguaEmbotellada;
 import divas.pruebaexamen.modelo.BebidaCarbonatada;
 import divas.pruebaexamen.modelo.BebidaNatural;
@@ -46,13 +45,31 @@ public class ProductoNuevoController {
 
     @FXML
     private void guardarProducto() {
+
+        if (cbTipoBebida.getValue() == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Falta el tipo de bebida",
+                    "Selecciona el tipo de bebida antes de guardar.");
+            return;
+        }
         try{
             Producto producto=registrar();
             productoRepository.agregar(producto);
             mostrarAlerta(Alert.AlertType.INFORMATION,"Felicidades","Producto guardado correctamente ");
             limpiar();
+
+        } catch (NumberFormatException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Formato inválido",
+                    "Completa los campos numéricos. El stock y el volumen deben ser enteros.");
+
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Valor inválido", e.getMessage());
+
+        } catch (ProductoDuplicadoException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Código duplicado", e.getMessage());
+
         } catch (SQLException e) {
-            throw new ProductoDuplicadoException(e.getMessage());
+            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos",
+                    "No se pudo guardar el producto en MySQL.");
 
         }
     }

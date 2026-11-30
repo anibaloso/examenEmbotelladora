@@ -1,6 +1,7 @@
 package divas.pruebaexamen.DAO;
 
 import divas.pruebaexamen.conexion.ConexionBD;
+import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import divas.pruebaexamen.modelo.AguaEmbotellada;
 import divas.pruebaexamen.modelo.BebidaCarbonatada;
 import divas.pruebaexamen.modelo.BebidaNatural;

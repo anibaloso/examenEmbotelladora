@@ -1,4 +1,4 @@
-package divas.pruebaexamen.DAO;
+package divas.pruebaexamen.exception;
 
 public class ProductoDuplicadoException extends RuntimeException {
 

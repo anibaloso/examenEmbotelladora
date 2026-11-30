@@ -9,6 +9,7 @@ import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.scene.control.Alert;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,14 +40,36 @@ public class CrearProduccionController {
     }
 
     @FXML
-    private void agregarProduccion(){
+    private void agregarProduccion() {
+        String nomProducto = cbCodigoProducto.getValue();
 
-        String nomProducto=cbCodigoProducto.getValue();
-        int cantidad=Integer.parseInt(tfCantidadNueva.getText());
+        if (nomProducto == null || nomProducto.isBlank()) {
+            new Alert(Alert.AlertType.WARNING, "Selecciona un producto.").showAndWait();
+            return;
+        }
 
-        if(nomProducto != null && !nomProducto.isBlank() && cantidad>=0 ){
-            productoRepository.registrarProduccion(nomProducto,cantidad);
+        int cantidad;
+        try {
+            cantidad = Integer.parseInt(tfCantidadNueva.getText().trim());
+        } catch (NumberFormatException e) {
+            new Alert(Alert.AlertType.WARNING, "Ingresa una cantidad entera.").showAndWait();
+            return;
+        }
+
+        if (cantidad <= 0) {
+            new Alert(Alert.AlertType.WARNING, "La cantidad debe ser mayor que cero.").showAndWait();
+            return;
+        }
+
+        boolean guardado = productoRepository.registrarProduccion(nomProducto, cantidad);
+
+        if (guardado) {
+            String mensaje = "Producción registrada para " + nomProducto
+                    + ".\nUnidades agregadas: " + cantidad;
+            new Alert(Alert.AlertType.INFORMATION, mensaje).showAndWait();
             limpiar();
+        } else {
+            new Alert(Alert.AlertType.ERROR, "No se pudo registrar la producción.").showAndWait();
         }
     }
 

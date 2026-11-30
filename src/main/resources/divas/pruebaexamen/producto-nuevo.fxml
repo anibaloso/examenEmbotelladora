@@ -94,7 +94,7 @@
          </children>
       </Pane>
       <Button layoutX="76.0" layoutY="648.0" mnemonicParsing="false" onAction="#guardarProducto" text="Guardar" />
-      <Button layoutX="224.0" layoutY="648.0" mnemonicParsing="false" text="Cancelar" />
+      <Button layoutX="224.0" layoutY="648.0" mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
       <Label layoutX="43.0" layoutY="227.0" text="Tipo Bebida" />
       <ComboBox fx:id="cbTipoBebida" layoutX="185.0" layoutY="223.0" prefHeight="26.0" prefWidth="140.0" promptText="Seleccione tipo Bebida" />
    </children>

@@ -20,6 +20,6 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="165.0" layoutY="337.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="120.0" text="Cerrar" />
+      <Button layoutX="165.0" layoutY="337.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="120.0" text="Cancelar" />
    </children>
 </Pane>

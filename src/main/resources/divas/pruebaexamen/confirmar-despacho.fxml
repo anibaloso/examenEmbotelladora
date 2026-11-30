@@ -3,9 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="425.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="425.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
    <children>
       <Label layoutX="158.0" layoutY="14.0" text="Confirmar Despacho" />
       <Label layoutX="59.0" layoutY="59.0" text="N° Despacho:" />
@@ -22,6 +20,6 @@ fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
          </columnResizePolicy>
       </TableView>
       <Button layoutX="69.0" layoutY="324.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Confirmar" />
-      <Button layoutX="259.0" layoutY="324.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="89.0" text="Cancelar" />
+      <Button layoutX="259.0" layoutY="324.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="89.0" text="Cancelar" />
    </children>
 </Pane>

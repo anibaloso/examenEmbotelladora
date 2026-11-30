@@ -26,6 +26,6 @@
          </children>
       </GridPane>
       <Button layoutX="119.0" layoutY="280.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="72.0" text="Guardar" />
-      <Button layoutX="284.0" layoutY="280.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="72.0" text="Cancelar" />
+      <Button layoutX="284.0" layoutY="280.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="72.0" text="Cancelar" />
    </children>
 </Pane>

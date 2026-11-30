@@ -20,7 +20,7 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="311.0" layoutY="455.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="117.0" text="Cerrar" />
+      <Button layoutX="311.0" layoutY="455.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="117.0" text="Cancelar" />
       <Label layoutX="286.0" layoutY="14.0" text="Listado de Productos">
          <font>
             <Font size="18.0" />

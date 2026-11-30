@@ -16,7 +16,7 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="211.0" layoutY="338.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="110.0" text="Cerrar" />
+      <Button layoutX="211.0" layoutY="338.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="26.0" prefWidth="110.0" text="Cancelar" />
       <Label layoutX="214.0" layoutY="14.0" text="Historial Despachos" />
    </children>
 </AnchorPane>

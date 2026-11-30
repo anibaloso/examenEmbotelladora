@@ -1,6 +1,7 @@
 package divas.pruebaexamen.repository;
 
 import divas.pruebaexamen.conexion.ConexionBD;
+import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import divas.pruebaexamen.modelo.Cliente;
 
 import java.sql.Connection;
@@ -33,6 +34,28 @@ public class ClienteRepository {
         }
 
         return listaClientes;
+    }
+
+    public void agregarCliente(Cliente cliente) throws SQLException {
+        String sql = "INSERT INTO cliente (rut,nombre,direccion,telefono) VALUES (?,?,?,?)";
+
+        try (
+                Connection con = ConexionBD.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+        ) {
+            ps.setString(1, cliente.getRut());
+            ps.setString(2, cliente.getNombre());
+            ps.setString(3, cliente.getDireccion());
+            ps.setString(4, cliente.getTelefono());
+
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new ProductoDuplicadoException(
+                        "Ya existe un cliente con el RUT " + cliente.getRut() + ".", e);
+            }
+            throw e;
+        }
     }
 
     private Cliente mapearCliente(ResultSet rs) throws SQLException {

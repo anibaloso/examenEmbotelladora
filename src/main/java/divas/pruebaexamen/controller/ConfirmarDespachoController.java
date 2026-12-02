@@ -18,7 +18,10 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +34,7 @@ public class ConfirmarDespachoController {
     @FXML TableColumn<DetalleDespacho,String> colNombre;
     @FXML TableColumn<DetalleDespacho,Integer> colCantidad;
     @FXML TableColumn<DetalleDespacho,Double> colValorTotal;
+    @FXML private Label lblTotales;
 
     ProductoRepository productoRepository= new ProductoRepository();
     DespachoRepository despachoRepository = new DespachoRepository();
@@ -67,7 +71,7 @@ public class ConfirmarDespachoController {
             DetalleDespacho det = cellData.getValue();
             double total = 0.0;
             if (det != null) {
-                total = det.getCantidad() * det.getPrecio(); // o det.getValorTotal() si ya lo calculas en el modelo
+                total = det.calcularSubtotal();
             }
             return new javafx.beans.property.SimpleObjectProperty<>(total);
         });
@@ -82,10 +86,12 @@ public class ConfirmarDespachoController {
                         cargarTabla(Integer.parseInt(newValue.trim()));
                 } catch (NumberFormatException e) {
                     tvConfirmarDespacho.getItems().clear();
+                    lblTotales.setText("");
                 }
 
             }else {
                 tvConfirmarDespacho.getItems().clear();
+                lblTotales.setText("");
             }
         });
 
@@ -94,9 +100,24 @@ public class ConfirmarDespachoController {
         }
 
     }
+    // al seleccionar un despacho muestra sus productos el total de unidades y el monto en pesos
     private void cargarTabla(int numDespacho) {
-        List<DetalleDespacho> detalles = despachoRepository.obtenerPorNumeroDespacho(String.valueOf(numDespacho));
+        // busca los detalles del despacho seleccionado en la bd
+        // repo recibe el número de despacho como texto
+        List<DetalleDespacho> detalles =
+                despachoRepository.obtenerPorNumeroDespacho(String.valueOf(numDespacho));
+
+        // muestra cada detalle en una fila en la tabla
         tvConfirmarDespacho.setItems(FXCollections.observableArrayList(detalles));
+
+        // usa las filas de la tabla para calcular los totales en despacho
+        Despacho despacho = new Despacho();
+        despacho.setDetalles(detalles);
+
+        // muestra unidades y da formato de pesos chilenos al monto total
+        NumberFormat pesos = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"));
+        lblTotales.setText("Unidades: " + despacho.calcularTotalUnidades()
+                + "     Total: " + pesos.format(despacho.calcularTotal()));
     }
 //    private void cargarTabla(int numDespacho) {
 //

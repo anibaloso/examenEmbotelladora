@@ -44,8 +44,8 @@ public class DetalleDespacho {
         this.precio = precio;
     }
 
-    private double calcularSubtotal(){
-        return 0;
+    public double calcularSubtotal(){
+        return cantidad * precio;
     }
 
     private boolean validarCantidad(){

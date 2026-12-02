@@ -73,12 +73,29 @@ public class Despacho {
         return detalles;
     }
 
-    public double calcularTotal(){
-        return 0;
+    //calcularTotal: recorre detalles, suma subtotales y devuelve el monto del despacho
+    public double calcularTotal() {
+        double total = 0;
+
+        if (detalles != null) {
+            for (DetalleDespacho detalle : detalles) {
+                total += detalle.calcularSubtotal();
+            }
+        }
+        return total;
     }
 
-    public int calcularTotalUnidades(){
-        return 0;
+    //calcularTotalUnidades devuelve el total de las unidades de cada fila
+    public int calcularTotalUnidades() {
+        int unidades = 0;
+
+        if (detalles != null) {
+            for (DetalleDespacho detalle : detalles) {
+                unidades += detalle.getCantidad();
+            }
+        }
+
+        return unidades;
     }
 
     public void confirmarDespacho(){

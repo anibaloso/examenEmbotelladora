@@ -3,6 +3,12 @@ package divas.pruebaexamen.repository;
 import com.mysql.cj.xdevapi.Client;
 import divas.pruebaexamen.conexion.ConexionBD;
 import divas.pruebaexamen.modelo.*;
+import divas.pruebaexamen.exception.DespachoInvalidoException;
+import divas.pruebaexamen.exception.ProductoNoEncontradoException;
+import divas.pruebaexamen.exception.StockInsuficienteException;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -148,6 +154,126 @@ public class DespachoRepository {
         }
 
         return lista;
+    }
+
+    public void confirmarDespacho(String numeroDespacho)
+            throws SQLException, DespachoInvalidoException,
+            StockInsuficienteException, ProductoNoEncontradoException {
+
+        if (numeroDespacho == null || numeroDespacho.isBlank()) {
+            throw new DespachoInvalidoException("Selecciona un despacho.");
+        }
+
+        String sqlEstado =
+                "SELECT estado FROM despacho "
+                        + "WHERE num_despacho = ? FOR UPDATE";
+
+        String sqlDetalles =
+                "SELECT d.producto_codigo, d.cantidad, p.codigo AS codigo_encontrado, p.stock "
+                        + "FROM detalle_despacho d "
+                        + "LEFT JOIN producto p ON p.codigo = d.producto_codigo "
+                        + "WHERE d.despacho_codigo = ? FOR UPDATE";
+
+        String sqlDescontar =
+                "UPDATE producto SET stock = stock - ? WHERE codigo = ?";
+
+        String sqlConfirmar =
+                "UPDATE despacho SET estado = ? WHERE num_despacho = ?";
+
+        try (Connection con = ConexionBD.getConnection()) {
+            con.setAutoCommit(false);
+
+            try {
+                //despacho existe y esté pendiente
+                try (PreparedStatement ps = con.prepareStatement(sqlEstado)) {
+                    ps.setString(1, numeroDespacho);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) {
+                            throw new DespachoInvalidoException(
+                                    "El despacho " + numeroDespacho + " no existe.");
+                        }
+
+                        String estado = rs.getString("estado");
+                        if (estado == null || !"PENDIENTE".equalsIgnoreCase(estado.trim())) {
+                            throw new DespachoInvalidoException(
+                                    "Solo se pueden confirmar despachos pendientes.");
+                        }
+                    }
+                }
+
+                // leer y sumar cantidades por producto.
+                Map<String, Long> cantidadesPorProducto = new LinkedHashMap<>();
+                Map<String, Integer> stockPorProducto = new LinkedHashMap<>();
+
+                try (PreparedStatement ps = con.prepareStatement(sqlDetalles)) {
+                    ps.setString(1, numeroDespacho);
+
+                    try (ResultSet rs = ps.executeQuery()) {
+                        while (rs.next()) {
+                            String codigo = rs.getString("codigo_encontrado");
+                            int cantidad = rs.getInt("cantidad");
+
+                            if (codigo == null) {
+                                throw new ProductoNoEncontradoException(
+                                        "No se encontró el producto "
+                                                + rs.getString("producto_codigo") + ".");
+                            }
+
+                            if (cantidad <= 0) {
+                                throw new DespachoInvalidoException(
+                                        "La cantidad de " + codigo + " debe ser mayor que cero.");
+                            }
+
+                            cantidadesPorProducto.merge(codigo, (long) cantidad, Long::sum);
+                            stockPorProducto.put(codigo, rs.getInt("stock"));
+                        }
+                    }
+                }
+
+                if (cantidadesPorProducto.isEmpty()) {
+                    throw new DespachoInvalidoException(
+                            "El despacho debe contener al menos un producto.");
+                }
+
+                // validar stock
+                for (var detalle : cantidadesPorProducto.entrySet()) {
+                    String codigo = detalle.getKey();
+                    long solicitado = detalle.getValue();
+                    int disponible = stockPorProducto.get(codigo);
+
+                    if (solicitado > disponible) {
+                        throw new StockInsuficienteException(codigo, solicitado, disponible);
+                    }
+                }
+
+                // descontar stock
+                try (PreparedStatement ps = con.prepareStatement(sqlDescontar)) {
+                    for (var detalle : cantidadesPorProducto.entrySet()) {
+                        ps.setLong(1, detalle.getValue());
+                        ps.setString(2, detalle.getKey());
+                        ps.executeUpdate();
+                    }
+                }
+
+                try (PreparedStatement ps = con.prepareStatement(sqlConfirmar)) {
+                    ps.setString(1, TipoEstadoDespacho.CONFIRMADO.name());
+                    ps.setString(2, numeroDespacho);
+                    ps.executeUpdate();
+                }
+
+                con.commit();
+
+            } catch (SQLException | DespachoInvalidoException
+                     | StockInsuficienteException | ProductoNoEncontradoException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException errorRollback) {
+                    e.addSuppressed(errorRollback);
+                }
+                 throw e;
+            }
+        }
     }
 
 }

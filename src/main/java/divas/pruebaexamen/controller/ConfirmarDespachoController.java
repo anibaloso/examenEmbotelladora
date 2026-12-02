@@ -5,6 +5,11 @@ import divas.pruebaexamen.modelo.DetalleDespacho;
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.exception.DespachoInvalidoException;
+import divas.pruebaexamen.exception.ProductoNoEncontradoException;
+import divas.pruebaexamen.exception.StockInsuficienteException;
+import javafx.scene.control.Alert;
+import java.sql.SQLException;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -114,10 +119,28 @@ public class ConfirmarDespachoController {
 //        tvConfirmarDespacho.getItems().clear();
 //    }
 
-    @FXML
-    public void confirmarPedido(ActionEvent actionEvent) {
-    }
+@FXML
+public void confirmarPedido(ActionEvent actionEvent) {
+    String numeroDespacho = cbBusquedaNumeroDespacho.getValue();
 
+    try {
+        despachoRepository.confirmarDespacho(numeroDespacho);
+
+        new Alert(Alert.AlertType.INFORMATION,
+                "Despacho " + numeroDespacho + " confirmado correctamente.")
+                .showAndWait();
+
+    } catch (DespachoInvalidoException | StockInsuficienteException
+             | ProductoNoEncontradoException e) {
+        new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        new Alert(Alert.AlertType.ERROR,
+                "Ocurrió un error al confirmar el despacho en la base de datos.")
+                .showAndWait();
+    }
+}
     @FXML
     public void cancelarPedido(ActionEvent actionEvent) {
     }

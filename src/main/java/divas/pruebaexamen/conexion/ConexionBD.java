@@ -11,7 +11,9 @@ public class ConexionBD {
     public static final String PASS = "";
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(URL,USER,PASS);
+        Connection con = DriverManager.getConnection(URL, USER, PASS);
+        System.out.println("Conexión exitosa a la base de datos: " + URL);
+        return con;
     }
 
 }

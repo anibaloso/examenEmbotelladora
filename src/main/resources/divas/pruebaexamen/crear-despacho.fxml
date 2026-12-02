@@ -36,7 +36,7 @@
             <Label prefHeight="18.0" prefWidth="258.0" text="PENDIENTE" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
       </GridPane>
-      <Button layoutX="116.0" layoutY="323.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="84.0" text="Guardar" />
+      <Button layoutX="116.0" layoutY="323.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="84.0" onAction="#guardarDespacho" text="Guardar" />
       <Button layoutX="252.0" layoutY="323.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="84.0" text="Cancelar" />
    </children>
 </Pane>

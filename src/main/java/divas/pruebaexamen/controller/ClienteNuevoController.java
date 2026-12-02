@@ -6,8 +6,10 @@ import divas.pruebaexamen.repository.ClienteRepository;;
 import divas.pruebaexamen.modelo.Cliente;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 public class ClienteNuevoController {
 
@@ -61,5 +63,11 @@ public class ClienteNuevoController {
         alert.setHeaderText(null);
         alert.setContentText(mensaje);
         alert.showAndWait();
+    }
+
+    @FXML
+    private void cancelar(ActionEvent event){
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 }

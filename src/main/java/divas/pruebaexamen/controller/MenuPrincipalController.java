@@ -184,7 +184,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setTitle("Crear nuevo Despacho");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 

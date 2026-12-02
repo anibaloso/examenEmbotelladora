@@ -276,4 +276,32 @@ public class DespachoRepository {
         }
     }
 
+    public void cancelarDespacho(String numeroDespacho)
+            throws SQLException, DespachoInvalidoException {
+
+        //comprueba que el usuario haya seleccionado un despacho
+        if (numeroDespacho == null || numeroDespacho.isBlank()) {
+            throw new DespachoInvalidoException("Selecciona un despacho para cancelar.");
+        }
+
+        //cambia el estado solo si el despacho seleccionado está pendiente
+        String sql = "UPDATE despacho SET estado = ? "
+                + "WHERE num_despacho = ? AND estado = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, TipoEstadoDespacho.CANCELADO.name()); // Nuevo estado
+            ps.setString(2, numeroDespacho);                      // Despacho seleccionado
+            ps.setString(3, TipoEstadoDespacho.PENDIENTE.name()); // Estado requerido
+
+            int filasActualizadas = ps.executeUpdate();
+
+            if (filasActualizadas == 0) {
+                throw new DespachoInvalidoException(
+                        "Solo se puede cancelar un despacho existente que esté pendiente.");
+            }
+        }
+    }
+
 }

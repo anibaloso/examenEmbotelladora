@@ -164,6 +164,27 @@ public void confirmarPedido(ActionEvent actionEvent) {
 }
     @FXML
     public void cancelarPedido(ActionEvent actionEvent) {
+        //recibe número de despacho
+        String numeroDespacho = cbBusquedaNumeroDespacho.getValue();
+
+        try {
+            //se cambia el estado a cancelado si es q está pendiente
+            despachoRepository.cancelarDespacho(numeroDespacho);
+
+            new Alert(Alert.AlertType.INFORMATION,
+                    "Despacho " + numeroDespacho + " cancelado correctamente.")
+                    .showAndWait();
+
+        } catch (DespachoInvalidoException e) {
+            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+
+        } catch (SQLException e) {
+            //aviso de q no se pudo
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Ocurrió un error al cancelar el despacho en la base de datos.")
+                    .showAndWait();
+        }
     }
 
     @FXML

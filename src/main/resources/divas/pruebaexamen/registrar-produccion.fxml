@@ -6,7 +6,7 @@
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="336.0" prefWidth="355.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.CrearProduccionController">
    <children>
       <Label layoutX="123.0" layoutY="28.0" text="Registrar Produccion" />
-      <Label layoutX="32.0" layoutY="98.0" text="Nombre Producto" />
+      <Label layoutX="32.0" layoutY="98.0" text="Producto" />
       <ComboBox fx:id="cbCodigoProducto" layoutX="158.0" layoutY="94.0" prefWidth="150.0" /> <!--onAction="#cbBuscarNumDespacho"-->
       <Label layoutX="35.0" layoutY="172.0" text="Cantidad Nueva" />
       <TextField fx:id="tfCantidadNueva" layoutX="159.0" layoutY="168.0" />

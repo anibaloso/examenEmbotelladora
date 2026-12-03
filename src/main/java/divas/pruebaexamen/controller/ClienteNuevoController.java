@@ -4,9 +4,9 @@ import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import java.sql.SQLException;
 import divas.pruebaexamen.repository.ClienteRepository;;
 import divas.pruebaexamen.modelo.Cliente;
+import divas.pruebaexamen.util.Alertas;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 
 public class ClienteNuevoController {
@@ -24,11 +24,14 @@ public class ClienteNuevoController {
             Cliente cliente = agregarCliente();
             clienteRepository.agregarCliente(cliente); // o el nombre que le diste
             limpiar();
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Felicidades", "Cliente nuevo agregado exitosamente.");
+            // exp: Notificación uniforme de éxito.
+            Alertas.exito("Cliente nuevo agregado exitosamente.");
         } catch (ProductoDuplicadoException e) {
-            mostrarAlerta(Alert.AlertType.WARNING, "Cliente duplicado", e.getMessage());
+            // exp: El cliente ya existe; se muestra como advertencia.
+            Alertas.advertencia(e.getMessage());
         } catch (SQLException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error de base de datos", "No se pudo guardar el cliente.");
+            // exp: Fallo de base de datos; se muestra como error.
+            Alertas.error("No se pudo guardar el cliente.");
         }
     }
 
@@ -55,11 +58,4 @@ public class ClienteNuevoController {
 
     }
 
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
-        alert.setHeaderText(null);
-        alert.setContentText(mensaje);
-        alert.showAndWait();
-    }
 }

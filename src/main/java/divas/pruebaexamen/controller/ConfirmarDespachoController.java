@@ -5,10 +5,10 @@ import divas.pruebaexamen.modelo.DetalleDespacho;
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.util.Alertas;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import divas.pruebaexamen.exception.StockInsuficienteException;
-import javafx.scene.control.Alert;
 import java.sql.SQLException;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -145,19 +145,18 @@ public void confirmarPedido(ActionEvent actionEvent) {
         int numeroDespacho = obtenerNumeroDespachoSeleccionado();
         despachoRepository.confirmarDespacho(numeroDespacho);
 
-        new Alert(Alert.AlertType.INFORMATION,
-                "Despacho " + numeroDespacho + " confirmado correctamente.")
-                .showAndWait();
+        // exp: Notificación uniforme al confirmar correctamente un despacho.
+        Alertas.exito("Despacho " + numeroDespacho + " confirmado correctamente.");
 
     } catch (DespachoInvalidoException | StockInsuficienteException
              | ProductoNoEncontradoException e) {
-        new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+        // exp: Reglas de negocio incumplidas (stock, producto, despacho); se avisan como advertencia.
+        Alertas.advertencia(e.getMessage());
 
     } catch (SQLException e) {
         e.printStackTrace();
-        new Alert(Alert.AlertType.ERROR,
-                "Ocurrió un error al confirmar el despacho en la base de datos.")
-                .showAndWait();
+        // exp: Fallo de base de datos al confirmar; se muestra como error.
+        Alertas.error("Ocurrió un error al confirmar el despacho en la base de datos.");
     }
 }
     @FXML
@@ -167,19 +166,18 @@ public void confirmarPedido(ActionEvent actionEvent) {
             int numeroDespacho = obtenerNumeroDespachoSeleccionado();
             despachoRepository.cancelarDespacho(numeroDespacho);
 
-            new Alert(Alert.AlertType.INFORMATION,
-                    "Despacho " + numeroDespacho + " cancelado correctamente.")
-                    .showAndWait();
+            // exp: Notificación uniforme al cancelar correctamente un despacho.
+            Alertas.exito("Despacho " + numeroDespacho + " cancelado correctamente.");
 
         } catch (DespachoInvalidoException e) {
-            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+            // exp: No se puede cancelar según las reglas de negocio; se avisa como advertencia.
+            Alertas.advertencia(e.getMessage());
 
         } catch (SQLException e) {
             //aviso de q no se pudo
             e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR,
-                    "Ocurrió un error al cancelar el despacho en la base de datos.")
-                    .showAndWait();
+            // exp: Fallo de base de datos al cancelar; se muestra como error.
+            Alertas.error("Ocurrió un error al cancelar el despacho en la base de datos.");
         }
     }
 

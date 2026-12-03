@@ -2,6 +2,7 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Despacho;
 import divas.pruebaexamen.repository.DespachoRepository;
+import divas.pruebaexamen.util.Alertas;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -10,7 +11,6 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 import java.text.SimpleDateFormat;
@@ -76,7 +76,8 @@ public class HistorialDespachosController {
             List<Despacho> despachos = despachoRepository.mostrarTodosDespachos();
             tvHistorialDespachos.setItems(FXCollections.observableArrayList(despachos));
         } catch (RuntimeException e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error", "No se pudo cargar el historial: " + e.getMessage());
+            // exp: Fallo al consultar la base de datos; se muestra como error.
+            Alertas.error("No se pudo cargar el historial: " + e.getMessage());
         }
     }
     // Cierra la ventana actual del historial.
@@ -87,11 +88,4 @@ public class HistorialDespachosController {
         stage.close();
     }
 
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
-        alert.setHeaderText(null);
-        alert.setContentText(mensaje);
-        alert.showAndWait();
-    }
 }

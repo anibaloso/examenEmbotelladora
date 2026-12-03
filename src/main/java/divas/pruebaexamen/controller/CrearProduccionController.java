@@ -2,6 +2,7 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.util.Alertas;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import java.sql.SQLException;
 import javafx.collections.FXCollections;
@@ -11,31 +12,47 @@ import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.scene.control.Alert;
+import javafx.util.StringConverter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class CrearProduccionController {
 
     @FXML
-    private ComboBox<String> cbCodigoProducto;
+    private ComboBox<Producto> cbCodigoProducto;
     @FXML private TextField tfCantidadNueva;
 
     ProductoRepository productoRepository= new ProductoRepository();
 
     @FXML
     public void initialize(){
+        configurarComboProductos();
         mostrarNombreProducto();
+    }
+
+    private void configurarComboProductos(){
+        cbCodigoProducto.setConverter(new StringConverter<Producto>() {
+            @Override
+            public String toString(Producto producto) {
+                return producto == null ? "" : producto.getCodigo() + " - " + producto.getNombre();
+            }
+
+            @Override
+            public Producto fromString(String texto) {
+                return null;
+            }
+        });
     }
 
     private void mostrarNombreProducto(){
         List<Producto> listaProductos = productoRepository.obtenerTodos();
-        List<String> productos=new ArrayList<>();
+        List<Producto> productos = new ArrayList<>();
 
-        for(Producto producto:listaProductos){
-            if (producto.getCodigo()!=null){
-                productos.add(producto.getCodigo());
+        for(Producto producto : listaProductos){
+            if (producto.getCodigo() != null){
+                productos.add(producto);
             }
         }
         cbCodigoProducto.setItems(FXCollections.observableArrayList(productos));
@@ -43,51 +60,60 @@ public class CrearProduccionController {
 
     @FXML
     private void agregarProduccion() {
-        String nomProducto = cbCodigoProducto.getValue();
+        Producto productoSeleccionado = cbCodigoProducto.getValue();
 
-        if (nomProducto == null || nomProducto.isBlank()) {
-            new Alert(Alert.AlertType.WARNING, "Selecciona un producto.").showAndWait();
+        if (productoSeleccionado == null || productoSeleccionado.getCodigo() == null) {
+            // exp: Validación uniforme cuando falta seleccionar un producto.
+            Alertas.validacion("Selecciona un producto.");
             return;
         }
+
+        String codigoProducto = productoSeleccionado.getCodigo();
 
         int cantidad;
         try {
             cantidad = Integer.parseInt(tfCantidadNueva.getText().trim());
         } catch (NumberFormatException e) {
-            new Alert(Alert.AlertType.WARNING, "Ingresa una cantidad entera.").showAndWait();
+            // exp: La cantidad debe ser un número entero; se avisa con formato uniforme.
+            Alertas.validacion("Ingresa una cantidad entera.");
             return;
         }
 
         if (cantidad <= 0) {
-            new Alert(Alert.AlertType.WARNING, "La cantidad debe ser mayor que cero.").showAndWait();
+            // exp: La cantidad debe ser positiva para poder registrar producción.
+            Alertas.validacion("La cantidad debe ser mayor que cero.");
             return;
         }
 
         boolean guardado;
 
         try {
-            guardado = productoRepository.registrarProduccion(nomProducto, cantidad);
+            guardado = productoRepository.registrarProduccion(codigoProducto, cantidad);
         } catch (ProductoNoEncontradoException e) {
-            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
+            // exp: El producto ya no existe; se muestra como advertencia.
+            Alertas.advertencia(e.getMessage());
             return;
         } catch (SQLException e) {
-            new Alert(Alert.AlertType.ERROR,
-                    "Ocurrió un error al actualizar el stock en la base de datos.").showAndWait();
+            // exp: Fallo de base de datos al actualizar el stock; se muestra como error.
+            Alertas.error("Ocurrió un error al actualizar el stock en la base de datos.");
             return;
         }
 
         if (guardado) {
-            String mensaje = "Producción registrada para " + nomProducto
+            String mensaje = "Producción registrada para " + codigoProducto
+                    + " - " + productoSeleccionado.getNombre()
                     + ".\nUnidades agregadas: " + cantidad;
-            new Alert(Alert.AlertType.INFORMATION, mensaje).showAndWait();
+            // exp: Notificación uniforme de éxito con el detalle de la producción.
+            Alertas.exito(mensaje);
             limpiar();
         } else {
-            new Alert(Alert.AlertType.ERROR, "No se pudo registrar la producción.").showAndWait();
+            // exp: El repositorio no confirmó el guardado; se muestra como error.
+            Alertas.error("No se pudo registrar la producción.");
         }
     }
 
     private void limpiar() {
-        cbCodigoProducto.setValue("");
+        cbCodigoProducto.setValue(null);
         tfCantidadNueva.clear();
     }
 

@@ -6,6 +6,7 @@ import divas.pruebaexamen.modelo.EstadoDespacho;
 import divas.pruebaexamen.repository.ClienteRepository;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -13,7 +14,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -102,8 +102,8 @@ public class CrearDespachoController {
             Cliente cliente = cbNombreClientes.getValue();
 
             if (cliente == null) {
-                mostrarAlerta(Alert.AlertType.WARNING, "Validación",
-                        "Debes seleccionar un cliente.");
+                // exp: Validación uniforme cuando falta seleccionar un cliente.
+                Alertas.validacion("Debes seleccionar un cliente.");
                 return;
             }
 
@@ -120,26 +120,19 @@ public class CrearDespachoController {
 
             despachoRepository.agregarDespacho(despacho);
 
-            mostrarAlerta(Alert.AlertType.INFORMATION, "Éxito",
-                    "Despacho guardado correctamente.");
+            // exp: Notificación uniforme de éxito.
+            Alertas.exito("Despacho guardado correctamente.");
 
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.close();
 
         } catch (Exception e) {
-            mostrarAlerta(Alert.AlertType.ERROR, "Error",
-                    "No se pudo guardar el despacho: " + e.getMessage());
+            // exp: Cualquier fallo al guardar se muestra como error.
+            Alertas.error("No se pudo guardar el despacho: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    private void mostrarAlerta(Alert.AlertType tipo, String titulo, String mensaje) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titulo);
-        alert.setHeaderText(null);
-        alert.setContentText(mensaje);
-        alert.showAndWait();
-    }
     @FXML
     private void cancelar(ActionEvent event){
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

@@ -14,6 +14,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -67,19 +68,27 @@ public class DespachoRepository {
 
     }
 
-
+//Agregar despacho
     public void agregarDespacho(Despacho despacho) {
-        String sql = "INSERT INTO despacho (num_despacho,fecha,rut_cliente,estado) " +
-                "VALUES (?,CURRENT_DATE(),?,?)";
+        String sql = "INSERT INTO despacho (fecha, rut_cliente, detalles, estado) " +
+                "VALUES (?, ?, ?, ?)";
 
         try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setString(1, despacho.getNumeroDespacho());
+            ps.setDate(1, new java.sql.Date(despacho.getFecha().getTime()));
             ps.setString(2, despacho.getCliente().getRut());
-            ps.setString(3, despacho.getTipoEstadoDespacho().getEstado().name());
+            ps.setString(3, "");
+            ps.setString(4, despacho.getTipoEstadoDespacho().getEstado().name());
 
             ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    despacho.setNumeroDespacho(String.valueOf(rs.getInt(1)));
+                }
+            }
+
         } catch (SQLException e) {
             throw new RuntimeException("No se pudo guardar el despacho.", e);
         }

@@ -88,7 +88,7 @@
                     <execution>
                         <id>default-cli</id>
                         <configuration>
-                            <!-- Se asume que tu módulo y clase principal son estos -->
+                            <!-- Se asume que módulo y clase principal son estos -->
                             <mainClass>divas.pruebaexamen/divas.pruebaexamen.HelloApplication</mainClass>
                         </configuration>
                     </execution>

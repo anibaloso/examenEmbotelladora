@@ -62,10 +62,64 @@ public class DespachoRepository {
 //        return listaDetalleDespacho;
 //    }
 
-    public void agregarProductoNuevoDespacho(){
-        listaDetalleDespacho= new ArrayList<>();
-        String sql="INSERT INTO detalle_despacho  ";
+    public void agregarDetalleDespacho(int numDespacho, DetalleDespacho detalle) {
+        String sql = "INSERT INTO detalle_despacho " +
+                "(producto_codigo, cantidad, precio_unitario, fk_num_despacho) " +
+                "VALUES (?, ?, ?, ?)";
 
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, detalle.getProducto().getCodigo());
+            ps.setInt(2, detalle.getCantidad());
+            ps.setDouble(3, detalle.getPrecio());
+            ps.setInt(4, numDespacho);
+
+            ps.executeUpdate();
+            actualizarResumenDetalles(con, numDespacho);
+
+        } catch (SQLException e) {
+            throw new RuntimeException("No se pudo agregar el producto al despacho.", e);
+        }
+    }
+
+    // exp: Reconstruye el texto de la columna detalles para que el historial muestre un resumen real.
+    private void actualizarResumenDetalles(Connection con, int numDespacho) throws SQLException {
+        String sqlDetalles = "SELECT p.nombre, d.cantidad " +
+                "FROM detalle_despacho d " +
+                "JOIN producto p ON p.codigo = d.producto_codigo " +
+                "WHERE d.fk_num_despacho = ? " +
+                "ORDER BY d.id_detalle_despacho";
+
+        StringBuilder resumen = new StringBuilder();
+
+        try (PreparedStatement ps = con.prepareStatement(sqlDetalles)) {
+            ps.setInt(1, numDespacho);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    if (resumen.length() > 0) {
+                        resumen.append(", ");
+                    }
+                    resumen.append(rs.getString("nombre"))
+                            .append(" x")
+                            .append(rs.getInt("cantidad"));
+                }
+            }
+        }
+
+        String texto = resumen.toString();
+        if (texto.length() > 200) {
+            texto = texto.substring(0, 200);
+        }
+
+        String sqlUpdate = "UPDATE despacho SET detalles = ? WHERE num_despacho = ?";
+
+        try (PreparedStatement ps = con.prepareStatement(sqlUpdate)) {
+            ps.setString(1, texto);
+            ps.setInt(2, numDespacho);
+            ps.executeUpdate();
+        }
     }
 
 //Agregar despacho
@@ -137,15 +191,15 @@ public class DespachoRepository {
 
     // -----------------------------revisar-----------------------------
 
-    public List<DetalleDespacho> obtenerPorNumeroDespacho(String numDespacho) {
+    public List<DetalleDespacho> obtenerPorNumeroDespacho(int numDespacho) {
         List<DetalleDespacho> lista = new ArrayList<>();
         // Ajusta los nombres de columnas ("num_despacho", "codigo_producto", "cantidad", etc.) a tu tabla detalle
-        String sql = "SELECT producto_codigo, cantidad, precio_unitario FROM detalle_despacho WHERE despacho_codigo = ?";
+        String sql = "SELECT producto_codigo, cantidad, precio_unitario FROM detalle_despacho WHERE fk_num_despacho = ?";
 
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, numDespacho);
+            ps.setInt(1, numDespacho);
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -165,13 +219,9 @@ public class DespachoRepository {
         return lista;
     }
 
-    public void confirmarDespacho(String numeroDespacho)
+    public void confirmarDespacho(int numeroDespacho)
             throws SQLException, DespachoInvalidoException,
             StockInsuficienteException, ProductoNoEncontradoException {
-
-        if (numeroDespacho == null || numeroDespacho.isBlank()) {
-            throw new DespachoInvalidoException("Selecciona un despacho.");
-        }
 
         String sqlEstado =
                 "SELECT estado FROM despacho "
@@ -181,7 +231,7 @@ public class DespachoRepository {
                 "SELECT d.producto_codigo, d.cantidad, p.codigo AS codigo_encontrado, p.stock "
                         + "FROM detalle_despacho d "
                         + "LEFT JOIN producto p ON p.codigo = d.producto_codigo "
-                        + "WHERE d.despacho_codigo = ? FOR UPDATE";
+                        + "WHERE d.fk_num_despacho = ? FOR UPDATE";
 
         String sqlDescontar =
                 "UPDATE producto SET stock = stock - ? WHERE codigo = ?";
@@ -195,7 +245,7 @@ public class DespachoRepository {
             try {
                 //despacho existe y esté pendiente
                 try (PreparedStatement ps = con.prepareStatement(sqlEstado)) {
-                    ps.setString(1, numeroDespacho);
+                    ps.setInt(1, numeroDespacho);
 
                     try (ResultSet rs = ps.executeQuery()) {
                         if (!rs.next()) {
@@ -216,7 +266,7 @@ public class DespachoRepository {
                 Map<String, Integer> stockPorProducto = new LinkedHashMap<>();
 
                 try (PreparedStatement ps = con.prepareStatement(sqlDetalles)) {
-                    ps.setString(1, numeroDespacho);
+                    ps.setInt(1, numeroDespacho);
 
                     try (ResultSet rs = ps.executeQuery()) {
                         while (rs.next()) {
@@ -267,7 +317,7 @@ public class DespachoRepository {
 
                 try (PreparedStatement ps = con.prepareStatement(sqlConfirmar)) {
                     ps.setString(1, TipoEstadoDespacho.CONFIRMADO.name());
-                    ps.setString(2, numeroDespacho);
+                    ps.setInt(2, numeroDespacho);
                     ps.executeUpdate();
                 }
 
@@ -285,13 +335,8 @@ public class DespachoRepository {
         }
     }
 
-    public void cancelarDespacho(String numeroDespacho)
+    public void cancelarDespacho(int numeroDespacho)
             throws SQLException, DespachoInvalidoException {
-
-        //comprueba que el usuario haya seleccionado un despacho
-        if (numeroDespacho == null || numeroDespacho.isBlank()) {
-            throw new DespachoInvalidoException("Selecciona un despacho para cancelar.");
-        }
 
         //cambia el estado solo si el despacho seleccionado está pendiente
         String sql = "UPDATE despacho SET estado = ? "
@@ -301,7 +346,7 @@ public class DespachoRepository {
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, TipoEstadoDespacho.CANCELADO.name()); // Nuevo estado
-            ps.setString(2, numeroDespacho);                      // Despacho seleccionado
+            ps.setInt(2, numeroDespacho);                         // Despacho seleccionado
             ps.setString(3, TipoEstadoDespacho.PENDIENTE.name()); // Estado requerido
 
             int filasActualizadas = ps.executeUpdate();

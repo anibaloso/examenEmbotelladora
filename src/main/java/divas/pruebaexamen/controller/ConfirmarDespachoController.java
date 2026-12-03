@@ -103,9 +103,8 @@ public class ConfirmarDespachoController {
     // al seleccionar un despacho muestra sus productos el total de unidades y el monto en pesos
     private void cargarTabla(int numDespacho) {
         // busca los detalles del despacho seleccionado en la bd
-        // repo recibe el número de despacho como texto
         List<DetalleDespacho> detalles =
-                despachoRepository.obtenerPorNumeroDespacho(String.valueOf(numDespacho));
+                despachoRepository.obtenerPorNumeroDespacho(numDespacho);
 
         // muestra cada detalle en una fila en la tabla
         tvConfirmarDespacho.setItems(FXCollections.observableArrayList(detalles));
@@ -142,9 +141,8 @@ public class ConfirmarDespachoController {
 
 @FXML
 public void confirmarPedido(ActionEvent actionEvent) {
-    String numeroDespacho = cbBusquedaNumeroDespacho.getValue();
-
     try {
+        int numeroDespacho = obtenerNumeroDespachoSeleccionado();
         despachoRepository.confirmarDespacho(numeroDespacho);
 
         new Alert(Alert.AlertType.INFORMATION,
@@ -164,11 +162,9 @@ public void confirmarPedido(ActionEvent actionEvent) {
 }
     @FXML
     public void cancelarPedido(ActionEvent actionEvent) {
-        //recibe número de despacho
-        String numeroDespacho = cbBusquedaNumeroDespacho.getValue();
-
         try {
             //se cambia el estado a cancelado si es q está pendiente
+            int numeroDespacho = obtenerNumeroDespachoSeleccionado();
             despachoRepository.cancelarDespacho(numeroDespacho);
 
             new Alert(Alert.AlertType.INFORMATION,
@@ -184,6 +180,22 @@ public void confirmarPedido(ActionEvent actionEvent) {
             new Alert(Alert.AlertType.ERROR,
                     "Ocurrió un error al cancelar el despacho en la base de datos.")
                     .showAndWait();
+        }
+    }
+
+    // exp: Convierte el texto del combo a int y valida que sea un número de despacho usable.
+    private int obtenerNumeroDespachoSeleccionado() throws DespachoInvalidoException {
+        String valor = cbBusquedaNumeroDespacho.getValue();
+
+        if (valor == null || valor.isBlank()) {
+            throw new DespachoInvalidoException("Selecciona un despacho.");
+        }
+
+        try {
+            return Integer.parseInt(valor.trim());
+        } catch (NumberFormatException e) {
+            throw new DespachoInvalidoException(
+                    "El número de despacho seleccionado no es válido.");
         }
     }
 

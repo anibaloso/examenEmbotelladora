@@ -111,16 +111,22 @@ public class ProductoRepository {
 
     }
 
-    public void eliminar(String codigo){
-        String sql="DELETE FROM producto WHERE codigo = ?";
+    public void eliminar(String codigo) throws ProductoNoEncontradoException {
+        String sql = "DELETE FROM producto WHERE codigo = ?";
 
-        try(
-                Connection con= ConexionBD.getConnection();
+        try (
+                Connection con = ConexionBD.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql);
-                ){
-            ps.setString(1,codigo);
-        }catch(SQLException e){
-            throw new RuntimeException(e); //cambiar
+        ) {
+            ps.setString(1, codigo);
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new ProductoNoEncontradoException(
+                        "No se encontró el producto con código " + codigo + "."
+                );
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e); // cambiar por excepción de negocio si corresponde
         }
     }
 

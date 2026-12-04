@@ -13,8 +13,10 @@ import java.util.List;
 
 public class ClienteRepository {
 
+    //declaracion de la lista
     List<Cliente> listaClientes;
-    public List<Cliente> obtenerTodos(){
+
+    public List<Cliente> obtenerTodos() {
         listaClientes= new ArrayList<>();
         String sql="SELECT * FROM cliente";
 

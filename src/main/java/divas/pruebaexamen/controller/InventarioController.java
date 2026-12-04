@@ -27,11 +27,9 @@ public class InventarioController {
         colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
         cargarTabla();
     }
-
     private void cargarTabla() {
 
         tvInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
-
     }
 
     @FXML
@@ -39,5 +37,4 @@ public class InventarioController {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
     }
-
 }

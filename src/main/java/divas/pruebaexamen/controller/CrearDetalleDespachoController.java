@@ -13,6 +13,8 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import divas.pruebaexamen.modelo.DetalleDespacho;
+import divas.pruebaexamen.util.Alertas;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -107,6 +109,73 @@ public class CrearDetalleDespachoController {
         return producto.getNombre()
                 + " (" + producto.getCodigo() + ")"
                 + " - Stock: " + producto.getStock();
+    }
+
+    public void setDespachoActual(Despacho despacho) {
+        // dejar en el selector el despacho que acabamos de crear.
+        cbNumeroDespachos.getItems().setAll(despacho);
+
+        // se muestran numero y cliente
+        cbNumeroDespachos.getSelectionModel().selectFirst();
+
+        // mantener fijo el despacho
+        cbNumeroDespachos.setDisable(true);
+    }
+
+    @FXML
+    private void guardarDetalle() {
+        // leer el despacho que aparece en pantalla y el producto elegido
+        Despacho despacho = cbNumeroDespachos.getValue();
+        Producto producto = cbCodigoProducto.getValue();
+
+        if (despacho == null || despacho.getNumeroDespacho() == null) {
+            Alertas.validacion("Selecciona un despacho pendiente.");
+            return;
+        }
+
+        if (producto == null) {
+            Alertas.validacion("Selecciona un producto.");
+            return;
+        }
+
+        // convertir la cantidad escrita a un número entero
+        int cantidad;
+        try {
+            cantidad = Integer.parseInt(txtCantidad.getText().trim());
+        } catch (NumberFormatException e) {
+            Alertas.validacion("Escribe una cantidad entera, por ejemplo 1.");
+            return;
+        }
+
+        if (cantidad <= 0) {
+            Alertas.validacion("La cantidad debe ser mayor que cero.");
+            return;
+        }
+
+        if (cantidad > producto.getStock()) {
+            Alertas.advertencia("Stock disponible: " + producto.getStock());
+            return;
+        }
+
+        // detalle guarda el producto, la cantidad y su precio
+        DetalleDespacho detalle = new DetalleDespacho(
+                producto, cantidad, producto.getPrecio_unitario()
+        );
+
+        try {
+            // repo usa este número como fk_num_despacho
+            int numeroDespacho = Integer.parseInt(despacho.getNumeroDespacho());
+            despachoRepository.agregarDetalleDespacho(numeroDespacho, detalle);
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+            Alertas.error("No se pudo guardar el producto en el despacho.");
+            return;
+        }
+
+        // conservar el despacho seleccionado para agregar otra bebida
+        cbCodigoProducto.getSelectionModel().clearSelection();
+        txtCantidad.clear();
+        Alertas.exito("Producto agregado al despacho N.º " + despacho.getNumeroDespacho());
     }
 
     @FXML

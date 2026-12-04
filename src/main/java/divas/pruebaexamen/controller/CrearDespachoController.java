@@ -118,13 +118,23 @@ public class CrearDespachoController {
                     estado
             );
 
+            //preparar la pantalla de productos
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml")
+            );
+            Parent vistaDetalle = loader.load();
+            CrearDetalleDespachoController controller = loader.getController();
+
+            //guardar despacho
             despachoRepository.agregarDespacho(despacho);
 
-            // exp: Notificación uniforme de éxito.
-            Alertas.exito("Despacho guardado correctamente.");
+            //pasar despacho a la pantalla donde se agregan productos
+            controller.setDespachoActual(despacho);
 
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.close();
+            // mostrar el detalle en la ventana que ya está abierta
+            Stage ventana = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            ventana.setTitle("Agregar productos al despacho N.º " + despacho.getNumeroDespacho());
+            ventana.setScene(new Scene(vistaDetalle));
 
         } catch (Exception e) {
             // exp: Cualquier fallo al guardar se muestra como error.

@@ -74,7 +74,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Cliente nuevo");
+            nuevaVentana.setTitle("Consultar inventario");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 
@@ -110,7 +110,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setTitle("Crear despacho");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 
@@ -128,7 +128,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setTitle("Agregar productos a un despacho");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 
@@ -147,7 +147,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setTitle("Confirmar despacho");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 
@@ -166,7 +166,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setTitle("Historial de despachos");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 
@@ -184,7 +184,7 @@ public class MenuPrincipalController {
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
+            nuevaVentana.setTitle("Consultar detalle de un despacho");
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
 

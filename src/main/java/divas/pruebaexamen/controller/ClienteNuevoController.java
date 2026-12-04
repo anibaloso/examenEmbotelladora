@@ -50,6 +50,13 @@ public class ClienteNuevoController {
 
     }
 
+    @FXML
+    private void cancelar() {
+        javafx.stage.Stage ventana = (javafx.stage.Stage) tfRut.getScene().getWindow();
+        ventana.close();
+    }
+
+
     private void limpiar(){
         tfRut.clear();
         tfNombre.clear();

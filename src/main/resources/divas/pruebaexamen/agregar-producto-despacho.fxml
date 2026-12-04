@@ -28,7 +28,9 @@
             <ComboBox fx:id="cbNumeroDespachos" prefHeight="26.0" prefWidth="246.0" GridPane.columnIndex="1" />
          </children>
       </GridPane>
-      <Button layoutX="119.0" layoutY="280.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="72.0" text="Guardar" />
+       <Button layoutX="119.0" layoutY="280.0"
+               mnemonicParsing="false" prefHeight="25.0" prefWidth="72.0"
+               text="Guardar" onAction="#guardarDetalle" />
       <Button layoutX="284.0" layoutY="280.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="72.0" text="Cancelar" />
    </children>
 </Pane>

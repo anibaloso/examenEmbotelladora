@@ -3,9 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="430.0" prefWidth="600.0"
-      xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="430.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
    <children>
       <Label layoutX="377.0" layoutY="14.0" text="N° Despacho:" />
       <Label fx:id="lblNumDespacho" layoutX="469.0" layoutY="14.0" prefHeight="17.0" prefWidth="95.0" text="lblNumDespacho" />

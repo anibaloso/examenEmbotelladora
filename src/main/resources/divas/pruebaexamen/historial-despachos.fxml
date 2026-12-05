@@ -2,34 +2,29 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-
-<!-- Contenedor principal de la vista Historial de Despachos.
-     fx:controller vincula este FXML
-     con HistorialDespachosController, que se encarga de cargar y mostrar los datos en la tabla. -->
-
-<AnchorPane prefHeight="400.0" prefWidth="525.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.HistorialDespachosController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="508.0" prefWidth="738.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MainController">
    <children>
-       <!-- Tabla que muestra el listado de despachos.
-         fx:id="tvHistorialDespachos" permite al controller inyectar esta tabla
-         y cargarle los datos obtenidos desde la base de datos. -->
-      <TableView fx:id="tvHistorialDespachos" layoutX="38.0" layoutY="58.0" prefHeight="258.0" prefWidth="449.0">
-          <!-- Columnas de la tabla. Cada fx:id se conecta con un @FXML TableColumn
-            en el controller, ahi se define qué dato del objeto Despacho mostrar. -->
+      <TableView fx:id="tableViewProductos" layoutY="76.0" prefHeight="344.0" prefWidth="738.0">
         <columns>
-          <TableColumn fx:id="colNumeroDespacho" prefWidth="104.19997787475586" text="N° Despacho" />
-          <TableColumn fx:id="colNombreCliente" prefWidth="112.00003051757812" text="Nombre Cliente" />
-            <TableColumn fx:id="colFecha" prefWidth="104.19997787475586" text="Fecha" />
-            <TableColumn fx:id="colEstado" prefWidth="56.80000305175781" text="Estado" />
+          <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
+            <TableColumn fx:id="colTipoProducto" prefWidth="75.0" text="Tipo Producto" />
+          <TableColumn fx:id="colNombre" prefWidth="75.0" text="Nombre" />
+            <TableColumn fx:id="colPrecioUnitario" prefWidth="75.0" text="Precio Unitario" />
+            <TableColumn fx:id="colStock" prefWidth="75.0" text="Stock" />
+            <TableColumn fx:id="colVolumen" prefWidth="75.0" text="Volumen ml" />
+            <TableColumn fx:id="colValorTotal" prefWidth="75.0" text="Valor Total" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-
-       <!-- Botón para cerrar la ventana de historial.
-        onAction="#cancelar" llama al metodo cancelar(ActionEvent) del controller. -->
-      <Button layoutX="211.0" layoutY="338.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="26.0" prefWidth="110.0" text="Cancelar" />
-      <Label layoutX="214.0" layoutY="14.0" text="Historial Despachos" />
+      <Button layoutX="311.0" layoutY="455.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="117.0" text="Cancelar" />
+      <Label layoutX="286.0" layoutY="14.0" text="Historial Productos">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
    </children>
-</AnchorPane>
+</Pane>

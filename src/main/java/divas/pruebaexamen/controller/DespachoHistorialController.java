@@ -3,7 +3,6 @@ package divas.pruebaexamen.controller;
 import divas.pruebaexamen.modelo.Despacho;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.util.Alertas;
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -16,10 +15,10 @@ import javafx.stage.Stage;
 import java.text.SimpleDateFormat;
 import java.util.List;
 
-public class HistorialDespachosController {
+public class DespachoHistorialController {
 
 
-    // Componentes inyectados desde historial-despachos.fxml.
+    // Componentes inyectados desde muestra-productos.fxml.
     // Los fx:id del FXML deben coincidir con estos nombres para que JavaFX los conecte.
 
     @FXML private TableView<Despacho> tvHistorialDespachos;

@@ -5,7 +5,7 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
       prefWidth="467.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="divas.pruebaexamen.controller.CrearDetalleDespachoController">
+      fx:controller="divas.pruebaexamen.controller.DetalleDespachoCrearController">
    <children>
       <Label layoutX="145.0" layoutY="25.0" text="Agregar Producto a un Despacho" />
       <GridPane layoutX="101.0" layoutY="86.0" prefHeight="154.0" prefWidth="299.0">

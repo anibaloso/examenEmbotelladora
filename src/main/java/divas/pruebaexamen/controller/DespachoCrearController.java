@@ -22,10 +22,9 @@ import javafx.stage.Stage;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 
-public class CrearDespachoController {
+public class DespachoCrearController {
 
     @FXML private ComboBox<Cliente> cbNombreClientes;
     @FXML private Label lblFechaActual;
@@ -123,7 +122,7 @@ public class CrearDespachoController {
                     getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml")
             );
             Parent vistaDetalle = loader.load();
-            CrearDetalleDespachoController controller = loader.getController();
+            DetalleDespachoCrearController controller = loader.getController();
 
             //guardar despacho
             despachoRepository.agregarDespacho(despacho);

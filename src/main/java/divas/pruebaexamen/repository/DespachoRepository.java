@@ -149,6 +149,7 @@ public class DespachoRepository {
     }
 
     // Convierte una fila del ResultSet en un objeto Despacho.
+
     // Lee columnas de la BD, convierte el estado a enum y busca el cliente asociado por RUT.
     private Despacho mapearDespacho(ResultSet rs) throws SQLException {
         String num_despacho=rs.getString("num_despacho");
@@ -356,6 +357,10 @@ public class DespachoRepository {
                         "Solo se puede cancelar un despacho existente que esté pendiente.");
             }
         }
+    }
+
+    public void consultarNumeroDespacho(){
+
     }
 
 }

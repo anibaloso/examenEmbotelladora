@@ -6,7 +6,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
 
 public class MenuPrincipalController {
@@ -33,7 +32,7 @@ public class MenuPrincipalController {
     private void abrirMostrarProducto(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/muestra-productos.fxml")
+                    getClass().getResource("/divas/pruebaexamen/consultar-inventario.fxml")
             );
             Parent root = loader.load();
 
@@ -69,7 +68,7 @@ public class MenuPrincipalController {
     private void consultarInventario(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/consultar-inventario.fxml")
+                    getClass().getResource("/divas/pruebaexamen/historial-despachos.fxml")
             );
             Parent root = loader.load();
 
@@ -161,7 +160,7 @@ public class MenuPrincipalController {
     private void consultarHistorialDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/historial-despachos.fxml")
+                    getClass().getResource("/divas/pruebaexamen/muestra-productos.fxml")
             );
             Parent root = loader.load();
 

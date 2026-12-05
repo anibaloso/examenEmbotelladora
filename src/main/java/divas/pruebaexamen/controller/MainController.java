@@ -1,11 +1,7 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.repository.ProductoRepository;
-import divas.pruebaexamen.modelo.AguaEmbotellada;
-import divas.pruebaexamen.modelo.BebidaCarbonatada;
-import divas.pruebaexamen.modelo.BebidaNatural;
 import divas.pruebaexamen.modelo.Producto;
-import javafx.beans.property.SimpleObjectProperty;
+import divas.pruebaexamen.repository.ProductoRepository;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

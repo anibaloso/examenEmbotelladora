@@ -3,12 +3,13 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="242.0" prefWidth="281.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="242.0" prefWidth="281.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="divas.pruebaexamen.controller.DetalleDespachoConsultar">
    <children>
-      <ComboBox layoutX="119.0" layoutY="80.0" prefHeight="25.0" prefWidth="148.0" /> <!--onAction="#cbBuscarNumDespacho"-->
+      <ComboBox fx:id="cbNumeroDespacho" layoutX="119.0" layoutY="80.0" prefHeight="25.0" prefWidth="148.0" /> <!--onAction="#cbBuscarNumDespacho"-->
       <Label layoutX="23.0" layoutY="84.0" text="N° Despacho" />
       <Button layoutX="193.0" layoutY="157.0" mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
-      <Button layoutX="31.0" layoutY="157.0" mnemonicParsing="false" text="Buscar N° Despacho" />
+      <Button layoutX="31.0" layoutY="157.0" mnemonicParsing="false" onAction="#obtenerPorNumeroDespacho" text="Buscar N° Despacho" /> <!--onAction="#buscarNumeroDespacho"-->
       <Label layoutX="58.0" layoutY="21.0" text="Consultar numero de despacho" />
    </children>
 </Pane>

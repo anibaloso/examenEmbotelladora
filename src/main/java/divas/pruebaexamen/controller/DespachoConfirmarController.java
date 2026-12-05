@@ -2,7 +2,6 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Despacho;
 import divas.pruebaexamen.modelo.DetalleDespacho;
-import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.repository.ProductoRepository;
 import divas.pruebaexamen.util.Alertas;
@@ -17,7 +16,6 @@ import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import java.text.NumberFormat;
@@ -26,7 +24,7 @@ import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ConfirmarDespachoController {
+public class DespachoConfirmarController {
 
     @FXML ComboBox<String> cbBusquedaNumeroDespacho;
     @FXML TableView<DetalleDespacho> tvConfirmarDespacho;
@@ -44,6 +42,7 @@ public class ConfirmarDespachoController {
 //        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
 //        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
 //        colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
+
         // -----------------------------revisar-----------------------------
         // 1. Código del producto (desde DetalleDespacho -> Producto)
         colCodigo.setCellValueFactory(cellData -> {

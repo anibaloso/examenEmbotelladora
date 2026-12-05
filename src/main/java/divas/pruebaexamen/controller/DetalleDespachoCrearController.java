@@ -19,7 +19,7 @@ import divas.pruebaexamen.util.Alertas;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CrearDetalleDespachoController {
+public class DetalleDespachoCrearController {
 
     // exp: Ahora los combos guardan objetos completos para obtener número, código, precio y stock.
     @FXML private ComboBox<Despacho> cbNumeroDespachos;

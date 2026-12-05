@@ -1,5 +1,7 @@
 package divas.pruebaexamen.modelo;
 
+import divas.pruebaexamen.exception.StockInsuficienteException;
+
 public  abstract class Producto {
 
     protected String codigo;
@@ -12,9 +14,9 @@ public  abstract class Producto {
     public Producto() {
     }
 
-    public Producto(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml) {
+    public Producto(String codigo, String tipo_producto, String nombre, double precio_unitario, int stock, int volumen_ml) {
         this.codigo = codigo;
-        this.tipo_producto=tipo_producto;
+        this.tipo_producto = tipo_producto;
         this.nombre = nombre;
         setPrecio_unitario(precio_unitario);
         setStock(stock);
@@ -93,16 +95,27 @@ public  abstract class Producto {
                 '}';
     }
 
-    public double getValorTotal(){
+    public double getValorTotal() {
         return calcularPrecio();
     }
 
+    public void agregarStock(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad a agregar debe ser mayor que cero.");
+        }
 
-    public void agregarStock(int cantidad){
-
+        setStock(Math.addExact(this.stock, cantidad));
     }
 
-    public void descontarStock(int cantidad){
+    public void descontarStock(int cantidad) throws StockInsuficienteException {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad a descontar debe ser mayor que cero.");
+        }
 
+        if (cantidad > this.stock) {
+            throw new StockInsuficienteException(this.codigo, cantidad, this.stock);
+        }
+
+        setStock(this.stock - cantidad);
     }
 }

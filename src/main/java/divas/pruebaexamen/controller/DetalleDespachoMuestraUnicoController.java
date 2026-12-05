@@ -49,7 +49,7 @@ public class DetalleDespachoMuestraUnicoController {
         lblNumDespacho.setText("Despacho N° " + despacho.getNumeroDespacho());
         lblNombreClienteDespacho.setText("Cliente: " + nombreCliente);
         lblFechaDespacho.setText("Fecha: " + despacho.getFecha());
-        lblEstadoDespacho.setText("Estado: " + despacho.getTipoEstadoDespacho().getEstado());
+        lblEstadoDespacho.setText("Estado: " + despacho.getEstado());
 
         tvMuestraDespacho.getItems().setAll(detalles);
     }

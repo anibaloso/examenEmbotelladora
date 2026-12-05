@@ -10,24 +10,28 @@ public class Despacho {
     private Date fecha;
     private Cliente cliente;
     private List<DetalleDespacho> detalles;
-    private EstadoDespacho tipoEstadoDespacho;
+    // exp: el estado se guarda como enum directamente, sin clase envoltorio.
+    private EstadoDespacho estado;
 
     public Despacho() {
+        // exp: todo despacho nuevo parte en PENDIENTE.
+        this.estado = EstadoDespacho.PENDIENTE;
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, List<DetalleDespacho> detalles,TipoEstadoDespacho tipoEstadoDespacho) {
+    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, List<DetalleDespacho> detalles, EstadoDespacho estado) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
         this.detalles = detalles;
-        this.tipoEstadoDespacho = new EstadoDespacho();
+        // exp: antes se ignoraba el estado recibido y se dejaba siempre PENDIENTE.
+        this.estado = estado;
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, EstadoDespacho tipoEstadoDespacho) {
+    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, EstadoDespacho estado) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
-        this.tipoEstadoDespacho = tipoEstadoDespacho;
+        this.estado = estado;
     }
 
     public String getNumeroDespacho() {
@@ -62,12 +66,12 @@ public class Despacho {
         this.detalles = detalles;
     }
 
-    public EstadoDespacho getTipoEstadoDespacho() {
-        return tipoEstadoDespacho;
+    public EstadoDespacho getEstado() {
+        return estado;
     }
 
-    public void setTipoEstadoDespacho(EstadoDespacho tipoEstadoDespacho) {
-        this.tipoEstadoDespacho = tipoEstadoDespacho;
+    public void setEstado(EstadoDespacho estado) {
+        this.estado = estado;
     }
 
     public List<DetalleDespacho> agregarDetalle(Producto producto, int cantidad) {
@@ -117,17 +121,12 @@ public class Despacho {
     }
 
     public void confirmarDespacho(){
-        if(this.tipoEstadoDespacho!=null ){
-            tipoEstadoDespacho.setEstado(TipoEstadoDespacho.CONFIRMADO);
-//                    setEstado(TipoEstadoDespacho.CONFIRMADO);
-        }
-
+        // exp: ahora el enum se asigna directo, sin objeto envoltorio.
+        this.estado = EstadoDespacho.CONFIRMADO;
     }
 
     public void cancelarDespacho(){
-        if(this.tipoEstadoDespacho!=null){
-            tipoEstadoDespacho.setEstado(TipoEstadoDespacho.CANCELADO);
-        }
+        this.estado = EstadoDespacho.CANCELADO;
     }
 
 }

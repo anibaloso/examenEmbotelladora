@@ -1,17 +1,8 @@
 package divas.pruebaexamen.modelo;
 
-public class EstadoDespacho {
-    private TipoEstadoDespacho estado;
-
-    public EstadoDespacho() {
-        this.estado=TipoEstadoDespacho.PENDIENTE;
-    }
-
-    public TipoEstadoDespacho getEstado() {
-        return estado;
-    }
-
-    public void setEstado(TipoEstadoDespacho estado) {
-        this.estado = estado;
-    }
+// exp: enum único que reemplaza a TipoEstadoDespacho y a la clase envoltorio.
+public enum EstadoDespacho {
+    PENDIENTE,
+    CONFIRMADO,
+    CANCELADO
 }

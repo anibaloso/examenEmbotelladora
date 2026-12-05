@@ -1,69 +1,62 @@
 package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.repository.DespachoRepository;
-import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
+import divas.pruebaexamen.modelo.DetalleDespacho;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 public class DetalleDespachoMuestraUnicoController {
 
     @FXML private Label lblNumDespacho;
-    @FXML private Label lblFechaDespacho;
     @FXML private Label lblNombreClienteDespacho;
+    @FXML private Label lblFechaDespacho;
     @FXML private Label lblEstadoDespacho;
 
-    @FXML private TableView<Despacho> tvMuestraDespacho;
-
-    @FXML private TableColumn<Despacho,String> colCodigo;
-    @FXML private TableColumn<Despacho,String> colNombre;
-    @FXML private TableColumn<Despacho,String> colCantidad;
-    @FXML private TableColumn<Despacho,String> colValor;
-
-    DespachoRepository despachoRepository= new DespachoRepository();
+    @FXML private TableView<DetalleDespacho> tvMuestraDespacho;
+    @FXML private TableColumn<DetalleDespacho, String> colCodigo;
+    @FXML private TableColumn<DetalleDespacho, String> colNombre;
+    @FXML private TableColumn<DetalleDespacho, Integer> colCantidad;
+    @FXML private TableColumn<DetalleDespacho, Double> colValor;
 
     @FXML
-    public void initialize(){
-        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        mostrarTabla();
+    private void initialize() {
+        colCodigo.setCellValueFactory(fila ->
+                new ReadOnlyStringWrapper(fila.getValue().getProducto().getCodigo()));
+
+        colNombre.setCellValueFactory(fila ->
+                new ReadOnlyStringWrapper(fila.getValue().getProducto().getNombre()));
+
+        colCantidad.setCellValueFactory(fila ->
+                new ReadOnlyObjectWrapper<>(fila.getValue().getCantidad()));
+
+        colValor.setCellValueFactory(fila ->
+                new ReadOnlyObjectWrapper<>(fila.getValue().calcularSubtotal()));
     }
 
-    private void mostrarTabla() {
-        tvMuestraDespacho.setItems(FXCollections.observableArrayList(despachoRepository.mostrarTodosDespachos()));
-    }
-
-    @FXML
-    private void obtenerPorNumeroDespacho(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/mostrar-despacho.fxml")
-            );
-            Parent root = loader.load();
-
-            Stage nuevaVentana = new Stage();
-            nuevaVentana.setTitle("Crear nuevo Despachocre");
-            nuevaVentana.setScene(new Scene(root));
-            nuevaVentana.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
+    public void mostrarDespacho(Despacho despacho, List<DetalleDespacho> detalles) {
+        String nombreCliente = "Sin datos";
+        if (despacho.getCliente() != null) {
+            nombreCliente = despacho.getCliente().getNombre();
         }
+
+        lblNumDespacho.setText("Despacho N° " + despacho.getNumeroDespacho());
+        lblNombreClienteDespacho.setText("Cliente: " + nombreCliente);
+        lblFechaDespacho.setText("Fecha: " + despacho.getFecha());
+        lblEstadoDespacho.setText("Estado: " + despacho.getTipoEstadoDespacho().getEstado());
+
+        tvMuestraDespacho.getItems().setAll(detalles);
     }
 
     @FXML
-    private void cancelar(ActionEvent event){
-        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-        stage.close();
+    private void cerrar() {
+        Stage ventana = (Stage) tvMuestraDespacho.getScene().getWindow();
+        ventana.close();
     }
 }

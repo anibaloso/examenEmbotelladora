@@ -92,7 +92,8 @@ public class DespachoCrearController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Agregar productos a un despacho", e);
         }
     }
 

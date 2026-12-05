@@ -1,5 +1,6 @@
 package divas.pruebaexamen.controller;
 
+import divas.pruebaexamen.util.Alertas;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -24,7 +25,8 @@ public class MenuPrincipalController {
             nuevaVentana.setScene(new Scene(root));
             nuevaVentana.show();
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Agregar Producto", e);
         }
     }
 
@@ -42,7 +44,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Mostrar Producto", e);
         }
     }
 
@@ -60,7 +63,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Registrar nueva Produccion", e);
         }
     }
 
@@ -78,7 +82,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Consultar Inventario", e);
         }
     }
 
@@ -96,7 +101,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Cliente nuevo", e);
         }
     }
 
@@ -114,7 +120,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Crear despacho", e);
         }
     }
 
@@ -132,7 +139,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Agregar productos a despacho", e);
         }
     }
 
@@ -151,7 +159,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Confirmar despacho", e);
         }
     }
 
@@ -170,7 +179,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Historial Despacho", e);
         }
     }
 
@@ -188,7 +198,8 @@ public class MenuPrincipalController {
             nuevaVentana.show();
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // exp: avisa al usuario si la vista no se puede abrir.
+            Alertas.errorVista("Detalle Despacho", e);
         }
     }
 

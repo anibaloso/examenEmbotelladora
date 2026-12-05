@@ -17,6 +17,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.stage.Stage;
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -26,7 +27,7 @@ import java.util.List;
 
 public class DespachoConfirmarController {
 
-    @FXML ComboBox<String> cbBusquedaNumeroDespacho;
+    @FXML ComboBox<Despacho> cbBusquedaNumeroDespacho;
     @FXML TableView<DetalleDespacho> tvConfirmarDespacho;
     @FXML TableColumn<DetalleDespacho,String> colCodigo;
     @FXML TableColumn<DetalleDespacho,String> colNombre;
@@ -76,25 +77,42 @@ public class DespachoConfirmarController {
         });
         // -----------------------------revisar-----------------------------
 
+        // exp: se configura cómo se ve cada despacho: "N° numero - cliente".
+        cbBusquedaNumeroDespacho.setCellFactory(lista -> new ListCell<Despacho>() {
+            @Override
+            protected void updateItem(Despacho despacho, boolean empty) {
+                super.updateItem(despacho, empty);
+                setText(empty || despacho == null ? "" : textoDespacho(despacho));
+            }
+        });
+
+        // exp: el texto que se ve cuando el combo está cerrado.
+        cbBusquedaNumeroDespacho.setButtonCell(new ListCell<Despacho>() {
+            @Override
+            protected void updateItem(Despacho despacho, boolean empty) {
+                super.updateItem(despacho, empty);
+                setText(empty || despacho == null ? "" : textoDespacho(despacho));
+            }
+        });
 
         busquedaNumeroDespacho();
 
-        cbBusquedaNumeroDespacho.getSelectionModel().selectedItemProperty().addListener((observableValue, oldValue, newValue) ->{
-            if(newValue!=null && !newValue.isBlank()){
-                try{
-                        cargarTabla(Integer.parseInt(newValue.trim()));
+        cbBusquedaNumeroDespacho.getSelectionModel().selectedItemProperty().addListener((observableValue, oldValue, newValue) -> {
+            if (newValue != null && newValue.getNumeroDespacho() != null
+                    && !newValue.getNumeroDespacho().isBlank()) {
+                try {
+                    cargarTabla(Integer.parseInt(newValue.getNumeroDespacho().trim()));
                 } catch (NumberFormatException e) {
                     tvConfirmarDespacho.getItems().clear();
                     lblTotales.setText("");
                 }
-
-            }else {
+            } else {
                 tvConfirmarDespacho.getItems().clear();
                 lblTotales.setText("");
             }
         });
 
-        if(!cbBusquedaNumeroDespacho.getItems().isEmpty()){
+        if (!cbBusquedaNumeroDespacho.getItems().isEmpty()) {
             cbBusquedaNumeroDespacho.getSelectionModel().selectFirst();
         }
 
@@ -180,16 +198,17 @@ public void confirmarPedido(ActionEvent actionEvent) {
         }
     }
 
-    // exp: Convierte el texto del combo a int y valida que sea un número de despacho usable.
+    // exp: lee el número desde el Despacho seleccionado.
     private int obtenerNumeroDespachoSeleccionado() throws DespachoInvalidoException {
-        String valor = cbBusquedaNumeroDespacho.getValue();
+        Despacho despacho = cbBusquedaNumeroDespacho.getValue();
 
-        if (valor == null || valor.isBlank()) {
+        if (despacho == null || despacho.getNumeroDespacho() == null
+                || despacho.getNumeroDespacho().isBlank()) {
             throw new DespachoInvalidoException("Selecciona un despacho.");
         }
 
         try {
-            return Integer.parseInt(valor.trim());
+            return Integer.parseInt(despacho.getNumeroDespacho().trim());
         } catch (NumberFormatException e) {
             throw new DespachoInvalidoException(
                     "El número de despacho seleccionado no es válido.");
@@ -198,16 +217,27 @@ public void confirmarPedido(ActionEvent actionEvent) {
 
     @FXML
     public void busquedaNumeroDespacho() {
-        List<Despacho> listaDespachos= despachoRepository.mostrarTodosDespachos();
-        List<String> numDespachos= new ArrayList<>();
+        List<Despacho> listaDespachos = despachoRepository.mostrarTodosDespachos();
+        List<Despacho> despachosValidos = new ArrayList<>();
 
-        for (Despacho despacho: listaDespachos){
-            if(!despacho.getNumeroDespacho().isBlank()){
-                numDespachos.add(despacho.getNumeroDespacho());
+        for (Despacho despacho : listaDespachos) {
+            if (despacho.getNumeroDespacho() != null && !despacho.getNumeroDespacho().isBlank()) {
+                despachosValidos.add(despacho);
             }
         }
-        cbBusquedaNumeroDespacho.setItems(FXCollections.observableArrayList(numDespachos));
+        cbBusquedaNumeroDespacho.setItems(FXCollections.observableArrayList(despachosValidos));
+    }
 
+    // exp: arma el texto visible del despacho con número y cliente.
+    private String textoDespacho(Despacho despacho) {
+        String numero = despacho.getNumeroDespacho() != null
+                ? despacho.getNumeroDespacho()
+                : "?";
+        String cliente = (despacho.getCliente() != null
+                && despacho.getCliente().getNombre() != null)
+                ? despacho.getCliente().getNombre()
+                : "";
+        return "N° " + numero + " - " + cliente;
     }
 
     @FXML

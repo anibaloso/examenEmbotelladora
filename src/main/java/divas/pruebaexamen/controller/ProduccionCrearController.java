@@ -32,22 +32,31 @@ public class ProduccionCrearController {
     private void mostrarNombreProducto(){
         List<Producto> listaProductos = productoRepository.obtenerTodos();
         List<String> productos=new ArrayList<>();
+        List<String> nombreProductos= new ArrayList<>();
+        List<String> listado=new ArrayList<>();
 
         for(Producto producto:listaProductos){
             if (producto.getCodigo()!=null){
                 productos.add(producto.getCodigo());
+                nombreProductos.add(producto.getNombre());
+                String codigoNombre=producto.getCodigo()+" / "+producto.getNombre();
+                listado.add(codigoNombre);
             }
         }
-        cbCodigoProducto.setItems(FXCollections.observableArrayList(productos));
+        cbCodigoProducto.setItems(FXCollections.observableArrayList(listado));
     }
 
     @FXML
     private void agregarProduccion() {
         String nomProducto = cbCodigoProducto.getValue();
+        String codigo="";
 
         if (nomProducto == null || nomProducto.isBlank()) {
             new Alert(Alert.AlertType.WARNING, "Selecciona un producto.").showAndWait();
             return;
+        }else{
+            String[] cadenaCodigo=nomProducto.split("/");
+            codigo= cadenaCodigo[0].trim();
         }
 
         int cantidad;
@@ -66,7 +75,7 @@ public class ProduccionCrearController {
         boolean guardado;
 
         try {
-            guardado = productoRepository.registrarProduccion(nomProducto, cantidad);
+            guardado = productoRepository.registrarProduccion(codigo, cantidad);
         } catch (ProductoNoEncontradoException e) {
             new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
             return;

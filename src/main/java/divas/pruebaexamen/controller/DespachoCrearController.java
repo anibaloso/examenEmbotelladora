@@ -109,7 +109,8 @@ public class DespachoCrearController {
 
             java.sql.Date fechaSql = java.sql.Date.valueOf(fechaDespacho);
 
-            EstadoDespacho estado = new EstadoDespacho(); // queda PENDIENTE por defecto
+            // exp: todo despacho nuevo se crea explícitamente en PENDIENTE.
+            EstadoDespacho estado = EstadoDespacho.PENDIENTE;
 
             Despacho despacho = new Despacho(
                     null,

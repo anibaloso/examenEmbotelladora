@@ -21,7 +21,7 @@
        <Label fx:id="lblTotales" layoutX="14.0" layoutY="295.0" />
       <Button layoutX="14.0" layoutY="324.0" mnemonicParsing="false" onAction="#confirmarPedido" prefHeight="25.0" prefWidth="117.0" text="Confirmar pedido" />
       <Button layoutX="154.0" layoutY="324.0" mnemonicParsing="false" onAction="#cancelarPedido" prefHeight="25.0" prefWidth="117.0" text="Cancelar Pedido" />
-      <ComboBox fx:id="cbBusquedaNumeroDespacho" layoutX="158.0" layoutY="55.0" onAction="#busquedaNumeroDespacho" prefWidth="150.0" />
+      <ComboBox fx:id="cbBusquedaNumeroDespacho" layoutX="158.0" layoutY="55.0" prefWidth="250.0" />
       <Button layoutX="290.0" layoutY="324.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="108.0" text="Salir" />
    </children>
 </Pane>

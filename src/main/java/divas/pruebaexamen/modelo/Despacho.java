@@ -2,6 +2,7 @@ package divas.pruebaexamen.modelo;
 
 import java.util.Date;
 import java.util.List;
+import java.util.ArrayList;
 
 public class Despacho {
 
@@ -69,8 +70,25 @@ public class Despacho {
         this.tipoEstadoDespacho = tipoEstadoDespacho;
     }
 
-    public List<DetalleDespacho> agregarDetalle(Producto producto, int cantidad){
-        return detalles;
+    public List<DetalleDespacho> agregarDetalle(Producto producto, int cantidad) {
+        if (producto == null) {
+            throw new IllegalArgumentException("Selecciona un producto.");
+        }
+
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
+        }
+
+        if (this.detalles == null) {
+            this.detalles = new ArrayList<>();
+        }
+
+        DetalleDespacho detalle = new DetalleDespacho(
+                producto, cantidad, producto.getPrecio_unitario()
+        );
+
+        this.detalles.add(detalle);
+        return this.detalles;
     }
 
     //calcularTotal: recorre detalles, suma subtotales y devuelve el monto del despacho

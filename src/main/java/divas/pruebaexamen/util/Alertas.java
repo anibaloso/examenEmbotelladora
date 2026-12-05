@@ -23,6 +23,22 @@ public final class Alertas {
         mostrar("Error", mensaje, "#c62828");
     }
 
+    // exp: avisa cuando una vista no se puede abrir, mostrando la causa real del error.
+    public static void errorVista(String titulo, Throwable e) {
+        e.printStackTrace();
+
+        Throwable causa = e;
+        while (causa.getCause() != null && causa.getCause() != causa) {
+            causa = causa.getCause();
+        }
+
+        String detalle = (causa.getMessage() != null && !causa.getMessage().isBlank())
+                ? causa.getMessage()
+                : "Archivo FXML no encontrado.";
+
+        error("No se pudo abrir la vista \"" + titulo + "\".\n" + detalle);
+    }
+
     // exp: Notificación de advertencia (duplicados, stock insuficiente), con título "Advertencia".
     public static void advertencia(String mensaje) {
         mostrar("Advertencia", mensaje, "#ef6c00");

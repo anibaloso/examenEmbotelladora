@@ -4,11 +4,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="446.0"
-      xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="divas.pruebaexamen.controller.InventarioController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="446.0" xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.InventarioController">
    <children>
-      <Label layoutX="145.0" layoutY="14.0" text="Consultar Inventario">
+      <Label layoutX="149.0" layoutY="14.0" text="Mostrar Productos">
          <font>
             <Font size="18.0" />
          </font></Label>
@@ -22,6 +21,6 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Button layoutX="165.0" layoutY="337.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="120.0" text="Cancelar" />
+      <Button layoutX="165.0" layoutY="337.0" mnemonicParsing="false" onAction="#cerrarVentana" prefHeight="25.0" prefWidth="120.0" text="Cancelar" />
    </children>
 </Pane>

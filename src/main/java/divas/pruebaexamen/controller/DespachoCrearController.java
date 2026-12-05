@@ -45,7 +45,8 @@ public class DespachoCrearController {
     }
 
     private void cargarNumeroDespacho(){
-        lblNumeroDespacho.setText("Automático");
+        int numeroDespacho=despachoRepository.consultarNumeroDespacho();
+        lblNumeroDespacho.setText(String.valueOf(numeroDespacho));
     }
 
     private void mostrarFecha(){

@@ -44,9 +44,6 @@ public class DetalleDespachoConsultar {
         cbNumeroDespacho.setItems(FXCollections.observableArrayList(numerosDespachos));
     }
 
-//    public void
-
-
 
     @FXML
     private void buscarNumeroDespacho(int numero){

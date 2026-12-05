@@ -16,7 +16,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Set;
 
@@ -130,7 +130,7 @@ public class DespachoRepository {
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setDate(1, new java.sql.Date(despacho.getFecha().getTime()));
+            ps.setDate(1, java.sql.Date.valueOf(despacho.getFecha()));
             ps.setString(2, despacho.getCliente().getRut());
             ps.setString(3, "");
             ps.setString(4, despacho.getEstado().name());
@@ -153,7 +153,9 @@ public class DespachoRepository {
     // Lee columnas de la BD, convierte el estado a enum y busca el cliente asociado por RUT.
     private Despacho mapearDespacho(ResultSet rs) throws SQLException {
         String num_despacho=rs.getString("num_despacho");
-        Date fecha=rs.getDate("fecha");
+        // exp: se lee la fecha como LocalDate y se tolera un valor nulo en la BD.
+        java.sql.Date fechaSql=rs.getDate("fecha");
+        LocalDate fecha=fechaSql!=null ? fechaSql.toLocalDate() : null;
         String rut_cliente=rs.getString("rut_cliente");
         String estadoTexto=rs.getString("estado");
 

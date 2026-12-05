@@ -12,7 +12,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
-import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class DespachoHistorialController {
@@ -51,7 +51,8 @@ public class DespachoHistorialController {
             Despacho despacho = cell.getValue();
             String fecha = "";
             if (despacho.getFecha() != null) {
-                fecha = new SimpleDateFormat("dd/MM/yyyy").format(despacho.getFecha());
+                // exp: LocalDate se formatea con DateTimeFormatter.
+                fecha = despacho.getFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
             }
             return new SimpleStringProperty(fecha);
         });

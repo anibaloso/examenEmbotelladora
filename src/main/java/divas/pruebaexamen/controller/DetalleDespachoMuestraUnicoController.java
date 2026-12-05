@@ -10,6 +10,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
 
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class DetalleDespachoMuestraUnicoController {
@@ -48,7 +49,11 @@ public class DetalleDespachoMuestraUnicoController {
 
         lblNumDespacho.setText("Despacho N° " + despacho.getNumeroDespacho());
         lblNombreClienteDespacho.setText("Cliente: " + nombreCliente);
-        lblFechaDespacho.setText("Fecha: " + despacho.getFecha());
+        // exp: LocalDate se muestra con el mismo formato que el historial.
+        String fecha = despacho.getFecha() != null
+                ? despacho.getFecha().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                : "";
+        lblFechaDespacho.setText("Fecha: " + fecha);
         lblEstadoDespacho.setText("Estado: " + despacho.getEstado());
 
         tvMuestraDespacho.getItems().setAll(detalles);

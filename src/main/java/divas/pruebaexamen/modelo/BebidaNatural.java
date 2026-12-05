@@ -2,24 +2,24 @@ package divas.pruebaexamen.modelo;
 
 public class BebidaNatural extends Producto{
 
-    private double porcentajeFfruta;
+    private double porcentajeFruta;
     private boolean contieneConservantes;
 
     public BebidaNatural() {
     }
 
-    public BebidaNatural(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml, double porcentajeFfruta, boolean contieneConservantes) {
+    public BebidaNatural(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml, double porcentajeFruta, boolean contieneConservantes) {
         super(codigo, tipo_producto,nombre, precio_unitario, stock, volumen_ml);
-        this.porcentajeFfruta = porcentajeFfruta;
+        this.porcentajeFruta = porcentajeFruta;
         this.contieneConservantes = contieneConservantes;
     }
 
-    public double getPorcentajeFfruta() {
-        return porcentajeFfruta;
+    public double getPorcentajefruta() {
+        return porcentajeFruta;
     }
 
-    public void setPorcentajeFfruta(double porcentajeFfruta) {
-        this.porcentajeFfruta = porcentajeFfruta;
+    public void setPorcentajefruta(double porcentajefruta) {
+        this.porcentajeFruta = porcentajeFruta;
     }
 
     public boolean isContieneConservantes() {
@@ -36,13 +36,19 @@ public class BebidaNatural extends Producto{
 
     @Override
     public double calcularPrecio() {
-
         double resultado=super.precio_unitario * super.stock;
-        return ((resultado/100)*porcentajeFfruta)+resultado;
+        double porcentaje=1;
+        if (porcentajeFruta>=80){
+            porcentaje +=0.3;
+        } else if (porcentajeFruta>=50) {
+            porcentaje+=0.2;
+        }
+        return resultado*porcentaje;
     }
+
 
     @Override
     public String obtenerDescripcion() {
-        return "";
+        return super.toString();
     }
 }

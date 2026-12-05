@@ -37,7 +37,14 @@ public class AguaEmbotellada extends Producto{
     @Override
     public double calcularPrecio() {
         double resultado=super.precio_unitario * super.stock;
-        return (resultado*1.3);
+
+        double porcentaje=1;
+        if (tipo_agua.equalsIgnoreCase("saborizada")){
+            porcentaje +=0.35;
+        } else if (tipo_agua.equalsIgnoreCase("mineral")){
+            porcentaje+=0.2;
+        }
+        return (resultado*porcentaje);
     }
 
     @Override

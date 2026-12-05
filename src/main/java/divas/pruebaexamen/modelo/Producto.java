@@ -85,11 +85,11 @@ public  abstract class Producto {
     @Override
     public String toString() {
         return "Producto{" +
-                "codigo='" + codigo + '\'' +
-                ", nombre='" + nombre + '\'' +
-                ", precio_unitario=" + precio_unitario +
-                ", stock=" + stock +
-                ", volumen_ml=" + volumen_ml +
+                "codigo='" + this.getCodigo() + '\'' +
+                ", nombre='" + this.getNombre() + '\'' +
+                ", precio_unitario=" + this.getPrecio_unitario() +
+                ", stock=" + this.getStock() +
+                ", volumen_ml=" + this.getVolumen_ml() +
                 '}';
     }
 

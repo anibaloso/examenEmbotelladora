@@ -66,7 +66,7 @@ public class ProductoRepository {
             } else if (producto instanceof BebidaNatural bebidaNatural) {
                 ps.setObject(7,null);
                 ps.setObject(8,null);
-                ps.setDouble(9,bebidaNatural.getPorcentajeFfruta());
+                ps.setDouble(9,bebidaNatural.getPorcentajefruta());
                 ps.setBoolean(10,bebidaNatural.isContieneConservantes());
                 ps.setObject(11,null);
                 ps.setObject(12,null);

@@ -1,8 +1,8 @@
 package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Despacho;
+import divas.pruebaexamen.modelo.EstadoDespacho;
 import divas.pruebaexamen.modelo.Producto;
-import divas.pruebaexamen.modelo.TipoEstadoDespacho;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.repository.ProductoRepository;
 import javafx.collections.FXCollections;
@@ -41,8 +41,7 @@ public class CrearDetalleDespachoController {
 
         // exp: Solo se pueden agregar productos a despachos que siguen PENDIENTES.
         for (Despacho despacho : despachos) {
-            if (despacho.getTipoEstadoDespacho() != null
-                    && despacho.getTipoEstadoDespacho().getEstado() == TipoEstadoDespacho.PENDIENTE) {
+            if (despacho.getEstado() == EstadoDespacho.PENDIENTE) {
                 pendientes.add(despacho);
             }
         }

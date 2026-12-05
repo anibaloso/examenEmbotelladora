@@ -9,24 +9,28 @@ public class Despacho {
     private Date fecha;
     private Cliente cliente;
     private List<DetalleDespacho> detalles;
-    private EstadoDespacho tipoEstadoDespacho;
+    private EstadoDespacho estado;
 
     public Despacho() {
+        // exp: el estado por defecto ahora es el enum directamente.
+        this.estado = EstadoDespacho.PENDIENTE;
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, List<DetalleDespacho> detalles,TipoEstadoDespacho tipoEstadoDespacho) {
+    public Despacho(String numeroDespacho, Date fecha, Cliente cliente,
+                    List<DetalleDespacho> detalles, EstadoDespacho estado) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
         this.detalles = detalles;
-        this.tipoEstadoDespacho = new EstadoDespacho();
+        this.estado = estado;   // exp: antes se ignoraba el parámetro.
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, EstadoDespacho tipoEstadoDespacho) {
+    public Despacho(String numeroDespacho, Date fecha, Cliente cliente,
+                    EstadoDespacho estado) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
-        this.tipoEstadoDespacho = tipoEstadoDespacho;
+        this.estado = estado;
     }
 
     public String getNumeroDespacho() {
@@ -61,22 +65,20 @@ public class Despacho {
         this.detalles = detalles;
     }
 
-    public EstadoDespacho getTipoEstadoDespacho() {
-        return tipoEstadoDespacho;
+    public EstadoDespacho getEstado() {
+        return estado;
     }
 
-    public void setTipoEstadoDespacho(EstadoDespacho tipoEstadoDespacho) {
-        this.tipoEstadoDespacho = tipoEstadoDespacho;
+    public void setEstado(EstadoDespacho estado) {
+        this.estado = estado;
     }
 
-    public List<DetalleDespacho> agregarDetalle(Producto producto, int cantidad){
+    public List<DetalleDespacho> agregarDetalle(Producto producto, int cantidad) {
         return detalles;
     }
 
-    //calcularTotal: recorre detalles, suma subtotales y devuelve el monto del despacho
     public double calcularTotal() {
         double total = 0;
-
         if (detalles != null) {
             for (DetalleDespacho detalle : detalles) {
                 total += detalle.calcularSubtotal();
@@ -85,31 +87,25 @@ public class Despacho {
         return total;
     }
 
-    //calcularTotalUnidades devuelve el total de las unidades de cada fila
     public int calcularTotalUnidades() {
         int unidades = 0;
-
         if (detalles != null) {
             for (DetalleDespacho detalle : detalles) {
                 unidades += detalle.getCantidad();
             }
         }
-
         return unidades;
     }
 
-    public void confirmarDespacho(){
-        if(this.tipoEstadoDespacho!=null ){
-            tipoEstadoDespacho.setEstado(TipoEstadoDespacho.CONFIRMADO);
-//                    setEstado(TipoEstadoDespacho.CONFIRMADO);
-        }
-
-    }
-
-    public void cancelarDespacho(){
-        if(this.tipoEstadoDespacho!=null){
-            tipoEstadoDespacho.setEstado(TipoEstadoDespacho.CANCELADO);
+    public void confirmarDespacho() {
+        if (this.estado != null) {
+            this.estado = EstadoDespacho.CONFIRMADO;
         }
     }
 
+    public void cancelarDespacho() {
+        if (this.estado != null) {
+            this.estado = EstadoDespacho.CANCELADO;
+        }
+    }
 }

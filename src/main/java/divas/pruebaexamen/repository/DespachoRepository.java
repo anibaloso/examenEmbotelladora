@@ -133,8 +133,7 @@ public class DespachoRepository {
             ps.setDate(1, new java.sql.Date(despacho.getFecha().getTime()));
             ps.setString(2, despacho.getCliente().getRut());
             ps.setString(3, "");
-            ps.setString(4, despacho.getTipoEstadoDespacho().getEstado().name());
-
+            ps.setString(4, despacho.getEstado().name());
             ps.executeUpdate();
 
             try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -156,20 +155,17 @@ public class DespachoRepository {
         String rut_cliente=rs.getString("rut_cliente");
         String estadoTexto=rs.getString("estado");
 
-        TipoEstadoDespacho tipoEstadoDespacho = TipoEstadoDespacho.PENDIENTE;
+        EstadoDespacho estadoDespacho = EstadoDespacho.PENDIENTE;
         if (estadoTexto != null && !estadoTexto.isBlank()) {
             try {
-                tipoEstadoDespacho = TipoEstadoDespacho.valueOf(
+                estadoDespacho = EstadoDespacho.valueOf(
                         estadoTexto.trim().toUpperCase().replace(" ", "_")
                 );
             } catch (IllegalArgumentException e) {
                 System.err.println("Estado de despacho desconocido: " + estadoTexto);
-                tipoEstadoDespacho = TipoEstadoDespacho.PENDIENTE; // o definir DESCONOCIDO
+                estadoDespacho = EstadoDespacho.PENDIENTE;
             }
         }
-
-        EstadoDespacho estadoDespacho= new EstadoDespacho();
-        estadoDespacho.setEstado(tipoEstadoDespacho);
 
         Cliente cliente=buscarClientePorRut(rut_cliente);
 
@@ -316,7 +312,7 @@ public class DespachoRepository {
                 }
 
                 try (PreparedStatement ps = con.prepareStatement(sqlConfirmar)) {
-                    ps.setString(1, TipoEstadoDespacho.CONFIRMADO.name());
+                    ps.setString(1, EstadoDespacho.CONFIRMADO.name());
                     ps.setInt(2, numeroDespacho);
                     ps.executeUpdate();
                 }
@@ -345,9 +341,9 @@ public class DespachoRepository {
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, TipoEstadoDespacho.CANCELADO.name()); // Nuevo estado
-            ps.setInt(2, numeroDespacho);                         // Despacho seleccionado
-            ps.setString(3, TipoEstadoDespacho.PENDIENTE.name()); // Estado requerido
+            ps.setString(1, EstadoDespacho.CANCELADO.name());
+            ps.setInt(2, numeroDespacho);
+            ps.setString(3, EstadoDespacho.PENDIENTE.name());
 
             int filasActualizadas = ps.executeUpdate();
 

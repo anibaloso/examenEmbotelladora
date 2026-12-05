@@ -60,9 +60,8 @@ public class HistorialDespachosController {
         colEstado.setCellValueFactory(cell -> {
             Despacho despacho = cell.getValue();
             String estado = "";
-            if (despacho.getTipoEstadoDespacho() != null
-                    && despacho.getTipoEstadoDespacho().getEstado() != null) {
-                estado = despacho.getTipoEstadoDespacho().getEstado().name();
+            if (despacho.getEstado() != null) {
+                estado = despacho.getEstado().name();
             }
             return new SimpleStringProperty(estado);
         });

@@ -85,7 +85,7 @@ public class ProductoNuevoController {
 
         if (tipoBebida.equals("Carbonatada")){
             double nivelGasificacion = leerDecimal(tfNivelGasificacion.getText(), "Nivel de Gasificación");
-            String sabor = leerSoloLetras(tfSabor.getText(), "Sabor");
+            String sabor = leerSoloLetras(tfSabor.getText().trim(), "Sabor");
             return new BebidaCarbonatada(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,nivelGasificacion,sabor);
 
         } else if (tipoBebida.equals("Natural")) {
@@ -94,8 +94,8 @@ public class ProductoNuevoController {
             return new BebidaNatural(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,porcentajeFruta,conservantes);
 
         }else{
-            String tipoAgua=tfTipoAgua.getText().trim();
-            String origen=tfOrigen.getText().trim();
+            String tipoAgua=leerSoloLetras(tfTipoAgua.getText().trim(),"Tipo de Agua");
+            String origen=leerSoloLetras(tfOrigen.getText().trim(),"Origen");
             return new AguaEmbotellada(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,tipoAgua,origen);
 
         }

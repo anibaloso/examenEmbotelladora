@@ -42,7 +42,9 @@
             <ToggleButton maxWidth="Infinity" text="Despachos"
                           toggleGroup="$grupoNavegacion"
                           onAction="#mostrarDespachos" />
-            <Button maxWidth="Infinity" text="Clientes" />
+            <ToggleButton maxWidth="Infinity" text="Clientes"
+                          toggleGroup="$grupoNavegacion"
+                          onAction="#mostrarClientes" />
             <Region VBox.vgrow="ALWAYS" />
             <Button maxWidth="Infinity" text="Salir" onAction="#salir" />
          </children>

@@ -16,6 +16,8 @@ import javafx.stage.Stage;
 import divas.pruebaexamen.modelo.DetalleDespacho;
 import divas.pruebaexamen.util.Alertas;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -91,7 +93,13 @@ public class DetalleDespachoCrearController {
     }
 
     private void cargarNombreProductos(){
-        List<Producto> productos = productoRepository.obtenerTodos();
+        List<Producto> productos;
+        try {
+            productos = productoRepository.obtenerTodos();
+        } catch (SQLException e) {
+            Alertas.error("No se pudieron cargar los productos del despacho.\n" + e.getMessage());
+            return;
+        }
 
         cbCodigoProducto.setItems(FXCollections.observableArrayList(productos));
 

@@ -57,6 +57,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class InventarioController {
 
@@ -80,7 +81,11 @@ public class InventarioController {
     }
 
     private void cargarInventario() {
-        tvInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        try {
+            tvInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        } catch (SQLException e) {
+            Alertas.error("No se pudo cargar el inventario.\n" + e.getMessage());
+        }
     }
 
     // exp: Abre el registro de producción y recarga existencias al cerrar el formulario.

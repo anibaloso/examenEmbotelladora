@@ -30,7 +30,13 @@ public class ProduccionCrearController {
     }
 
     private void mostrarNombreProducto(){
-        List<Producto> listaProductos = productoRepository.obtenerTodos();
+        List<Producto> listaProductos;
+        try {
+            listaProductos = productoRepository.obtenerTodos();
+        } catch (SQLException e) {
+            Alertas.error("No se pudieron cargar los productos para registrar producción.\n" + e.getMessage());
+            return;
+        }
         List<String> productos=new ArrayList<>();
         List<String> nombreProductos= new ArrayList<>();
         List<String> listado=new ArrayList<>();

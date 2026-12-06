@@ -1,9 +1,8 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.modelo.DetalleDespacho;
-import divas.pruebaexamen.repository.DespachoRepository;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.Despacho;
+import divas.pruebaexamen.model.DetalleDespacho;
+import divas.pruebaexamen.service.DespachoService;
 import divas.pruebaexamen.util.Alertas;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
@@ -35,8 +34,7 @@ public class DespachoConfirmarController {
     @FXML TableColumn<DetalleDespacho,Double> colValorTotal;
     @FXML private Label lblTotales;
 
-    ProductoRepository productoRepository= new ProductoRepository();
-    DespachoRepository despachoRepository = new DespachoRepository();
+    private final DespachoService despachoService = new DespachoService();
 
     @FXML
     public void initialize(){
@@ -120,8 +118,13 @@ public class DespachoConfirmarController {
     // al seleccionar un despacho muestra sus productos el total de unidades y el monto en pesos
     private void cargarTabla(int numDespacho) {
         // busca los detalles del despacho seleccionado en la bd
-        List<DetalleDespacho> detalles =
-                despachoRepository.obtenerPorNumeroDespacho(numDespacho);
+        List<DetalleDespacho> detalles;
+        try {
+            detalles = despachoService.listarDetalles(numDespacho);
+        } catch (DespachoInvalidoException e) {
+            Alertas.validacion(e.getMessage());
+            return;
+        }
 
         // muestra cada detalle en una fila en la tabla
         tvConfirmarDespacho.setItems(FXCollections.observableArrayList(detalles));
@@ -135,35 +138,28 @@ public class DespachoConfirmarController {
         lblTotales.setText("Unidades: " + despacho.calcularTotalUnidades()
                 + "     Total: " + pesos.format(despacho.calcularTotal()));
     }
-//    private void cargarTabla(int numDespacho) {
-//
-//        List<Despacho> listaDespachos= despachoRepository.mostrarTodosDespachos();
-////        List<String> tablaDespachos= new ArrayList<>();
-//        for (Despacho despacho:listaDespachos){
-//            if (despacho.getNumeroDespacho() != null && Integer.parseInt(despacho.getNumeroDespacho().trim()) == numDespacho){
-//
-//                List<DetalleDespacho> detalles = despacho.getDetalles();
-//
-//                if(detalles!=null){
-//                    tvConfirmarDespacho.setItems(FXCollections.observableArrayList(detalles));
-//                }else{
-//                    tvConfirmarDespacho.getItems().clear();
-//                }
-//
-//                return;
-//            }
-//        }
-//        tvConfirmarDespacho.getItems().clear();
-//    }
 
+    // exp: Preselecciona el despacho elegido en el historial para revisar sus productos.
+    public void seleccionarDespacho(Despacho despachoSeleccionado) {
+        if (despachoSeleccionado == null || despachoSeleccionado.getNumeroDespacho() == null) {
+            return;
+        }
+        for (Despacho despacho : cbBusquedaNumeroDespacho.getItems()) {
+            if (despachoSeleccionado.getNumeroDespacho().equals(despacho.getNumeroDespacho())) {
+                cbBusquedaNumeroDespacho.getSelectionModel().select(despacho);
+                return;
+            }
+        }
+    }
 @FXML
 public void confirmarPedido(ActionEvent actionEvent) {
     try {
         int numeroDespacho = obtenerNumeroDespachoSeleccionado();
-        despachoRepository.confirmarDespacho(numeroDespacho);
+        despachoService.confirmarDespacho(numeroDespacho);
 
         // exp: Notificación uniforme al confirmar correctamente un despacho.
         Alertas.exito("Despacho " + numeroDespacho + " confirmado correctamente.");
+        cerrarVentana();
 
     } catch (DespachoInvalidoException | StockInsuficienteException
              | ProductoNoEncontradoException e) {
@@ -181,10 +177,11 @@ public void confirmarPedido(ActionEvent actionEvent) {
         try {
             //se cambia el estado a cancelado si es q está pendiente
             int numeroDespacho = obtenerNumeroDespachoSeleccionado();
-            despachoRepository.cancelarDespacho(numeroDespacho);
+            despachoService.cancelarDespacho(numeroDespacho);
 
             // exp: Notificación uniforme al cancelar correctamente un despacho.
             Alertas.exito("Despacho " + numeroDespacho + " cancelado correctamente.");
+            cerrarVentana();
 
         } catch (DespachoInvalidoException e) {
             // exp: No se puede cancelar según las reglas de negocio; se avisa como advertencia.
@@ -218,7 +215,7 @@ public void confirmarPedido(ActionEvent actionEvent) {
     @FXML
     public void busquedaNumeroDespacho() {
         try {
-            List<Despacho> listaDespachos = despachoRepository.mostrarTodosDespachos();
+            List<Despacho> listaDespachos = despachoService.listarDespachos();
             List<Despacho> despachosValidos = new ArrayList<>();
 
             for (Despacho despacho : listaDespachos) {
@@ -249,6 +246,11 @@ public void confirmarPedido(ActionEvent actionEvent) {
     @FXML
     private void cancelar(ActionEvent event){
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+
+    private void cerrarVentana() {
+        Stage stage = (Stage) tvConfirmarDespacho.getScene().getWindow();
         stage.close();
     }
 }

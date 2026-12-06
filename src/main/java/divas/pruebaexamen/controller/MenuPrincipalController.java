@@ -43,11 +43,17 @@ public class MenuPrincipalController {
         mostrarVistaCentral("historial-despachos.fxml", "Despachos");
     }
 
+    // exp: Muestra el listado y las acciones para administrar clientes.
+    @FXML
+    private void mostrarClientes() {
+        mostrarVistaCentral("clientes.fxml", "Clientes");
+    }
+
     // exp: Carga la vista solicitada en el centro y notifica si falla su lectura.
     private void mostrarVistaCentral(String archivo, String nombreVista) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/" + archivo));
+                    getClass().getResource("/divas/pruebaexamen/view/" + archivo));
             Parent vista = loader.load();
             layoutPrincipal.setCenter(vista);
         } catch (IOException e) {
@@ -59,7 +65,7 @@ public class MenuPrincipalController {
     private void abrirRegistrarProducto(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/producto-nuevo.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/producto-nuevo.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -77,7 +83,7 @@ public class MenuPrincipalController {
         try {
             // Abre el catálogo para consultar y administrar productos.
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/productos.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/productos.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -95,7 +101,7 @@ public class MenuPrincipalController {
     private void registrarProduccion(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/registrar-produccion.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/registrar-produccion.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -114,7 +120,7 @@ public class MenuPrincipalController {
         try {
             // Abre la vista enfocada en las existencias disponibles.
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/consultar-inventario.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/consultar-inventario.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -132,7 +138,7 @@ public class MenuPrincipalController {
     private void agregarCliente(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/cliente-nuevo.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/cliente-nuevo.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -150,7 +156,7 @@ public class MenuPrincipalController {
     private void crearDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/crear-despacho.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/crear-despacho.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -168,7 +174,7 @@ public class MenuPrincipalController {
     private void agregarProductoDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/agregar-producto-despacho.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -186,7 +192,7 @@ public class MenuPrincipalController {
     private void confirmarDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/confirmar-despacho.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/confirmar-despacho.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -205,7 +211,7 @@ public class MenuPrincipalController {
         try {
             // Abre los despachos registrados y sus estados.
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/historial-despachos.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/historial-despachos.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();
@@ -223,7 +229,7 @@ public class MenuPrincipalController {
     private void consultarDetalleDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/consultar-despacho.fxml"));
+                    getClass().getResource("/divas/pruebaexamen/view/consultar-despacho.fxml"));
             Parent root = loader.load();
 
             Stage nuevaVentana = new Stage();

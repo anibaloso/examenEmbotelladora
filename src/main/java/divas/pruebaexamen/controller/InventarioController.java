@@ -1,6 +1,6 @@
 //package divas.pruebaexamen.controller;
 //
-//import divas.pruebaexamen.modelo.Producto;
+//import divas.pruebaexamen.model.Producto;
 //import divas.pruebaexamen.repository.ProductoRepository;
 //import javafx.collections.FXCollections;
 //import javafx.event.ActionEvent;
@@ -40,8 +40,8 @@
 //}
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Producto;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.Producto;
+import divas.pruebaexamen.service.InventarioService;
 import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -57,10 +57,11 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class InventarioController {
 
-    private final ProductoRepository productoRepository = new ProductoRepository();
+    private final InventarioService inventarioService = new InventarioService();
 
     @FXML private TableView<Producto> tvInventario;
     @FXML private TableColumn<Producto, String> colCodigo;
@@ -80,7 +81,13 @@ public class InventarioController {
     }
 
     private void cargarInventario() {
-        tvInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        try {
+            tvInventario.setItems(
+                    FXCollections.observableArrayList(inventarioService.listarProductos())
+            );
+        } catch (SQLException e) {
+            Alertas.error("No se pudo cargar el inventario.\n" + e.getMessage());
+        }
     }
 
     // exp: Abre el registro de producción y recarga existencias al cerrar el formulario.
@@ -88,7 +95,7 @@ public class InventarioController {
     private void registrarProduccion() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/registrar-produccion.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/registrar-produccion.fxml")
             );
             Parent formulario = loader.load();
 

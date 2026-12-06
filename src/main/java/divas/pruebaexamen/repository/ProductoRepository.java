@@ -2,11 +2,12 @@ package divas.pruebaexamen.repository;
 
 import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import divas.pruebaexamen.conexion.ConexionBD;
-import divas.pruebaexamen.modelo.AguaEmbotellada;
-import divas.pruebaexamen.modelo.BebidaCarbonatada;
-import divas.pruebaexamen.modelo.BebidaNatural;
-import divas.pruebaexamen.modelo.Producto;
+import divas.pruebaexamen.model.AguaEmbotellada;
+import divas.pruebaexamen.model.BebidaCarbonatada;
+import divas.pruebaexamen.model.BebidaNatural;
+import divas.pruebaexamen.model.Producto;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
+import divas.pruebaexamen.exception.StockInsuficienteException;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -18,7 +19,7 @@ import java.util.List;
 public class ProductoRepository {
     List<Producto> listaProductos;
 
-    public List<Producto> obtenerTodos(){
+    public List<Producto> obtenerTodos() throws SQLException {
         listaProductos= new ArrayList<>();
 
         String sql="SELECT * FROM producto";
@@ -27,16 +28,13 @@ public class ProductoRepository {
                 Connection con= ConexionBD.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql);
                 ResultSet rs= ps.executeQuery();
-        ){
-            while(rs.next()){
-                Producto producto= mapearProducto(rs);
-                if(producto!=null){
+        ) {
+            while (rs.next()) {
+                Producto producto = mapearProducto(rs);
+                if (producto != null) {
                     listaProductos.add(producto);
                 }
             }
-
-        }catch(Exception e){
-            e.printStackTrace();
         }
 
         return listaProductos;
@@ -234,6 +232,12 @@ public class ProductoRepository {
             return false;
         }
 
+        agregarStock(codigo, cantidad);
+        return true;
+    }
+
+    public void agregarStock(String codigo, int cantidad)
+            throws ProductoNoEncontradoException, SQLException {
         String sql = "UPDATE producto SET stock = stock + ? WHERE codigo = ?";
 
         try (Connection con = ConexionBD.getConnection();
@@ -242,16 +246,50 @@ public class ProductoRepository {
             ps.setInt(1, cantidad);
             ps.setString(2, codigo);
 
-            int filasActualizadas = ps.executeUpdate();
-
-            if (filasActualizadas == 0) {
+            if (ps.executeUpdate() == 0) {
                 throw new ProductoNoEncontradoException(
                         "No se encontró el producto con código " + codigo + "."
                 );
             }
-
-            return true;
         }
+    }
+
+    public void descontarStock(String codigo, int cantidad)
+            throws ProductoNoEncontradoException, StockInsuficienteException, SQLException {
+        String sql = "UPDATE producto SET stock = stock - ? "
+                + "WHERE codigo = ? AND stock >= ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, cantidad);
+            ps.setString(2, codigo);
+            ps.setInt(3, cantidad);
+
+            if (ps.executeUpdate() != 0) {
+                return;
+            }
+        }
+
+        int stockDisponible = consultarStock(codigo);
+        throw new StockInsuficienteException(codigo, cantidad, stockDisponible);
+    }
+
+    public int consultarStock(String codigo) throws ProductoNoEncontradoException, SQLException {
+        String sql = "SELECT stock FROM producto WHERE codigo = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, codigo);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("stock");
+                }
+            }
+        }
+
+        throw new ProductoNoEncontradoException(
+                "No se encontró el producto con código " + codigo + "."
+        );
     }
 
 

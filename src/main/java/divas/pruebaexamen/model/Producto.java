@@ -1,4 +1,4 @@
-package divas.pruebaexamen.modelo;
+package divas.pruebaexamen.model;
 
 import divas.pruebaexamen.exception.StockInsuficienteException;
 
@@ -83,6 +83,16 @@ public abstract class Producto {
     public abstract double calcularPrecio();
 
     public abstract String obtenerDescripcion();
+
+    // exp: Reúne los datos compartidos para que cada bebida agregue sus características propias.
+    protected String descripcionBase() {
+        return "Tipo: " + getTipoProducto()
+                + " | Nombre: " + getNombre()
+                + " | Código: " + getCodigo()
+                + " | Volumen: " + getVolumenMl() + " ml"
+                + " | Precio unitario: " + getPrecioUnitario()
+                + " | Stock: " + getStock();
+    }
 
     @Override
     public String toString() {

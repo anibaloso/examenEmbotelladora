@@ -1,7 +1,7 @@
 package divas.pruebaexamen.repository;
 
 import divas.pruebaexamen.conexion.ConexionBD;
-import divas.pruebaexamen.modelo.*;
+import divas.pruebaexamen.model.*;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import divas.pruebaexamen.exception.StockInsuficienteException;
@@ -19,9 +19,6 @@ import java.util.Date;
 import java.util.List;
 
 public class DespachoRepository {
-    // Repositorios auxiliares: se usan para resolver datos relacionados,
-    // por ejemplo buscar el Cliente completo a partir del rut_cliente del despacho.
-    ClienteRepository clienteRepository= new ClienteRepository();
     ProductoRepository productoRepository= new ProductoRepository();
     List<Despacho> listaDespachos;
     List<DetalleDespacho> listaDetalleDespacho= new ArrayList<>();
@@ -32,7 +29,9 @@ public class DespachoRepository {
     public List<Despacho> mostrarTodosDespachos(){
         listaDespachos=new ArrayList<>();
 
-        String sql="SELECT * FROM despacho";
+        String sql = "SELECT d.*, c.rut AS cliente_rut, c.nombre AS cliente_nombre, "
+                + "c.direccion AS cliente_direccion, c.telefono AS cliente_telefono "
+                + "FROM despacho d LEFT JOIN cliente c ON c.rut = d.rut_cliente";
 
         try(
                 // Ejecuta la consulta y recorre cada registro retornado por la BD.
@@ -196,11 +195,10 @@ public class DespachoRepository {
 
     // Convierte una fila del ResultSet en un objeto Despacho.
 
-    // Lee columnas de la BD, convierte el estado a enum y busca el cliente asociado por RUT.
+    // Lee el despacho y los datos del cliente desde la fila devuelta por el JOIN.
     private Despacho mapearDespacho(ResultSet rs) throws SQLException {
         String numDespacho=rs.getString("num_despacho");
         Date fecha=rs.getDate("fecha");
-        String rutCliente=rs.getString("rut_cliente");
         String estadoTexto=rs.getString("estado");
 
         // exp: convierte el texto de la BD al enum, con PENDIENTE como respaldo.
@@ -216,21 +214,17 @@ public class DespachoRepository {
             }
         }
 
-        Cliente cliente=buscarClientePorRut(rutCliente);
+        String rutCliente = rs.getString("cliente_rut");
+        Cliente cliente = rutCliente == null
+                ? null
+                : new Cliente(
+                        rutCliente,
+                        rs.getString("cliente_nombre"),
+                        rs.getString("cliente_direccion"),
+                        rs.getString("cliente_telefono")
+                );
 
         return new Despacho(numDespacho,fecha,cliente,estadoDespacho);
-    }
-
-    private Cliente buscarClientePorRut(String rutCliente) {
-        if(rutCliente ==null || rutCliente.isBlank()){
-            return null;
-        }
-        for(Cliente cliente : clienteRepository.obtenerTodos()){
-            if(cliente.getRut()!=null && cliente.getRut().equalsIgnoreCase(rutCliente.trim())){
-                return cliente;
-            }
-        }
-        return null;
     }
 
 

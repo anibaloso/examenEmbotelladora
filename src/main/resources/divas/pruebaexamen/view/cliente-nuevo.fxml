@@ -6,8 +6,8 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="399.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.ClienteNuevoController">
    <children>
-      <Label layoutX="26.0" layoutY="14.0" text="Cliente nuevo" />
-      <Button layoutX="85.0" layoutY="344.0" mnemonicParsing="false" onAction="#guardarCliente" text="Agregar" />
+      <Label fx:id="lblTitulo" layoutX="26.0" layoutY="14.0" text="Cliente nuevo" />
+      <Button fx:id="btnGuardar" layoutX="85.0" layoutY="344.0" mnemonicParsing="false" onAction="#guardarCliente" text="Agregar" />
       <Button layoutX="264.0" layoutY="344.0" mnemonicParsing="false" onAction="#cancelar" text="Cancelar" />
       <GridPane layoutX="54.0" layoutY="69.0" prefHeight="196.0" prefWidth="316.0">
         <columnConstraints>

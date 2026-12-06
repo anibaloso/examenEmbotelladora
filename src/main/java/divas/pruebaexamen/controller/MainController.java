@@ -1,6 +1,6 @@
 //package divas.pruebaexamen.controller;
 //
-//import divas.pruebaexamen.modelo.Producto;
+//import divas.pruebaexamen.model.Producto;
 //import divas.pruebaexamen.repository.ProductoRepository;
 //import javafx.collections.FXCollections;
 //import javafx.event.ActionEvent;
@@ -63,7 +63,7 @@
 //    private void abrirRegistrarProducto(ActionEvent event){
 //        try{
 //            FXMLLoader loader = new FXMLLoader(
-//                    getClass().getResource("producto-nuevo.fxml")
+//                    getClass().getResource("/divas/pruebaexamen/view/producto-nuevo.fxml")
 //            );
 //            Parent root = loader.load();
 //            Stage nuevaVentana = new Stage();
@@ -90,8 +90,8 @@ import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import divas.pruebaexamen.util.Alertas;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import divas.pruebaexamen.modelo.Producto;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.Producto;
+import divas.pruebaexamen.service.ProductoService;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -105,9 +105,11 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import javafx.stage.Modality;
 
+import java.sql.SQLException;
+
 public class MainController {
 
-    private final ProductoRepository productoRepository = new ProductoRepository();
+    private final ProductoService productoService = new ProductoService();
 
 // exp: Estas columnas muestran el catálogo sin mezclarlo con las existencias del inventario.
 @FXML private TableView<Producto> tableViewProductos;
@@ -122,7 +124,7 @@ public class MainController {
 private void agregarProducto() {
     try {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/divas/pruebaexamen/producto-nuevo.fxml")
+                getClass().getResource("/divas/pruebaexamen/view/producto-nuevo.fxml")
         );
         Parent root = loader.load();
 
@@ -157,7 +159,13 @@ private void agregarProducto() {
 
     // exp: Consulta nuevamente el repositorio para reflejar los cambios del catálogo.
     private void cargarHistorialProductos() {
-        tableViewProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        try {
+            tableViewProductos.setItems(
+                    FXCollections.observableArrayList(productoService.listarProductos())
+            );
+        } catch (SQLException e) {
+            Alertas.error("No se pudo cargar el catálogo de productos.\n" + e.getMessage());
+        }
     }
 
     @FXML
@@ -180,7 +188,7 @@ private void agregarProducto() {
         }
 
         try {
-            productoRepository.eliminar(seleccionado.getCodigo());
+            productoService.eliminar(seleccionado.getCodigo());
             Alertas.exito("Producto eliminado correctamente.");
             cargarHistorialProductos();
         } catch (ProductoNoEncontradoException e) {
@@ -202,7 +210,7 @@ private void agregarProducto() {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/producto-nuevo.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/producto-nuevo.fxml")
             );
             Parent root = loader.load();
 

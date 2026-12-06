@@ -60,6 +60,33 @@ public class ClienteRepository {
         }
     }
 
+
+    public boolean actualizarCliente(Cliente cliente) throws SQLException {
+        String sql = "UPDATE cliente SET nombre = ?, direccion = ?, telefono = ? WHERE rut = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, cliente.getNombre());
+            ps.setString(2, cliente.getDireccion());
+            ps.setString(3, cliente.getTelefono());
+            ps.setString(4, cliente.getRut());
+
+            return ps.executeUpdate() == 1;
+        }
+    }
+
+    public boolean eliminarCliente(String rut) throws SQLException {
+        String sql = "DELETE FROM cliente WHERE rut = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, rut);
+
+            return ps.executeUpdate() == 1;
+        }
+    }
     private Cliente mapearCliente(ResultSet rs) throws SQLException {
 
         String rut=rs.getString("rut");

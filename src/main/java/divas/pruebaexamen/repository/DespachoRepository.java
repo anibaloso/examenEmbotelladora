@@ -63,24 +63,48 @@ public class DespachoRepository {
 //        return listaDetalleDespacho;
 //    }
 
-    public void agregarDetalleDespacho(int numDespacho, DetalleDespacho detalle) {
-        String sql = "INSERT INTO detalle_despacho " +
-                "(producto_codigo, cantidad, precio_unitario, fk_num_despacho) " +
-                "VALUES (?, ?, ?, ?)";
+    public void agregarDetalleDespacho(Despacho despacho, DetalleDespacho detalle) {
+        String sql = "INSERT INTO detalle_despacho "
+                + "(producto_codigo, cantidad, precio_unitario, fk_num_despacho) "
+                + "VALUES (?, ?, ?, ?)";
 
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        boolean esNuevo = despacho.getNumeroDespacho() == null;
 
-            ps.setString(1, detalle.getProducto().getCodigo());
-            ps.setInt(2, detalle.getCantidad());
-            ps.setDouble(3, detalle.getPrecio());
-            ps.setInt(4, numDespacho);
+        try (Connection con = ConexionBD.getConnection()) {
+            con.setAutoCommit(false);
 
-            ps.executeUpdate();
-            actualizarResumenDetalles(con, numDespacho);
+            try {
+                int numero;
+                if (esNuevo) {
+                    numero = insertarDespacho(con, despacho);
+                } else {
+                    numero = Integer.parseInt(despacho.getNumeroDespacho());
+                }
 
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setString(1, detalle.getProducto().getCodigo());
+                    ps.setInt(2, detalle.getCantidad());
+                    ps.setDouble(3, detalle.getPrecio());
+                    ps.setInt(4, numero);
+                    ps.executeUpdate();
+                }
+
+                actualizarResumenDetalles(con, numero);
+                con.commit();
+
+                if (esNuevo) {
+                    despacho.setNumeroDespacho(String.valueOf(numero));
+                }
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    con.rollback();
+                } catch (SQLException errorRollback) {
+                    e.addSuppressed(errorRollback);
+                }
+                throw e;
+            }
         } catch (SQLException e) {
-            throw new RuntimeException("No se pudo agregar el producto al despacho.", e);
+            throw new RuntimeException("No se pudo guardar el producto del despacho.", e);
         }
     }
 
@@ -124,28 +148,24 @@ public class DespachoRepository {
     }
 
 //Agregar despacho
-    public void agregarDespacho(Despacho despacho) {
-        String sql = "INSERT INTO despacho (fecha, rut_cliente, detalles, estado) " +
-                "VALUES (?, ?, ?, ?)";
 
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+    private int insertarDespacho(Connection con, Despacho despacho) throws SQLException {
+        String sql = "INSERT INTO despacho (fecha, rut_cliente, detalles, estado) "
+                + "VALUES (?, ?, ?, ?)";
 
+        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setDate(1, new java.sql.Date(despacho.getFecha().getTime()));
             ps.setString(2, despacho.getCliente().getRut());
             ps.setString(3, "");
             ps.setString(4, despacho.getEstado().name());
-
             ps.executeUpdate();
 
-            try (ResultSet rs = ps.getGeneratedKeys()) {
-                if (rs.next()) {
-                    despacho.setNumeroDespacho(String.valueOf(rs.getInt(1)));
+            try (ResultSet claves = ps.getGeneratedKeys()) {
+                if (claves.next()) {
+                    return claves.getInt(1);
                 }
+                throw new SQLException("MySQL no devolvió el número del despacho.");
             }
-
-        } catch (SQLException e) {
-            throw new RuntimeException("No se pudo guardar el despacho.", e);
         }
     }
 

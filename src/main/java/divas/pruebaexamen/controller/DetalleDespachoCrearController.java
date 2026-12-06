@@ -123,11 +123,10 @@ public class DetalleDespachoCrearController {
 
     @FXML
     private void guardarDetalle() {
-        // leer el despacho que aparece en pantalla y el producto elegido
         Despacho despacho = cbNumeroDespachos.getValue();
         Producto producto = cbCodigoProducto.getValue();
 
-        if (despacho == null || despacho.getNumeroDespacho() == null) {
+        if (despacho == null) {
             Alertas.validacion("Selecciona un despacho pendiente.");
             return;
         }
@@ -161,14 +160,20 @@ public class DetalleDespachoCrearController {
                 producto, cantidad, producto.getPrecio_unitario()
         );
 
+        boolean esPrimerProducto = despacho.getNumeroDespacho() == null;
+
         try {
-            // repo usa este número como fk_num_despacho
-            int numeroDespacho = Integer.parseInt(despacho.getNumeroDespacho());
-            despachoRepository.agregarDetalleDespacho(numeroDespacho, detalle);
+            despachoRepository.agregarDetalleDespacho(despacho, detalle);
         } catch (RuntimeException e) {
             e.printStackTrace();
             Alertas.error("No se pudo guardar el producto en el despacho.");
             return;
+        }
+
+        if (esPrimerProducto) {
+            setDespachoActual(despacho);
+            Stage ventana = (Stage) cbNumeroDespachos.getScene().getWindow();
+            ventana.setTitle("Agregar productos al despacho N.º " + despacho.getNumeroDespacho());
         }
 
         // conservar el despacho seleccionado para agregar otra bebida

@@ -44,9 +44,8 @@ public class DespachoCrearController {
         mostrarFecha();
     }
 
-    private void cargarNumeroDespacho(){
-        int numeroDespacho=despachoRepository.consultarNumeroDespacho();
-        lblNumeroDespacho.setText(String.valueOf(numeroDespacho));
+    private void cargarNumeroDespacho() {
+        lblNumeroDespacho.setText("Por asignar");
     }
 
     private void mostrarFecha(){
@@ -126,21 +125,15 @@ public class DespachoCrearController {
             );
             Parent vistaDetalle = loader.load();
             DetalleDespachoCrearController controller = loader.getController();
-
-            //guardar despacho
-            despachoRepository.agregarDespacho(despacho);
-
-            //pasar despacho a la pantalla donde se agregan productos
             controller.setDespachoActual(despacho);
 
-            // mostrar el detalle en la ventana que ya está abierta
             Stage ventana = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            ventana.setTitle("Agregar productos al despacho N.º " + despacho.getNumeroDespacho());
+            ventana.setTitle("Agregar productos al nuevo despacho");
             ventana.setScene(new Scene(vistaDetalle));
 
         } catch (Exception e) {
             // exp: Cualquier fallo al guardar se muestra como error.
-            Alertas.error("No se pudo guardar el despacho: " + e.getMessage());
+            Alertas.error("No se pudo abrir la pantalla de productos.");
             e.printStackTrace();
         }
     }

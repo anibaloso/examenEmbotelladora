@@ -1,45 +1,112 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="539.0" prefWidth="276.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
-   <children>
-      <GridPane layoutX="30.0" layoutY="81.0" prefHeight="378.0" prefWidth="235.0">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
+<BorderPane fx:id="layoutPrincipal"
+            minWidth="680.0" minHeight="520.0"
+            prefWidth="1100.0" prefHeight="720.0"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
+
+   <!-- exp: Mantiene el menú lateral visible mientras las secciones cambian al centro. -->
+   <left>
+      <VBox spacing="8.0" minWidth="180.0" prefWidth="200.0" fillWidth="true">
+         <padding>
+            <Insets top="20.0" right="12.0" bottom="16.0" left="12.0" />
+         </padding>
          <children>
-            <Button mnemonicParsing="false" onAction="#salir" prefWidth="220.0" text="Salir" GridPane.rowIndex="9" />
-            <Button mnemonicParsing="false" onAction="#consultarDetalleDespacho" prefWidth="220.0" text="Consultar detalle de un despacho" GridPane.rowIndex="8" />
-            <Button mnemonicParsing="false" onAction="#consultarHistorialDespacho" prefHeight="26.0" prefWidth="220.0" text="Consultar historial de despachos" GridPane.rowIndex="7" />
-            <Button mnemonicParsing="false" onAction="#confirmarDespacho" prefHeight="26.0" prefWidth="220.0" text="Confirmar despacho." GridPane.rowIndex="6" />
-            <Button mnemonicParsing="false" onAction="#agregarProductoDespacho" prefHeight="26.0" prefWidth="220.0" text="Agregar productos a un despacho" GridPane.rowIndex="5" />
-            <Button mnemonicParsing="false" onAction="#crearDespacho" prefHeight="26.0" prefWidth="220.0" text="Crear despacho" GridPane.rowIndex="4" />
-            <Button mnemonicParsing="false" onAction="#consultarInventario" prefHeight="26.0" prefWidth="220.0" text="Consultar inventario." GridPane.rowIndex="3" />
-            <Button mnemonicParsing="false" onAction="#registrarProduccion" prefWidth="220.0" text="Registrar Produccion" GridPane.rowIndex="2" />
-            <Button mnemonicParsing="false" onAction="#abrirMostrarProducto" prefHeight="26.0" prefWidth="220.0" text="Listar Productos" GridPane.rowIndex="1" />
-            <Button mnemonicParsing="false" onAction="#abrirRegistrarProducto" prefHeight="26.0" prefWidth="220.0" text="Registrar Producto" />
+            <Label text="Embotelladora Los Andes" wrapText="true">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <Separator />
+            <Button maxWidth="Infinity" text="Inicio" onAction="#mostrarInicio" />
+            <Button maxWidth="Infinity" text="Productos" onAction="#mostrarProductos" />
+            <Button maxWidth="Infinity" text="Inventario" onAction="#mostrarInventario" />
+            <Button maxWidth="Infinity" text="Despachos" onAction="#mostrarDespachos" />
+            <Button maxWidth="Infinity" text="Clientes" />
+            <Region VBox.vgrow="ALWAYS" />
+            <Button maxWidth="Infinity" text="Salir" onAction="#salir" />
          </children>
-      </GridPane>
-      <Button layoutX="93.0" layoutY="485.0" mnemonicParsing="false" onAction="#agregarCliente" text="Cliente Nuevo" />
-      <Label layoutX="55.0" layoutY="28.0" text="Menu Embotelladora">
-         <font>
-            <Font size="18.0" />
-         </font>
-      </Label>
-   </children>
-</Pane>
+      </VBox>
+   </left>
+
+   <center>
+      <ScrollPane fx:id="vistaInicio" fitToWidth="true" hbarPolicy="NEVER">
+         <content>
+            <VBox spacing="20.0" fillWidth="true">
+               <padding>
+                  <Insets top="28.0" right="32.0" bottom="28.0" left="32.0" />
+               </padding>
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Label text="Bienvenido al sistema de gestión">
+                           <font>
+                              <Font size="24.0" />
+                           </font>
+                        </Label>
+                        <Label wrapText="true"
+                               text="Administra los productos terminados, registra la producción, consulta las existencias y gestiona los despachos a clientes." />
+                     </children>
+                  </VBox>
+
+                  <Separator />
+
+                  <Label text="Guía de uso">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+
+                  <GridPane hgap="20.0" vgap="16.0">
+                     <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS" />
+                        <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints vgrow="ALWAYS" />
+                        <RowConstraints vgrow="ALWAYS" />
+                     </rowConstraints>
+                     <children>
+                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                           <children>
+                              <Label text="1. Productos" />
+                              <Label wrapText="true"
+                                     text="Registra productos y administra sus características." />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                           <children>
+                              <Label text="2. Clientes" />
+                              <Label wrapText="true"
+                                     text="Registra los clientes asociados a los despachos." />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="3. Inventario" />
+                              <Label wrapText="true"
+                                     text="Consulta las existencias y registra la producción para aumentar el stock." />
+                           </children>
+                        </VBox>
+                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                           <children>
+                              <Label text="4. Despachos" />
+                              <Label wrapText="true"
+                                     text="Prepara un despacho y confirma solo después de revisar los productos y el stock disponible." />
+                           </children>
+                        </VBox>
+                     </children>
+                  </GridPane>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

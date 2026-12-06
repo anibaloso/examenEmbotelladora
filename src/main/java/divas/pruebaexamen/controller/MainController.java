@@ -103,19 +103,42 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+import javafx.stage.Modality;
 
 public class MainController {
 
     private final ProductoRepository productoRepository = new ProductoRepository();
 
-    @FXML private TableView<Producto> tableViewProductos;
-    @FXML private TableColumn<Producto, String> colCodigo;
-    @FXML private TableColumn<Producto, String> colTipoProducto;
-    @FXML private TableColumn<Producto, String> colNombre;
-    @FXML private TableColumn<Producto, Double> colPrecioUnitario;
-    @FXML private TableColumn<Producto, Integer> colStock;
-    @FXML private TableColumn<Producto, Integer> colVolumen;
-    @FXML private TableColumn<Producto, Double> colValorTotal;
+// exp: Estas columnas muestran el catálogo sin mezclarlo con las existencias del inventario.
+@FXML private TableView<Producto> tableViewProductos;
+@FXML private TableColumn<Producto, String> colCodigo;
+@FXML private TableColumn<Producto, String> colTipoProducto;
+@FXML private TableColumn<Producto, String> colNombre;
+@FXML private TableColumn<Producto, Double> colPrecioUnitario;
+@FXML private TableColumn<Producto, Integer> colVolumen;
+
+// exp: Abre el formulario de alta y actualiza la tabla cuando se cierra.
+@FXML
+private void agregarProducto() {
+    try {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/divas/pruebaexamen/producto-nuevo.fxml")
+        );
+        Parent root = loader.load();
+
+        Stage ventana = new Stage();
+        ventana.setTitle("Nuevo producto");
+        ventana.initModality(Modality.APPLICATION_MODAL);
+        ventana.setScene(new Scene(root));
+        ventana.showAndWait();
+
+        // exp: Refresca el catálogo para incluir el producto recién guardado.
+        cargarHistorialProductos();
+
+    } catch (Exception e) {
+        Alertas.errorVista("Nuevo producto", e);
+    }
+}
 
     @FXML
     private void initialize() {
@@ -123,16 +146,16 @@ public class MainController {
         cargarHistorialProductos();
     }
 
-    private void configurarColumnas() {
-        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        colTipoProducto.setCellValueFactory(new PropertyValueFactory<>("tipoProducto"));
-        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precioUnitario"));
-        colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumenMl"));
-        colValorTotal.setCellValueFactory(new PropertyValueFactory<>("valorTotal"));
-    }
+   // exp: Vincula cada columna visible con su propiedad correspondiente en Producto.
+   private void configurarColumnas() {
+    colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+    colTipoProducto.setCellValueFactory(new PropertyValueFactory<>("tipoProducto"));
+    colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+    colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precioUnitario"));
+    colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumenMl"));
+}
 
+    // exp: Consulta nuevamente el repositorio para reflejar los cambios del catálogo.
     private void cargarHistorialProductos() {
         tableViewProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
     }
@@ -169,7 +192,6 @@ public class MainController {
                     + "Revisa que no tenga despachos asociados.");
         }
     }
-
     @FXML
     private void editarProducto() {
         Producto seleccionado = tableViewProductos.getSelectionModel().getSelectedItem();

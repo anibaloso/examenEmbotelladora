@@ -42,14 +42,21 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class InventarioController {
 
@@ -74,6 +81,29 @@ public class InventarioController {
 
     private void cargarInventario() {
         tvInventario.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+    }
+
+    // exp: Abre el registro de producción y recarga existencias al cerrar el formulario.
+    @FXML
+    private void registrarProduccion() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/registrar-produccion.fxml")
+            );
+            Parent formulario = loader.load();
+
+            Stage ventana = new Stage();
+            ventana.initOwner(tvInventario.getScene().getWindow());
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setTitle("Registrar producción");
+            ventana.setScene(new Scene(formulario));
+            ventana.showAndWait();
+
+            // exp: Actualiza la tabla para reflejar la producción registrada.
+            cargarInventario();
+        } catch (IOException e) {
+            Alertas.errorVista("Registrar producción", e);
+        }
     }
 
     @FXML

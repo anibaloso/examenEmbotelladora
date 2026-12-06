@@ -49,6 +49,9 @@ public class AguaEmbotellada extends Producto {
 
     @Override
     public String obtenerDescripcion() {
-        return "";
+        // exp: Agrega el tipo y origen del agua a los datos generales del producto.
+        return descripcionBase()
+                + " | Tipo de agua: " + tipoAgua
+                + " | Origen: " + origen;
     }
 }

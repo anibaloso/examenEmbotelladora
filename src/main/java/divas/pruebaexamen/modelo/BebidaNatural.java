@@ -48,6 +48,9 @@ public class BebidaNatural extends Producto {
 
     @Override
     public String obtenerDescripcion() {
-        return super.toString();
+        // exp: Incluye el porcentaje de fruta y si la bebida contiene conservantes.
+        return descripcionBase()
+                + " | Porcentaje de fruta: " + porcentajeFruta + "%"
+                + " | Conservantes: " + (contieneConservantes ? "Sí" : "No");
     }
 }

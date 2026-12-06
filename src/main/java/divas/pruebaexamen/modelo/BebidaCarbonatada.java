@@ -48,6 +48,9 @@ public class BebidaCarbonatada extends Producto {
 
     @Override
     public String obtenerDescripcion() {
-        return "";
+        // exp: Añade el sabor y el nivel de gasificación a la descripción común.
+        return descripcionBase()
+                + " | Sabor: " + sabor
+                + " | Nivel de gasificación: " + nivelGasificacion;
     }
 }

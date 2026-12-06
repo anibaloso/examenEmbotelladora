@@ -63,7 +63,33 @@ public class DespachoRepository {
 //        return listaDetalleDespacho;
 //    }
 
-    public void agregarDetalleDespacho(Despacho despacho, DetalleDespacho detalle) {
+    private void validarPendienteParaAgregarProducto(Connection con, int numeroDespacho)
+            throws SQLException, DespachoInvalidoException {
+
+        String sql = "SELECT estado FROM despacho WHERE num_despacho = ? FOR UPDATE";
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, numeroDespacho);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    throw new DespachoInvalidoException(
+                            "El despacho N.º " + numeroDespacho + " no existe.");
+                }
+
+                String estado = rs.getString("estado");
+
+                if (estado == null || !"PENDIENTE".equalsIgnoreCase(estado.trim())) {
+                    throw new DespachoInvalidoException(
+                            "Solo se pueden agregar productos a despachos pendientes.");
+                }
+            }
+        }
+    }
+
+    public void agregarDetalleDespacho(Despacho despacho, DetalleDespacho detalle)
+            throws DespachoInvalidoException {
+
         String sql = "INSERT INTO detalle_despacho "
                 + "(producto_codigo, cantidad, precio_unitario, fk_num_despacho) "
                 + "VALUES (?, ?, ?, ?)";
@@ -79,6 +105,7 @@ public class DespachoRepository {
                     numero = insertarDespacho(con, despacho);
                 } else {
                     numero = Integer.parseInt(despacho.getNumeroDespacho());
+                    validarPendienteParaAgregarProducto(con, numero);
                 }
 
                 try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -95,7 +122,7 @@ public class DespachoRepository {
                 if (esNuevo) {
                     despacho.setNumeroDespacho(String.valueOf(numero));
                 }
-            } catch (SQLException | RuntimeException e) {
+            } catch (SQLException | DespachoInvalidoException | RuntimeException e) {
                 try {
                     con.rollback();
                 } catch (SQLException errorRollback) {

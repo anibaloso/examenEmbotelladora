@@ -15,7 +15,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import divas.pruebaexamen.modelo.DetalleDespacho;
 import divas.pruebaexamen.util.Alertas;
-
+import divas.pruebaexamen.exception.DespachoInvalidoException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +25,7 @@ public class DetalleDespachoCrearController {
     @FXML private ComboBox<Despacho> cbNumeroDespachos;
     @FXML private ComboBox<Producto> cbCodigoProducto;
     @FXML private TextField txtCantidad;
+
 
     DespachoRepository despachoRepository = new DespachoRepository();
     ProductoRepository productoRepository = new ProductoRepository();
@@ -173,6 +174,9 @@ public class DetalleDespachoCrearController {
 
         try {
             despachoRepository.agregarDetalleDespacho(despacho, detalle);
+        } catch (DespachoInvalidoException e) {
+            Alertas.advertencia(e.getMessage());
+            return;
         } catch (RuntimeException e) {
             e.printStackTrace();
             Alertas.error("No se pudo guardar el producto en el despacho.");

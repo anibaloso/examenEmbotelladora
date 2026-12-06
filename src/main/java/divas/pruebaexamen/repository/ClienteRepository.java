@@ -13,29 +13,23 @@ import java.util.List;
 
 public class ClienteRepository {
 
-    //declaracion de la lista
-    List<Cliente> listaClientes;
-
     public List<Cliente> obtenerTodos() {
-        listaClientes= new ArrayList<>();
-        String sql="SELECT * FROM cliente";
+        List<Cliente> clientes = new ArrayList<>();
+        String sql = "SELECT * FROM cliente";
 
         try (
-                Connection con= ConexionBD.getConnection();
-                PreparedStatement ps= con.prepareStatement(sql);
+                Connection con = ConexionBD.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
                 ResultSet rs = ps.executeQuery();
-                ){
-            while(rs.next()){
-                Cliente cliente= mapearCliente(rs);
-                if(cliente!=null){
-                    listaClientes.add(cliente);
-                }
+        ) {
+            while (rs.next()) {
+                clientes.add(mapearCliente(rs));
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("No se pudieron consultar los clientes.", e);
         }
 
-        return listaClientes;
+        return clientes;
     }
 
     public void agregarCliente(Cliente cliente) throws SQLException {

@@ -43,6 +43,12 @@ public class MenuPrincipalController {
         mostrarVistaCentral("historial-despachos.fxml", "Despachos");
     }
 
+    // exp: Muestra el listado y las acciones para administrar clientes.
+    @FXML
+    private void mostrarClientes() {
+        mostrarVistaCentral("clientes.fxml", "Clientes");
+    }
+
     // exp: Carga la vista solicitada en el centro y notifica si falla su lectura.
     private void mostrarVistaCentral(String archivo, String nombreVista) {
         try {

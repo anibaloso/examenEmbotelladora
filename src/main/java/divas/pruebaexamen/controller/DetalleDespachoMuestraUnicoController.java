@@ -1,7 +1,7 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.modelo.DetalleDespacho;
+import divas.pruebaexamen.model.Despacho;
+import divas.pruebaexamen.model.DetalleDespacho;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;

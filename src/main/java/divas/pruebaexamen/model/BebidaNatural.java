@@ -1,4 +1,4 @@
-package divas.pruebaexamen.modelo;
+package divas.pruebaexamen.model;
 
 public class BebidaNatural extends Producto {
 

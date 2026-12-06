@@ -1,9 +1,9 @@
 package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.exception.DespachoInvalidoException;
-import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.modelo.EstadoDespacho;
-import divas.pruebaexamen.repository.DespachoRepository;
+import divas.pruebaexamen.model.Despacho;
+import divas.pruebaexamen.model.EstadoDespacho;
+import divas.pruebaexamen.service.DespachoService;
 import divas.pruebaexamen.util.Alertas;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -41,8 +41,7 @@ public class DespachoHistorialController {
     @FXML private Button btnRevisarConfirmar;
     @FXML private Button btnCancelarDespacho;
 
-    // Repositorio encargado de consultar los despachos en la base de datos.
-    private final DespachoRepository despachoRepository = new DespachoRepository();
+    private final DespachoService despachoService = new DespachoService();
 
     // Método de inicialización de JavaFX.
     // Se ejecuta al cargar la vista: configura cómo se muestran las columnas
@@ -89,7 +88,7 @@ public class DespachoHistorialController {
     // FXCollections.observableArrayList permite que JavaFX muestre la lista en la tabla.
     private void cargarHistorial() {
         try {
-            List<Despacho> despachos = despachoRepository.mostrarTodosDespachos();
+            List<Despacho> despachos = despachoService.listarDespachos();
             tvHistorialDespachos.setItems(FXCollections.observableArrayList(despachos));
             actualizarAcciones(tvHistorialDespachos.getSelectionModel().getSelectedItem());
         } catch (RuntimeException e) {
@@ -112,7 +111,7 @@ public class DespachoHistorialController {
     private void iniciarNuevoDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/crear-despacho.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/crear-despacho.fxml")
             );
             Parent formulario = loader.load();
 
@@ -139,7 +138,7 @@ public class DespachoHistorialController {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/agregar-producto-despacho.fxml")
             );
             Parent formulario = loader.load();
             DetalleDespachoCrearController controller = loader.getController();
@@ -162,7 +161,7 @@ public class DespachoHistorialController {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/confirmar-despacho.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/confirmar-despacho.fxml")
             );
             Parent formulario = loader.load();
             DespachoConfirmarController controller = loader.getController();
@@ -194,7 +193,7 @@ public class DespachoHistorialController {
         }
 
         try {
-            despachoRepository.cancelarDespacho(Integer.parseInt(despacho.getNumeroDespacho()));
+            despachoService.cancelarDespacho(Integer.parseInt(despacho.getNumeroDespacho()));
             Alertas.exito("Despacho " + despacho.getNumeroDespacho() + " cancelado correctamente.");
             cargarHistorial();
         } catch (DespachoInvalidoException e) {

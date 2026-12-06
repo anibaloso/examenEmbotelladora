@@ -2,7 +2,7 @@ package divas.pruebaexamen.repository;
 
 import divas.pruebaexamen.conexion.ConexionBD;
 import divas.pruebaexamen.exception.ProductoDuplicadoException;
-import divas.pruebaexamen.modelo.Cliente;
+import divas.pruebaexamen.model.Cliente;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -17,7 +17,7 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(
-                    HelloApplication.class.getResource("pantalla-principal.fxml"));
+                    HelloApplication.class.getResource("/divas/pruebaexamen/view/pantalla-principal.fxml"));
 
             Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("ProgramaEmbotelladora!");

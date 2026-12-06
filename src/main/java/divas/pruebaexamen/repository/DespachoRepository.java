@@ -1,6 +1,5 @@
 package divas.pruebaexamen.repository;
 
-import com.mysql.cj.xdevapi.Client;
 import divas.pruebaexamen.conexion.ConexionBD;
 import divas.pruebaexamen.modelo.*;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
@@ -18,7 +17,6 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Set;
 
 public class DespachoRepository {
     // Repositorios auxiliares: se usan para resolver datos relacionados,

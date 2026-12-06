@@ -17,11 +17,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 
-import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -129,11 +127,9 @@ public class DespachoCrearController {
             DetalleDespachoCrearController controller = loader.getController();
             controller.setDespachoActual(despacho);
 
-            BorderPane layoutDashboard = (BorderPane) ((Node) event.getSource())
-                    .getScene().getRoot();
-
-            // exp: Muestra la carga de productos sin reemplazar el dashboard.
-            layoutDashboard.setCenter(vistaDetalle);
+            Stage ventana = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            ventana.setTitle("Agregar productos al nuevo despacho");
+            ventana.setScene(new Scene(vistaDetalle));
 
         } catch (Exception e) {
             // exp: Cualquier fallo al guardar se muestra como error.
@@ -142,24 +138,11 @@ public class DespachoCrearController {
         }
     }
 
-    // exp: Regresa al historial y mantiene abierta la ventana principal.
+    // exp: Cierra el flujo actual y mantiene abierto el dashboard.
     @FXML
     private void cancelar(ActionEvent event){
-        Node origen = (Node) event.getSource();
-        if (!(origen.getScene().getRoot() instanceof BorderPane dashboard)) {
-            Alertas.error("No se pudo volver al historial desde esta ventana.");
-            return;
-        }
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/historial-despachos.fxml")
-            );
-            Parent historial = loader.load();
-            dashboard.setCenter(historial);
-        } catch (IOException e) {
-            Alertas.errorVista("Historial de despachos", e);
-        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 
 

@@ -135,6 +135,19 @@ public class DespachoConfirmarController {
         lblTotales.setText("Unidades: " + despacho.calcularTotalUnidades()
                 + "     Total: " + pesos.format(despacho.calcularTotal()));
     }
+
+    // exp: Preselecciona el despacho elegido en el historial para revisar sus productos.
+    public void seleccionarDespacho(Despacho despachoSeleccionado) {
+        if (despachoSeleccionado == null || despachoSeleccionado.getNumeroDespacho() == null) {
+            return;
+        }
+        for (Despacho despacho : cbBusquedaNumeroDespacho.getItems()) {
+            if (despachoSeleccionado.getNumeroDespacho().equals(despacho.getNumeroDespacho())) {
+                cbBusquedaNumeroDespacho.getSelectionModel().select(despacho);
+                return;
+            }
+        }
+    }
 //    private void cargarTabla(int numDespacho) {
 //
 //        List<Despacho> listaDespachos= despachoRepository.mostrarTodosDespachos();
@@ -164,6 +177,7 @@ public void confirmarPedido(ActionEvent actionEvent) {
 
         // exp: Notificación uniforme al confirmar correctamente un despacho.
         Alertas.exito("Despacho " + numeroDespacho + " confirmado correctamente.");
+        cerrarVentana();
 
     } catch (DespachoInvalidoException | StockInsuficienteException
              | ProductoNoEncontradoException e) {
@@ -185,6 +199,7 @@ public void confirmarPedido(ActionEvent actionEvent) {
 
             // exp: Notificación uniforme al cancelar correctamente un despacho.
             Alertas.exito("Despacho " + numeroDespacho + " cancelado correctamente.");
+            cerrarVentana();
 
         } catch (DespachoInvalidoException e) {
             // exp: No se puede cancelar según las reglas de negocio; se avisa como advertencia.
@@ -249,6 +264,11 @@ public void confirmarPedido(ActionEvent actionEvent) {
     @FXML
     private void cancelar(ActionEvent event){
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
+    }
+
+    private void cerrarVentana() {
+        Stage stage = (Stage) tvConfirmarDespacho.getScene().getWindow();
         stage.close();
     }
 }

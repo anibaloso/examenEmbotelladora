@@ -11,7 +11,7 @@ import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.scene.control.Alert;
+import divas.pruebaexamen.util.Alertas;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,49 +49,42 @@ public class ProduccionCrearController {
     @FXML
     private void agregarProduccion() {
         String nomProducto = cbCodigoProducto.getValue();
-        String codigo="";
 
         if (nomProducto == null || nomProducto.isBlank()) {
-            new Alert(Alert.AlertType.WARNING, "Selecciona un producto.").showAndWait();
+            Alertas.validacion("Selecciona un producto.");
             return;
-        }else{
-            String[] cadenaCodigo=nomProducto.split("/");
-            codigo= cadenaCodigo[0].trim();
         }
+
+        // El combo muestra "código / nombre".
+        String codigo = nomProducto.split("/", 2)[0].trim();
 
         int cantidad;
         try {
             cantidad = Integer.parseInt(tfCantidadNueva.getText().trim());
         } catch (NumberFormatException e) {
-            new Alert(Alert.AlertType.WARNING, "Ingresa una cantidad entera.").showAndWait();
+            Alertas.validacion("Ingresa una cantidad entera.");
             return;
         }
 
         if (cantidad <= 0) {
-            new Alert(Alert.AlertType.WARNING, "La cantidad debe ser mayor que cero.").showAndWait();
+            Alertas.validacion("La cantidad debe ser mayor que cero.");
             return;
         }
-
-        boolean guardado;
 
         try {
-            guardado = productoRepository.registrarProduccion(codigo, cantidad);
-        } catch (ProductoNoEncontradoException e) {
-            new Alert(Alert.AlertType.WARNING, e.getMessage()).showAndWait();
-            return;
-        } catch (SQLException e) {
-            new Alert(Alert.AlertType.ERROR,
-                    "Ocurrió un error al actualizar el stock en la base de datos.").showAndWait();
-            return;
-        }
+            boolean guardado = productoRepository.registrarProduccion(codigo, cantidad);
 
-        if (guardado) {
-            String mensaje = "Producción registrada para " + nomProducto
-                    + ".\nUnidades agregadas: " + cantidad;
-            new Alert(Alert.AlertType.INFORMATION, mensaje).showAndWait();
-            limpiar();
-        } else {
-            new Alert(Alert.AlertType.ERROR, "No se pudo registrar la producción.").showAndWait();
+            if (guardado) {
+                Alertas.exito("Producción registrada para " + nomProducto
+                        + ".\nUnidades agregadas: " + cantidad);
+                limpiar();
+            } else {
+                Alertas.error("No se pudo registrar la producción.");
+            }
+        } catch (ProductoNoEncontradoException e) {
+            Alertas.advertencia(e.getMessage());
+        } catch (SQLException e) {
+            Alertas.error("Ocurrió un error al actualizar el stock en la base de datos.");
         }
     }
 

@@ -155,7 +155,7 @@ public class DetalleDespachoCrearController {
             return;
         }
 
-        if (cantidad <= 0) {
+        if (!DetalleDespacho.validarCantidad(cantidad)) {
             Alertas.validacion("La cantidad debe ser mayor que cero.");
             return;
         }

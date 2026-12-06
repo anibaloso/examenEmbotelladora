@@ -7,6 +7,7 @@ import divas.pruebaexamen.modelo.BebidaNatural;
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.ProductoRepository;
 import divas.pruebaexamen.util.Alertas;
+import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -18,6 +19,9 @@ import java.sql.SQLException;
 
 public class ProductoNuevoController {
 
+    // exp: null = producto nuevo; con valor = se está editando ese código.
+    private String codigoOriginal;
+    @FXML private Label lblTitulo;
     @FXML private ComboBox<String> cbTipoBebida;
     @FXML private TextField textFieldCodigo;
     @FXML private TextField textFieldNombre;
@@ -52,25 +56,31 @@ public class ProductoNuevoController {
             Alertas.validacion("Selecciona el tipo de bebida antes de guardar.");
             return;
         }
-        try{
-            Producto producto=registrar();
-            productoRepository.agregar(producto);
-            // exp: Notificación de éxito centralizada en Alertas.
-            Alertas.exito("Producto guardado correctamente.");
-            limpiar();
+        try {
+            Producto producto = registrar();
+
+            if (codigoOriginal == null) {
+                productoRepository.agregar(producto);
+                Alertas.exito("Producto guardado correctamente.");
+                limpiar();
+            } else {
+                productoRepository.actualizar(producto);
+                Alertas.exito("Producto actualizado correctamente.");
+                Stage ventana = (Stage) textFieldNombre.getScene().getWindow();
+                ventana.close();
+            }
 
         } catch (IllegalArgumentException e) {
-            // exp: Aquí llegan los mensajes específicos de cada campo y del modelo.
             Alertas.validacion(e.getMessage());
 
         } catch (ProductoDuplicadoException e) {
-            // exp: El código ya existe; se muestra como advertencia.
+            Alertas.advertencia(e.getMessage());
+
+        } catch (ProductoNoEncontradoException e) {
             Alertas.advertencia(e.getMessage());
 
         } catch (SQLException e) {
-            // exp: Fallo de MySQL; se muestra como error.
             Alertas.error("No se pudo guardar el producto en MySQL.");
-
         }
     }
 
@@ -160,6 +170,10 @@ public class ProductoNuevoController {
     }
 
     private void limpiar(){
+        codigoOriginal = null;
+        lblTitulo.setText("Producto nuevo");
+        textFieldCodigo.setDisable(false);
+        textFieldStock.setDisable(false);
         textFieldCodigo.clear();
         textFieldNombre.clear();
         textFieldPrecioUnitario.clear();
@@ -171,6 +185,39 @@ public class ProductoNuevoController {
         tfOrigen.clear();
         tfPorcentajeFruta.clear();
         chkConservantes.setSelected(false);
+    }
+
+    public void inicializarParaEditar(Producto producto) {
+        if (producto == null) {
+            return;
+        }
+
+        codigoOriginal = producto.getCodigo();
+        lblTitulo.setText("Editar producto");
+
+        textFieldCodigo.setText(producto.getCodigo());
+        textFieldCodigo.setDisable(true);
+
+        textFieldNombre.setText(producto.getNombre());
+        textFieldPrecioUnitario.setText(String.valueOf(producto.getPrecioUnitario()));
+        textFieldVolumen.setText(String.valueOf(producto.getVolumenMl()));
+
+        // exp: el stock se cambia desde Registrar producción, no desde la edición.
+        textFieldStock.setText(String.valueOf(producto.getStock()));
+        textFieldStock.setDisable(true);
+
+        cbTipoBebida.setValue(producto.getTipoProducto());
+
+        if (producto instanceof BebidaCarbonatada bebida) {
+            tfNivelGasificacion.setText(String.valueOf(bebida.getNivelGasificacion()));
+            tfSabor.setText(bebida.getSabor());
+        } else if (producto instanceof BebidaNatural bebida) {
+            tfPorcentajeFruta.setText(String.valueOf(bebida.getPorcentajeFruta()));
+            chkConservantes.setSelected(bebida.isContieneConservantes());
+        } else if (producto instanceof AguaEmbotellada agua) {
+            tfTipoAgua.setText(agua.getTipoAgua());
+            tfOrigen.setText(agua.getOrigen());
+        }
     }
 
     @FXML

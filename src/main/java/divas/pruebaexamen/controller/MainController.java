@@ -44,11 +44,11 @@
 //    private void initialize(){
 //
 //        colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-//        colTipoProducto.setCellValueFactory(new PropertyValueFactory<>("tipo_producto"));
+//        colTipoProducto.setCellValueFactory(new PropertyValueFactory<>("tipoProducto"));
 //        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-//        colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precio_unitario"));
+//        colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precioUnitario"));
 //        colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
-//        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumen_ml"));
+//        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumenMl"));
 //        colValorTotal.setCellValueFactory(new PropertyValueFactory<>("valorTotal"));
 //        cargarTabla();
 //    }
@@ -86,12 +86,18 @@
 //
 //}
 package divas.pruebaexamen.controller;
-
+import divas.pruebaexamen.exception.ProductoNoEncontradoException;
+import divas.pruebaexamen.util.Alertas;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import divas.pruebaexamen.modelo.Producto;
 import divas.pruebaexamen.repository.ProductoRepository;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.Node;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -119,16 +125,79 @@ public class MainController {
 
     private void configurarColumnas() {
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
-        colTipoProducto.setCellValueFactory(new PropertyValueFactory<>("tipo_producto"));
+        colTipoProducto.setCellValueFactory(new PropertyValueFactory<>("tipoProducto"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precio_unitario"));
+        colPrecioUnitario.setCellValueFactory(new PropertyValueFactory<>("precioUnitario"));
         colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumen_ml"));
+        colVolumen.setCellValueFactory(new PropertyValueFactory<>("volumenMl"));
         colValorTotal.setCellValueFactory(new PropertyValueFactory<>("valorTotal"));
     }
 
     private void cargarHistorialProductos() {
         tableViewProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+    }
+
+    @FXML
+    private void eliminarProducto() {
+        Producto seleccionado = tableViewProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alertas.validacion("Selecciona un producto de la tabla para eliminar.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar el producto " + seleccionado.getCodigo()
+                + " - " + seleccionado.getNombre() + "?");
+
+        ButtonType respuesta = confirmacion.showAndWait().orElse(ButtonType.CANCEL);
+        if (respuesta != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            productoRepository.eliminar(seleccionado.getCodigo());
+            Alertas.exito("Producto eliminado correctamente.");
+            cargarHistorialProductos();
+        } catch (ProductoNoEncontradoException e) {
+            Alertas.advertencia(e.getMessage());
+            cargarHistorialProductos();
+        } catch (RuntimeException e) {
+            // exp: la llave foránea impide borrar productos con despachos asociados.
+            Alertas.error("No se pudo eliminar el producto.\n"
+                    + "Revisa que no tenga despachos asociados.");
+        }
+    }
+
+    @FXML
+    private void editarProducto() {
+        Producto seleccionado = tableViewProductos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            Alertas.validacion("Selecciona un producto de la tabla para editar.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/producto-nuevo.fxml")
+            );
+            Parent root = loader.load();
+
+            ProductoNuevoController controller = loader.getController();
+            controller.inicializarParaEditar(seleccionado);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Editar producto");
+            ventana.setScene(new Scene(root));
+            ventana.showAndWait();
+
+            // exp: al cerrar la ventana de edición se refresca la tabla.
+            cargarHistorialProductos();
+
+        } catch (Exception e) {
+            Alertas.errorVista("Editar producto", e);
+        }
     }
 
     @FXML

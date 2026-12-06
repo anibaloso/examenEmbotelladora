@@ -21,6 +21,13 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
+       <Button layoutX="470.0" layoutY="455.0" mnemonicParsing="false"
+               onAction="#editarProducto" prefHeight="25.0" prefWidth="150.0"
+               text="Editar Producto" />
+
+       <Button layoutX="150.0" layoutY="455.0" mnemonicParsing="false"
+               onAction="#eliminarProducto" prefHeight="25.0" prefWidth="150.0"
+               text="Eliminar Producto" />
       <Button layoutX="311.0" layoutY="455.0" mnemonicParsing="false" onAction="#cancelar" prefHeight="25.0" prefWidth="117.0" text="Cancelar" />
       <Label layoutX="286.0" layoutY="14.0" text="Historial Productos">
          <font>

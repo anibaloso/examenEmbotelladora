@@ -173,9 +173,9 @@ public class DespachoRepository {
 
     // Lee columnas de la BD, convierte el estado a enum y busca el cliente asociado por RUT.
     private Despacho mapearDespacho(ResultSet rs) throws SQLException {
-        String num_despacho=rs.getString("num_despacho");
+        String numDespacho=rs.getString("num_despacho");
         Date fecha=rs.getDate("fecha");
-        String rut_cliente=rs.getString("rut_cliente");
+        String rutCliente=rs.getString("rut_cliente");
         String estadoTexto=rs.getString("estado");
 
         // exp: convierte el texto de la BD al enum, con PENDIENTE como respaldo.
@@ -191,9 +191,9 @@ public class DespachoRepository {
             }
         }
 
-        Cliente cliente=buscarClientePorRut(rut_cliente);
+        Cliente cliente=buscarClientePorRut(rutCliente);
 
-        return new Despacho(num_despacho,fecha,cliente,estadoDespacho);
+        return new Despacho(numDespacho,fecha,cliente,estadoDespacho);
     }
 
     private Cliente buscarClientePorRut(String rutCliente) {

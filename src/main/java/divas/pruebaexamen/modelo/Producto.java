@@ -2,25 +2,25 @@ package divas.pruebaexamen.modelo;
 
 import divas.pruebaexamen.exception.StockInsuficienteException;
 
-public  abstract class Producto {
+public abstract class Producto {
 
     protected String codigo;
-    protected String tipo_producto;
+    protected String tipoProducto;
     protected String nombre;
-    protected double precio_unitario;
+    protected double precioUnitario;
     protected int stock;
-    protected int volumen_ml;
+    protected int volumenMl;
 
     public Producto() {
     }
 
-    public Producto(String codigo, String tipo_producto, String nombre, double precio_unitario, int stock, int volumen_ml) {
+    public Producto(String codigo, String tipoProducto, String nombre, double precioUnitario, int stock, int volumenMl) {
         this.codigo = codigo;
-        this.tipo_producto = tipo_producto;
+        this.tipoProducto = tipoProducto;
         this.nombre = nombre;
-        setPrecio_unitario(precio_unitario);
+        setPrecioUnitario(precioUnitario);
         setStock(stock);
-        setVolumen_ml(volumen_ml);
+        setVolumenMl(volumenMl);
     }
 
     public String getCodigo() {
@@ -31,12 +31,12 @@ public  abstract class Producto {
         this.codigo = codigo;
     }
 
-    public String getTipo_producto() {
-        return tipo_producto;
+    public String getTipoProducto() {
+        return tipoProducto;
     }
 
-    public void setTipo_producto(String tipo_producto) {
-        this.tipo_producto = tipo_producto;
+    public void setTipoProducto(String tipoProducto) {
+        this.tipoProducto = tipoProducto;
     }
 
     public String getNombre() {
@@ -47,15 +47,15 @@ public  abstract class Producto {
         this.nombre = nombre;
     }
 
-    public double getPrecio_unitario() {
-        return precio_unitario;
+    public double getPrecioUnitario() {
+        return precioUnitario;
     }
 
-    public void setPrecio_unitario(double precio_unitario) {
-        if (!Double.isFinite(precio_unitario) || precio_unitario <= 0) {
+    public void setPrecioUnitario(double precioUnitario) {
+        if (!Double.isFinite(precioUnitario) || precioUnitario <= 0) {
             throw new IllegalArgumentException("El precio unitario debe ser mayor que cero.");
         }
-        this.precio_unitario = precio_unitario;
+        this.precioUnitario = precioUnitario;
     }
 
     public int getStock() {
@@ -69,15 +69,15 @@ public  abstract class Producto {
         this.stock = stock;
     }
 
-    public int getVolumen_ml() {
-        return volumen_ml;
+    public int getVolumenMl() {
+        return volumenMl;
     }
 
-    public void setVolumen_ml(int volumenMl) {
+    public void setVolumenMl(int volumenMl) {
         if (volumenMl <= 0) {
             throw new IllegalArgumentException("El volumen debe ser mayor que cero.");
         }
-        this.volumen_ml = volumenMl;
+        this.volumenMl = volumenMl;
     }
 
     public abstract double calcularPrecio();
@@ -89,9 +89,9 @@ public  abstract class Producto {
         return "Producto{" +
                 "codigo='" + this.getCodigo() + '\'' +
                 ", nombre='" + this.getNombre() + '\'' +
-                ", precio_unitario=" + this.getPrecio_unitario() +
+                ", precioUnitario=" + this.getPrecioUnitario() +
                 ", stock=" + this.getStock() +
-                ", volumen_ml=" + this.getVolumen_ml() +
+                ", volumenMl=" + this.getVolumenMl() +
                 '}';
     }
 

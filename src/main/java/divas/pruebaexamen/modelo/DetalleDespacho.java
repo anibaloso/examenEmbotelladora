@@ -11,13 +11,13 @@ public class DetalleDespacho {
 
     public DetalleDespacho(Producto producto, int cantidad, double precio) {
         this.producto = producto;
-        this.cantidad = cantidad;
+        setCantidad(cantidad);
         this.precio = precio;
     }
 
     public DetalleDespacho(Producto producto, int cantidad) {
         this.producto = producto;
-        this.cantidad = cantidad;
+        setCantidad(cantidad);
     }
 
     public Producto getProducto() {
@@ -33,6 +33,9 @@ public class DetalleDespacho {
     }
 
     public void setCantidad(int cantidad) {
+        if (!validarCantidad(cantidad)) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que cero.");
+        }
         this.cantidad = cantidad;
     }
 
@@ -48,8 +51,8 @@ public class DetalleDespacho {
         return cantidad * precio;
     }
 
-    private boolean validarCantidad(){
-        return false;
+    public static boolean validarCantidad(int cantidad) {
+        return cantidad > 0;
     }
 
 }

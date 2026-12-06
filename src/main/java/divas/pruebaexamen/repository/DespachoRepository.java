@@ -50,7 +50,8 @@ public class DespachoRepository {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            // exp: propaga el error para que la vista avise en vez de mostrar lista vacía.
+            throw new RuntimeException("No se pudieron consultar los despachos.", e);
         }
 
 

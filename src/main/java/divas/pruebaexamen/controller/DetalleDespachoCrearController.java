@@ -36,7 +36,16 @@ public class DetalleDespachoCrearController {
     }
 
     private void cargarNumeroDespachos(){
-        List<Despacho> despachos = despachoRepository.mostrarTodosDespachos();
+        List<Despacho> despachos;
+        try {
+            despachos = despachoRepository.mostrarTodosDespachos();
+        } catch (RuntimeException e) {
+            // exp: avisa si la BD falla al cargar los despachos pendientes.
+            Alertas.error("No se pudieron cargar los despachos.");
+            cbNumeroDespachos.setItems(FXCollections.observableArrayList());
+            return;
+        }
+
         List<Despacho> pendientes = new ArrayList<>();
 
         // exp: Solo se pueden agregar productos a despachos que siguen PENDIENTES.

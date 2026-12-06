@@ -217,15 +217,21 @@ public void confirmarPedido(ActionEvent actionEvent) {
 
     @FXML
     public void busquedaNumeroDespacho() {
-        List<Despacho> listaDespachos = despachoRepository.mostrarTodosDespachos();
-        List<Despacho> despachosValidos = new ArrayList<>();
+        try {
+            List<Despacho> listaDespachos = despachoRepository.mostrarTodosDespachos();
+            List<Despacho> despachosValidos = new ArrayList<>();
 
-        for (Despacho despacho : listaDespachos) {
-            if (despacho.getNumeroDespacho() != null && !despacho.getNumeroDespacho().isBlank()) {
-                despachosValidos.add(despacho);
+            for (Despacho despacho : listaDespachos) {
+                if (despacho.getNumeroDespacho() != null && !despacho.getNumeroDespacho().isBlank()) {
+                    despachosValidos.add(despacho);
+                }
             }
+            cbBusquedaNumeroDespacho.setItems(FXCollections.observableArrayList(despachosValidos));
+        } catch (RuntimeException e) {
+            // exp: avisa si la BD falla al cargar los despachos.
+            Alertas.error("No se pudieron cargar los despachos.");
+            cbBusquedaNumeroDespacho.setItems(FXCollections.observableArrayList());
         }
-        cbBusquedaNumeroDespacho.setItems(FXCollections.observableArrayList(despachosValidos));
     }
 
     // exp: arma el texto visible del despacho con número y cliente.

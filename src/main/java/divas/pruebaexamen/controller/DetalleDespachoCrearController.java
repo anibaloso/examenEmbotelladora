@@ -19,8 +19,10 @@ import divas.pruebaexamen.exception.DespachoInvalidoException;
 import divas.pruebaexamen.exception.StockInsuficienteException;
 
 import java.sql.SQLException;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class DetalleDespachoCrearController {
 
@@ -124,9 +126,11 @@ public class DetalleDespachoCrearController {
 
     // exp: Arma el texto visible del producto con los datos que se usarán al guardar el detalle.
     private String textoProducto(Producto producto) {
+        NumberFormat pesos = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"));
         return producto.getNombre()
                 + " (" + producto.getCodigo() + ")"
-                + " - Stock: " + producto.getStock();
+                + " - Stock: " + producto.getStock()
+                + " - Precio unitario: " + pesos.format(producto.calcularPrecio());
     }
 
     public void setDespachoActual(Despacho despacho) {
@@ -174,9 +178,9 @@ public class DetalleDespachoCrearController {
             return;
         }
 
-        // detalle guarda el producto, la cantidad y su precio
+        // exp: El detalle conserva el precio unitario calculado al momento de agregar el producto.
         DetalleDespacho detalle = new DetalleDespacho(
-                producto, cantidad, producto.getPrecioUnitario()
+                producto, cantidad, producto.calcularPrecio()
         );
 
         boolean esPrimerProducto = despacho.getNumeroDespacho() == null;

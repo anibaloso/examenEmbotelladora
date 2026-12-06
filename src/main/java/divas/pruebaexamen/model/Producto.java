@@ -80,6 +80,7 @@ public abstract class Producto {
         this.volumenMl = volumenMl;
     }
 
+    // exp: El cálculo de cada subtipo devuelve el precio de venta por unidad.
     public abstract double calcularPrecio();
 
     public abstract String obtenerDescripcion();
@@ -106,7 +107,8 @@ public abstract class Producto {
     }
 
     public double getValorTotal() {
-        return calcularPrecio();
+        // exp: El valor de las existencias multiplica el precio unitario ajustado por el stock.
+        return calcularPrecio() * stock;
     }
 
     public void agregarStock(int cantidad) {

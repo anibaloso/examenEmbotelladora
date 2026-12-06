@@ -23,10 +23,12 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class DespachoHistorialController {
+
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 
     // Componentes inyectados desde historial-despachos.fxml.
@@ -64,7 +66,7 @@ public class DespachoHistorialController {
             Despacho despacho = cell.getValue();
             String fecha = "";
             if (despacho.getFecha() != null) {
-                fecha = new SimpleDateFormat("dd/MM/yyyy").format(despacho.getFecha());
+                fecha = despacho.getFecha().format(FORMATO_FECHA);
             }
             return new SimpleStringProperty(fecha);
         });

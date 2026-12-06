@@ -30,13 +30,10 @@ public class BebidaNatural extends Producto {
         this.contieneConservantes = contieneConservantes;
     }
 
-    public double getValorTotal() {
-        return calcularPrecio();
-    }
-
     @Override
     public double calcularPrecio() {
-        double resultado = super.precioUnitario * super.stock;
+        // exp: Aplica al precio base el recargo definido por porcentaje de fruta.
+        double resultado = super.precioUnitario;
         double porcentaje = 1;
         if (porcentajeFruta >= 80) {
             porcentaje += 0.3;

@@ -1,6 +1,7 @@
 package divas.pruebaexamen.service;
 
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
+import divas.pruebaexamen.model.AguaEmbotellada;
 import divas.pruebaexamen.model.Gestionable;
 import divas.pruebaexamen.model.Producto;
 import divas.pruebaexamen.repository.ProductoRepository;
@@ -51,6 +52,19 @@ public class ProductoService
     private void validarProducto(Producto producto) {
         if (producto == null) {
             throw new IllegalArgumentException("El producto es obligatorio.");
+        }
+        // exp: Evita guardar productos sin identificadores o con un tipo de agua fuera del caso.
+        if (producto.getCodigo() == null || producto.getCodigo().isBlank()) {
+            throw new IllegalArgumentException("El código del producto es obligatorio.");
+        }
+        if (producto.getNombre() == null || producto.getNombre().isBlank()) {
+            throw new IllegalArgumentException("El nombre del producto es obligatorio.");
+        }
+        if (producto instanceof AguaEmbotellada agua
+                && !AguaEmbotellada.esTipoAguaValido(agua.getTipoAgua())) {
+            throw new IllegalArgumentException(
+                    "El tipo de agua debe ser Purificada, Mineral o Saborizada."
+            );
         }
     }
 }

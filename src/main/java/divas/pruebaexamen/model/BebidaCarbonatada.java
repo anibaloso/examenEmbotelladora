@@ -30,13 +30,10 @@ public class BebidaCarbonatada extends Producto {
         this.sabor = sabor;
     }
 
-    public double getValorTotal() {
-        return calcularPrecio();
-    }
-
     @Override
     public double calcularPrecio() {
-        double resultado = super.precioUnitario * super.stock;
+        // exp: Aplica al precio base el recargo definido por nivel de gasificación.
+        double resultado = super.precioUnitario;
         double porcentaje = 1;
         if (nivelGasificacion >= 80) {
             porcentaje = 1.3;

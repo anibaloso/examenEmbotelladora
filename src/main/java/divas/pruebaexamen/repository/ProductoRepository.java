@@ -18,7 +18,7 @@ import java.util.List;
 public class ProductoRepository {
     List<Producto> listaProductos;
 
-    public List<Producto> obtenerTodos(){
+    public List<Producto> obtenerTodos() throws SQLException {
         listaProductos= new ArrayList<>();
 
         String sql="SELECT * FROM producto";
@@ -27,16 +27,13 @@ public class ProductoRepository {
                 Connection con= ConexionBD.getConnection();
                 PreparedStatement ps = con.prepareStatement(sql);
                 ResultSet rs= ps.executeQuery();
-        ){
-            while(rs.next()){
-                Producto producto= mapearProducto(rs);
-                if(producto!=null){
+        ) {
+            while (rs.next()) {
+                Producto producto = mapearProducto(rs);
+                if (producto != null) {
                     listaProductos.add(producto);
                 }
             }
-
-        }catch(Exception e){
-            e.printStackTrace();
         }
 
         return listaProductos;

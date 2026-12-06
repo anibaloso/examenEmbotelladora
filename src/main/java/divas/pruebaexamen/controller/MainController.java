@@ -105,6 +105,8 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import javafx.stage.Modality;
 
+import java.sql.SQLException;
+
 public class MainController {
 
     private final ProductoRepository productoRepository = new ProductoRepository();
@@ -157,7 +159,11 @@ private void agregarProducto() {
 
     // exp: Consulta nuevamente el repositorio para reflejar los cambios del catálogo.
     private void cargarHistorialProductos() {
-        tableViewProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        try {
+            tableViewProductos.setItems(FXCollections.observableArrayList(productoRepository.obtenerTodos()));
+        } catch (SQLException e) {
+            Alertas.error("No se pudo cargar el catálogo de productos.\n" + e.getMessage());
+        }
     }
 
     @FXML

@@ -10,7 +10,6 @@ import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
 import divas.pruebaexamen.modelo.DetalleDespacho;
-import javafx.scene.control.Alert;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -69,9 +68,7 @@ public class DetalleDespachoConsultar {
         String numeroSeleccionado = cbNumeroDespacho.getValue();
 
         if (numeroSeleccionado == null) {
-            Alert alerta = new Alert(Alert.AlertType.WARNING);
-            alerta.setContentText("Selecciona un número de despacho.");
-            alerta.showAndWait();
+            Alertas.validacion("Selecciona un número de despacho.");
             return;
         }
 
@@ -84,7 +81,7 @@ public class DetalleDespachoConsultar {
         }
 
         if (seleccionado == null) {
-            new Alert(Alert.AlertType.WARNING, "No se encontró el despacho.").showAndWait();
+            Alertas.advertencia("No se encontró el despacho.");
             return;
         }
 
@@ -94,8 +91,7 @@ public class DetalleDespachoConsultar {
 
             for (DetalleDespacho detalle : detalles) {
                 if (detalle.getProducto() == null) {
-                    new Alert(Alert.AlertType.ERROR,
-                            "No se pudo cargar uno de los productos del despacho.").showAndWait();
+                    Alertas.error("No se pudo cargar uno de los productos del despacho.");
                     return;
                 }
             }
@@ -116,8 +112,7 @@ public class DetalleDespachoConsultar {
 
         } catch (IOException | RuntimeException e) {
             e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR,
-                    "No se pudo mostrar el detalle del despacho.").showAndWait();
+            Alertas.error("No se pudo mostrar el detalle del despacho.");
         }
     }
 }

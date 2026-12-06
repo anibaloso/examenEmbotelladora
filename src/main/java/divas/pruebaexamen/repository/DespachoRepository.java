@@ -404,22 +404,4 @@ public class DespachoRepository {
             }
         }
     }
-
-    public int consultarNumeroDespacho(){
-        String sql="SELECT COUNT(*) + 1 AS siguiente_despacho FROM despacho ";
-
-        try(
-                Connection con= ConexionBD.getConnection();
-                PreparedStatement ps=con.prepareStatement(sql);
-                ResultSet rs=ps.executeQuery();
-                ){
-            if(rs.next()){
-                return rs.getInt("siguiente_despacho");
-            }
-        }catch (SQLException e){
-            throw new RuntimeException(e.getMessage());
-        }
-        return 0;
-    }
-
 }

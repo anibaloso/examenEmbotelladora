@@ -10,9 +10,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.layout.BorderPane;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -83,21 +84,24 @@ public class DespachoHistorialController {
         }
     }
 
-    // exp: Carga el formulario de creación en el centro del dashboard.
+    // exp: Abre el flujo de despacho en una ventana modal desde el historial.
     @FXML
     private void iniciarNuevoDespacho(ActionEvent event) {
-        Node origen = (Node) event.getSource();
-        if (!(origen.getScene().getRoot() instanceof BorderPane dashboard)) {
-            Alertas.error("Inicia el flujo de despacho desde el dashboard.");
-            return;
-        }
-
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/divas/pruebaexamen/crear-despacho.fxml")
             );
             Parent formulario = loader.load();
-            dashboard.setCenter(formulario);
+
+            Stage ventana = new Stage();
+            ventana.initOwner(((Node) event.getSource()).getScene().getWindow());
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setTitle("Nuevo despacho");
+            ventana.setScene(new Scene(formulario));
+            ventana.showAndWait();
+
+            // exp: Refresca el historial al cerrar el flujo de despacho.
+            cargarHistorial();
         } catch (IOException e) {
             Alertas.errorVista("Nuevo despacho", e);
         }

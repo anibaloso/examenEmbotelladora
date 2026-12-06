@@ -12,6 +12,11 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="divas.pruebaexamen.controller.MenuPrincipalController">
 
+   <fx:define>
+      <!-- exp: Mantiene seleccionada la sección activa aunque el puntero pase a otro botón. -->
+      <ToggleGroup fx:id="grupoNavegacion" />
+   </fx:define>
+
    <!-- exp: Mantiene el menú lateral visible mientras las secciones cambian al centro. -->
    <left>
       <VBox spacing="8.0" minWidth="180.0" prefWidth="200.0" fillWidth="true">
@@ -25,10 +30,18 @@
                </font>
             </Label>
             <Separator />
-            <Button maxWidth="Infinity" text="Inicio" onAction="#mostrarInicio" />
-            <Button maxWidth="Infinity" text="Productos" onAction="#mostrarProductos" />
-            <Button maxWidth="Infinity" text="Inventario" onAction="#mostrarInventario" />
-            <Button maxWidth="Infinity" text="Despachos" onAction="#mostrarDespachos" />
+            <ToggleButton maxWidth="Infinity" text="Inicio"
+                          toggleGroup="$grupoNavegacion" selected="true"
+                          onAction="#mostrarInicio" />
+            <ToggleButton maxWidth="Infinity" text="Productos"
+                          toggleGroup="$grupoNavegacion"
+                          onAction="#mostrarProductos" />
+            <ToggleButton maxWidth="Infinity" text="Inventario"
+                          toggleGroup="$grupoNavegacion"
+                          onAction="#mostrarInventario" />
+            <ToggleButton maxWidth="Infinity" text="Despachos"
+                          toggleGroup="$grupoNavegacion"
+                          onAction="#mostrarDespachos" />
             <Button maxWidth="Infinity" text="Clientes" />
             <Region VBox.vgrow="ALWAYS" />
             <Button maxWidth="Infinity" text="Salir" onAction="#salir" />
@@ -81,23 +94,23 @@
                                      text="Registra productos y administra sus características." />
                            </children>
                         </VBox>
-                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <children>
-                              <Label text="2. Clientes" />
+                              <Label text="4. Clientes" />
                               <Label wrapText="true"
                                      text="Registra los clientes asociados a los despachos." />
                            </children>
                         </VBox>
-                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
                            <children>
-                              <Label text="3. Inventario" />
+                              <Label text="2. Inventario" />
                               <Label wrapText="true"
                                      text="Consulta las existencias y registra la producción para aumentar el stock." />
                            </children>
                         </VBox>
-                        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <VBox spacing="6.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
                            <children>
-                              <Label text="4. Despachos" />
+                              <Label text="3. Despachos" />
                               <Label wrapText="true"
                                      text="Prepara un despacho y confirma solo después de revisar los productos y el stock disponible." />
                            </children>

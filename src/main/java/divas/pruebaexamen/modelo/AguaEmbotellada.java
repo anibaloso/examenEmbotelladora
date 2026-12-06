@@ -1,25 +1,25 @@
 package divas.pruebaexamen.modelo;
 
-public class AguaEmbotellada extends Producto{
+public class AguaEmbotellada extends Producto {
 
-    private String tipo_agua;
+    private String tipoAgua;
     private String origen;
 
     public AguaEmbotellada() {
     }
 
-    public AguaEmbotellada(String codigo, String tipo_producto,String nombre, double precio_unitario, int stock, int volumen_ml, String tipo_agua, String origen) {
-        super(codigo, tipo_producto,nombre, precio_unitario, stock, volumen_ml);
-        this.tipo_agua = tipo_agua;
+    public AguaEmbotellada(String codigo, String tipoProducto, String nombre, double precioUnitario, int stock, int volumenMl, String tipoAgua, String origen) {
+        super(codigo, tipoProducto, nombre, precioUnitario, stock, volumenMl);
+        this.tipoAgua = tipoAgua;
         this.origen = origen;
     }
 
-    public String getTipo_agua() {
-        return tipo_agua;
+    public String getTipoAgua() {
+        return tipoAgua;
     }
 
-    public void setTipo_agua(String tipo_agua) {
-        this.tipo_agua = tipo_agua;
+    public void setTipoAgua(String tipoAgua) {
+        this.tipoAgua = tipoAgua;
     }
 
     public String getOrigen() {
@@ -30,21 +30,21 @@ public class AguaEmbotellada extends Producto{
         this.origen = origen;
     }
 
-    public double getValorTotal(){
+    public double getValorTotal() {
         return calcularPrecio();
     }
 
     @Override
     public double calcularPrecio() {
-        double resultado=super.precio_unitario * super.stock;
+        double resultado = super.precioUnitario * super.stock;
 
-        double porcentaje=1;
-        if (tipo_agua.equalsIgnoreCase("saborizada")){
-            porcentaje +=0.35;
-        } else if (tipo_agua.equalsIgnoreCase("mineral")){
-            porcentaje+=0.2;
+        double porcentaje = 1;
+        if (tipoAgua.equalsIgnoreCase("saborizada")) {
+            porcentaje += 0.35;
+        } else if (tipoAgua.equalsIgnoreCase("mineral")) {
+            porcentaje += 0.2;
         }
-        return (resultado*porcentaje);
+        return (resultado * porcentaje);
     }
 
     @Override

@@ -88,7 +88,7 @@ public class Despacho {
         }
 
         DetalleDespacho detalle = new DetalleDespacho(
-                producto, cantidad, producto.getPrecio_unitario()
+                producto, cantidad, producto.getPrecioUnitario()
         );
 
         this.detalles.add(detalle);

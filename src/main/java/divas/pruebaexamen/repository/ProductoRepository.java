@@ -51,11 +51,11 @@ public class ProductoRepository {
                 PreparedStatement ps= con.prepareStatement(sql);
         ){
             ps.setString(1,producto.getCodigo());
-            ps.setString(2, producto.getTipo_producto());
+            ps.setString(2, producto.getTipoProducto());
             ps.setString(3, producto.getNombre());
-            ps.setDouble(4,producto.getPrecio_unitario());
+            ps.setDouble(4,producto.getPrecioUnitario());
             ps.setInt(5,producto.getStock());
-            ps.setInt(6,producto.getVolumen_ml());
+            ps.setInt(6,producto.getVolumenMl());
             if(producto instanceof BebidaCarbonatada bebidaCarbonatada){
                 ps.setDouble(7,bebidaCarbonatada.getNivelGasificacion());
                 ps.setString(8, bebidaCarbonatada.getSabor());
@@ -66,7 +66,7 @@ public class ProductoRepository {
             } else if (producto instanceof BebidaNatural bebidaNatural) {
                 ps.setObject(7,null);
                 ps.setObject(8,null);
-                ps.setDouble(9,bebidaNatural.getPorcentajefruta());
+                ps.setDouble(9,bebidaNatural.getPorcentajeFruta());
                 ps.setBoolean(10,bebidaNatural.isContieneConservantes());
                 ps.setObject(11,null);
                 ps.setObject(12,null);
@@ -75,7 +75,7 @@ public class ProductoRepository {
                 ps.setObject(8,null);
                 ps.setObject(9,null);
                 ps.setObject(10,null);
-                ps.setString(11,aguaEmbotellada.getTipo_agua());
+                ps.setString(11,aguaEmbotellada.getTipoAgua());
                 ps.setString(12,aguaEmbotellada.getOrigen());
             }
             ps.executeUpdate();
@@ -88,6 +88,51 @@ public class ProductoRepository {
             throw e;
         }
 
+    }
+
+    public void actualizar(Producto producto)
+            throws SQLException, ProductoNoEncontradoException {
+
+        String sql = "UPDATE producto SET tipo_bebida = ?, nombre = ?, precio_unitario = ?, "
+                + "volumen_ml = ?, nivel_gasificacion = ?, sabor = ?, porcentaje_fruta = ?, "
+                + "contiene_conservantes = ?, tipo_agua = ?, origen = ? WHERE codigo = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, producto.getTipoProducto());
+            ps.setString(2, producto.getNombre());
+            ps.setDouble(3, producto.getPrecioUnitario());
+            ps.setInt(4, producto.getVolumenMl());
+
+            // exp: se limpian las columnas del subtipo para no dejar datos viejos si cambia el tipo.
+            ps.setObject(5, null);
+            ps.setObject(6, null);
+            ps.setObject(7, null);
+            ps.setObject(8, null);
+            ps.setObject(9, null);
+            ps.setObject(10, null);
+
+            if (producto instanceof BebidaCarbonatada bebida) {
+                ps.setDouble(5, bebida.getNivelGasificacion());
+                ps.setString(6, bebida.getSabor());
+            } else if (producto instanceof BebidaNatural bebida) {
+                ps.setDouble(7, bebida.getPorcentajeFruta());
+                ps.setBoolean(8, bebida.isContieneConservantes());
+            } else if (producto instanceof AguaEmbotellada agua) {
+                ps.setString(9, agua.getTipoAgua());
+                ps.setString(10, agua.getOrigen());
+            }
+
+            ps.setString(11, producto.getCodigo());
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new ProductoNoEncontradoException(
+                        "No se encontró el producto con código " + producto.getCodigo() + "."
+                );
+            }
+        }
     }
 
     public Producto buscarPorCodigo(String codigo){
@@ -132,49 +177,49 @@ public class ProductoRepository {
 
     private Producto mapearProducto(ResultSet rs) throws SQLException {
         String codigo = rs.getString("codigo");
-        String tipo_bebida = rs.getString("tipo_bebida");
+        String tipoBebida = rs.getString("tipo_bebida");
         String nombre = rs.getString("nombre");
-        double precio_unitario = rs.getDouble("precio_unitario");
+        double precioUnitario = rs.getDouble("precio_unitario");
         int stock = rs.getInt("stock");
-        int volumen_ml = rs.getInt("volumen_ml");
-        if (tipo_bebida.equals("Carbonatada")) {
-            double nivel_gasificacion = rs.getDouble("nivel_gasificacion");
+        int volumenMl = rs.getInt("volumen_ml");
+        if (tipoBebida.equals("Carbonatada")) {
+            double nivelGasificacion = rs.getDouble("nivel_gasificacion");
             String sabor = rs.getString("sabor");
             return new BebidaCarbonatada(
                     codigo,
-                    tipo_bebida,
+                    tipoBebida,
                     nombre,
-                    precio_unitario,
+                    precioUnitario,
                     stock,
-                    volumen_ml,
-                    nivel_gasificacion,
+                    volumenMl,
+                    nivelGasificacion,
                     sabor
             );
 
-        } else if (tipo_bebida.equals("Natural")) {
-            double porcentaje_fruta = rs.getDouble("porcentaje_fruta");
-            boolean contiene_conservantes = rs.getBoolean("contiene_conservantes");
+        } else if (tipoBebida.equals("Natural")) {
+            double porcentajeFruta = rs.getDouble("porcentaje_fruta");
+            boolean contieneConservantes = rs.getBoolean("contiene_conservantes");
             return new BebidaNatural(
                     codigo,
-                    tipo_bebida,
+                    tipoBebida,
                     nombre,
-                    precio_unitario,
+                    precioUnitario,
                     stock,
-                    volumen_ml,
-                    porcentaje_fruta,
-                    contiene_conservantes
+                    volumenMl,
+                    porcentajeFruta,
+                    contieneConservantes
             );
-        } else if (tipo_bebida.equals("Agua")) {
-            String tipo_agua = rs.getString("tipo_agua");
+        } else if (tipoBebida.equals("Agua")) {
+            String tipoAgua = rs.getString("tipo_agua");
             String origen = rs.getString("origen");
             return new AguaEmbotellada(
                     codigo,
-                    tipo_bebida,
+                    tipoBebida,
                     nombre,
-                    precio_unitario,
+                    precioUnitario,
                     stock,
-                    volumen_ml,
-                    tipo_agua,
+                    volumenMl,
+                    tipoAgua,
                     origen
             );
         }

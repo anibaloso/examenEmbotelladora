@@ -167,7 +167,7 @@ public class DetalleDespachoCrearController {
 
         // detalle guarda el producto, la cantidad y su precio
         DetalleDespacho detalle = new DetalleDespacho(
-                producto, cantidad, producto.getPrecio_unitario()
+                producto, cantidad, producto.getPrecioUnitario()
         );
 
         boolean esPrimerProducto = despacho.getNumeroDespacho() == null;

@@ -1,11 +1,11 @@
 package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.exception.ProductoDuplicadoException;
-import divas.pruebaexamen.modelo.AguaEmbotellada;
-import divas.pruebaexamen.modelo.BebidaCarbonatada;
-import divas.pruebaexamen.modelo.BebidaNatural;
-import divas.pruebaexamen.modelo.Producto;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.AguaEmbotellada;
+import divas.pruebaexamen.model.BebidaCarbonatada;
+import divas.pruebaexamen.model.BebidaNatural;
+import divas.pruebaexamen.model.Producto;
+import divas.pruebaexamen.service.ProductoService;
 import divas.pruebaexamen.util.Alertas;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import javafx.event.ActionEvent;
@@ -39,7 +39,7 @@ public class ProductoNuevoController {
     @FXML private Pane areaAgua;
 
 
-    ProductoRepository productoRepository= new ProductoRepository();
+    private final ProductoService productoService = new ProductoService();
 
     @FXML
     private void initialize(){
@@ -60,11 +60,11 @@ public class ProductoNuevoController {
             Producto producto = registrar();
 
             if (codigoOriginal == null) {
-                productoRepository.agregar(producto);
+                productoService.registrar(producto);
                 Alertas.exito("Producto guardado correctamente.");
                 limpiar();
             } else {
-                productoRepository.actualizar(producto);
+                productoService.actualizar(producto);
                 Alertas.exito("Producto actualizado correctamente.");
                 Stage ventana = (Stage) textFieldNombre.getScene().getWindow();
                 ventana.close();

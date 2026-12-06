@@ -13,7 +13,7 @@ module divas.pruebaexamen {
 //    requires divas.pruebaexamen;
 //    requires divas.pruebaexamen;
 
-    opens divas.pruebaexamen.modelo to javafx.base;
+    opens divas.pruebaexamen.model to javafx.base;
     opens divas.pruebaexamen.controller to javafx.fxml;
     exports divas.pruebaexamen;
 }

@@ -1,7 +1,7 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Cliente;
-import divas.pruebaexamen.repository.ClienteRepository;
+import divas.pruebaexamen.model.Cliente;
+import divas.pruebaexamen.service.ClienteService;
 import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -21,7 +21,7 @@ import java.sql.SQLException;
 
 public class ClientesController {
 
-    private final ClienteRepository clienteRepository = new ClienteRepository();
+    private final ClienteService clienteService = new ClienteService();
 
     @FXML private TableView<Cliente> tablaClientes;
     @FXML private TableColumn<Cliente, String> colRut;
@@ -42,7 +42,7 @@ public class ClientesController {
     private void cargarClientes() {
         try {
             tablaClientes.setItems(
-                    FXCollections.observableArrayList(clienteRepository.obtenerTodos())
+                    FXCollections.observableArrayList(clienteService.listarClientes())
             );
         } catch (RuntimeException e) {
             Alertas.error("No se pudieron cargar los clientes.\n" + e.getMessage());
@@ -68,7 +68,7 @@ public class ClientesController {
     private void abrirFormulario(Cliente cliente) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/cliente-nuevo.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/cliente-nuevo.fxml")
             );
             Parent formulario = loader.load();
 
@@ -109,7 +109,7 @@ public class ClientesController {
         }
 
         try {
-            clienteRepository.eliminarCliente(seleccionado.getRut());
+            clienteService.eliminar(seleccionado.getRut());
             Alertas.exito("Cliente eliminado correctamente.");
             cargarClientes();
         } catch (SQLException e) {

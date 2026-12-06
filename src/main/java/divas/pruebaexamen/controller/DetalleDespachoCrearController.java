@@ -1,10 +1,10 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.modelo.Producto;
-import divas.pruebaexamen.modelo.EstadoDespacho;
-import divas.pruebaexamen.repository.DespachoRepository;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.Despacho;
+import divas.pruebaexamen.model.Producto;
+import divas.pruebaexamen.model.EstadoDespacho;
+import divas.pruebaexamen.service.DespachoService;
+import divas.pruebaexamen.service.ProductoService;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -13,9 +13,10 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import divas.pruebaexamen.modelo.DetalleDespacho;
+import divas.pruebaexamen.model.DetalleDespacho;
 import divas.pruebaexamen.util.Alertas;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
+import divas.pruebaexamen.exception.StockInsuficienteException;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -29,8 +30,8 @@ public class DetalleDespachoCrearController {
     @FXML private TextField txtCantidad;
 
 
-    DespachoRepository despachoRepository = new DespachoRepository();
-    ProductoRepository productoRepository = new ProductoRepository();
+    private final DespachoService despachoService = new DespachoService();
+    private final ProductoService productoService = new ProductoService();
 
     @FXML
     public void initialize(){
@@ -41,7 +42,7 @@ public class DetalleDespachoCrearController {
     private void cargarNumeroDespachos(){
         List<Despacho> despachos;
         try {
-            despachos = despachoRepository.mostrarTodosDespachos();
+            despachos = despachoService.listarDespachos();
         } catch (RuntimeException e) {
             // exp: avisa si la BD falla al cargar los despachos pendientes.
             Alertas.error("No se pudieron cargar los despachos.");
@@ -95,7 +96,7 @@ public class DetalleDespachoCrearController {
     private void cargarNombreProductos(){
         List<Producto> productos;
         try {
-            productos = productoRepository.obtenerTodos();
+            productos = productoService.listarProductos();
         } catch (SQLException e) {
             Alertas.error("No se pudieron cargar los productos del despacho.\n" + e.getMessage());
             return;
@@ -181,7 +182,10 @@ public class DetalleDespachoCrearController {
         boolean esPrimerProducto = despacho.getNumeroDespacho() == null;
 
         try {
-            despachoRepository.agregarDetalleDespacho(despacho, detalle);
+            despachoService.agregarDetalle(despacho, detalle);
+        } catch (StockInsuficienteException e) {
+            Alertas.advertencia(e.getMessage());
+            return;
         } catch (DespachoInvalidoException e) {
             Alertas.advertencia(e.getMessage());
             return;

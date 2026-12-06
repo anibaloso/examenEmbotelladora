@@ -1,7 +1,7 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Producto;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.Producto;
+import divas.pruebaexamen.service.InventarioService;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import java.sql.SQLException;
 import javafx.collections.FXCollections;
@@ -22,7 +22,7 @@ public class ProduccionCrearController {
     private ComboBox<String> cbCodigoProducto;
     @FXML private TextField tfCantidadNueva;
 
-    ProductoRepository productoRepository= new ProductoRepository();
+    private final InventarioService inventarioService = new InventarioService();
 
     @FXML
     public void initialize(){
@@ -32,7 +32,7 @@ public class ProduccionCrearController {
     private void mostrarNombreProducto(){
         List<Producto> listaProductos;
         try {
-            listaProductos = productoRepository.obtenerTodos();
+            listaProductos = inventarioService.listarProductos();
         } catch (SQLException e) {
             Alertas.error("No se pudieron cargar los productos para registrar producción.\n" + e.getMessage());
             return;
@@ -78,8 +78,7 @@ public class ProduccionCrearController {
         }
 
         try {
-            boolean guardado = productoRepository.registrarProduccion(codigo, cantidad);
-
+            boolean guardado = inventarioService.registrarProduccion(codigo, cantidad);
             if (guardado) {
                 Alertas.exito("Producción registrada para " + nomProducto
                         + ".\nUnidades agregadas: " + cantidad);
@@ -87,6 +86,8 @@ public class ProduccionCrearController {
             } else {
                 Alertas.error("No se pudo registrar la producción.");
             }
+        } catch (IllegalArgumentException e) {
+            Alertas.validacion(e.getMessage());
         } catch (ProductoNoEncontradoException e) {
             Alertas.advertencia(e.getMessage());
         } catch (SQLException e) {

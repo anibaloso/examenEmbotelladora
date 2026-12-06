@@ -1,7 +1,8 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.repository.DespachoRepository;
+import divas.pruebaexamen.exception.DespachoInvalidoException;
+import divas.pruebaexamen.model.Despacho;
+import divas.pruebaexamen.service.DespachoService;
 import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -9,7 +10,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.stage.Stage;
-import divas.pruebaexamen.modelo.DetalleDespacho;
+import divas.pruebaexamen.model.DetalleDespacho;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -23,7 +24,7 @@ public class DetalleDespachoConsultar {
     @FXML
     ComboBox<String> cbNumeroDespacho;
 
-    DespachoRepository despachoRepository= new DespachoRepository();
+    private final DespachoService despachoService = new DespachoService();
     private List<Despacho> listaDespachos;
 
     @FXML
@@ -35,7 +36,7 @@ public class DetalleDespachoConsultar {
 
     public void mostrarNumeroDespacho(){
         try {
-            listaDespachos = despachoRepository.mostrarTodosDespachos();
+            listaDespachos = despachoService.listarDespachos();
             List<String> numerosDespachos = new ArrayList<>();
             for(Despacho despacho : listaDespachos){
                 if (despacho.getNumeroDespacho()!=null){
@@ -87,7 +88,7 @@ public class DetalleDespachoConsultar {
 
         try {
             int numero = Integer.parseInt(numeroSeleccionado);
-            List<DetalleDespacho> detalles = despachoRepository.obtenerPorNumeroDespacho(numero);
+            List<DetalleDespacho> detalles = despachoService.listarDetalles(numero);
 
             for (DetalleDespacho detalle : detalles) {
                 if (detalle.getProducto() == null) {
@@ -97,7 +98,7 @@ public class DetalleDespachoConsultar {
             }
 
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/mostrar-despacho.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/mostrar-despacho.fxml")
             );
             Parent vista = loader.load();
 
@@ -110,7 +111,7 @@ public class DetalleDespachoConsultar {
             ventana.setScene(new Scene(vista));
             ventana.show();
 
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException | RuntimeException | DespachoInvalidoException e) {
             e.printStackTrace();
             Alertas.error("No se pudo mostrar el detalle del despacho.");
         }

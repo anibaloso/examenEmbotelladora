@@ -2,7 +2,7 @@ package divas.pruebaexamen.repository;
 
 import com.mysql.cj.xdevapi.Client;
 import divas.pruebaexamen.conexion.ConexionBD;
-import divas.pruebaexamen.modelo.*;
+import divas.pruebaexamen.model.*;
 import divas.pruebaexamen.exception.DespachoInvalidoException;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import divas.pruebaexamen.exception.StockInsuficienteException;

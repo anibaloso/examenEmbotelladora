@@ -1,4 +1,4 @@
-package divas.pruebaexamen.modelo;
+package divas.pruebaexamen.model;
 
 import java.util.Date;
 import java.util.List;

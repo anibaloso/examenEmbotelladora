@@ -1,11 +1,9 @@
 package divas.pruebaexamen.controller;
 
-import divas.pruebaexamen.modelo.Cliente;
-import divas.pruebaexamen.modelo.Despacho;
-import divas.pruebaexamen.modelo.EstadoDespacho;
-import divas.pruebaexamen.repository.ClienteRepository;
-import divas.pruebaexamen.repository.DespachoRepository;
-import divas.pruebaexamen.repository.ProductoRepository;
+import divas.pruebaexamen.model.Cliente;
+import divas.pruebaexamen.model.Despacho;
+import divas.pruebaexamen.model.EstadoDespacho;
+import divas.pruebaexamen.service.ClienteService;
 import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -33,9 +31,7 @@ public class DespachoCrearController {
     private LocalDate fechaDespacho;
 
 
-    ClienteRepository clienteRepository = new ClienteRepository();
-    DespachoRepository despachoRepository = new DespachoRepository();
-    ProductoRepository productoRepository = new ProductoRepository();
+    private final ClienteService clienteService = new ClienteService();
 
     @FXML
     public void initialize(){
@@ -56,7 +52,13 @@ public class DespachoCrearController {
 
 
     private void cargarNombreClientes(){
-        List<Cliente> clientes = clienteRepository.obtenerTodos();
+        List<Cliente> clientes;
+        try {
+            clientes = clienteService.listarClientes();
+        } catch (RuntimeException e) {
+            Alertas.error("No se pudieron cargar los clientes.\n" + e.getMessage());
+            return;
+        }
 
         cbNombreClientes.setItems(FXCollections.observableArrayList(clientes));
 
@@ -81,7 +83,7 @@ public class DespachoCrearController {
     private void agregarProductoDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/agregar-producto-despacho.fxml")
             );
             Parent root = loader.load();
 
@@ -121,7 +123,7 @@ public class DespachoCrearController {
 
             //preparar la pantalla de productos
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/agregar-producto-despacho.fxml")
+                    getClass().getResource("/divas/pruebaexamen/view/agregar-producto-despacho.fxml")
             );
             Parent vistaDetalle = loader.load();
             DetalleDespachoCrearController controller = loader.getController();

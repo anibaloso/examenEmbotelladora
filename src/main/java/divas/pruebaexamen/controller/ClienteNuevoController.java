@@ -2,8 +2,8 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import java.sql.SQLException;
-import divas.pruebaexamen.repository.ClienteRepository;
-import divas.pruebaexamen.modelo.Cliente;
+import divas.pruebaexamen.model.Cliente;
+import divas.pruebaexamen.service.ClienteService;
 import divas.pruebaexamen.util.Alertas;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 
 public class ClienteNuevoController {
 
-    private final ClienteRepository clienteRepository = new ClienteRepository();
+    private final ClienteService clienteService = new ClienteService();
 
     @FXML private Label lblTitulo;
     @FXML private Button btnGuardar;
@@ -38,10 +38,10 @@ public class ClienteNuevoController {
         try {
             Cliente cliente = crearCliente();
             if (tfRut.isDisabled()) {
-                clienteRepository.actualizarCliente(cliente);
+                clienteService.actualizar(cliente);
                 Alertas.exito("Cliente actualizado correctamente.");
             } else {
-                clienteRepository.agregarCliente(cliente);
+                clienteService.registrar(cliente);
                 Alertas.exito("Cliente agregado correctamente.");
             }
             cerrarVentana();

@@ -2,6 +2,7 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.modelo.Despacho;
 import divas.pruebaexamen.repository.DespachoRepository;
+import divas.pruebaexamen.util.Alertas;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -34,14 +35,20 @@ public class DetalleDespachoConsultar {
     }
 
     public void mostrarNumeroDespacho(){
-        listaDespachos = despachoRepository.mostrarTodosDespachos();
-        List<String> numerosDespachos = new ArrayList<>();
-        for(Despacho despacho : listaDespachos){
-            if (despacho.getNumeroDespacho()!=null){
-                numerosDespachos.add(despacho.getNumeroDespacho());
+        try {
+            listaDespachos = despachoRepository.mostrarTodosDespachos();
+            List<String> numerosDespachos = new ArrayList<>();
+            for(Despacho despacho : listaDespachos){
+                if (despacho.getNumeroDespacho()!=null){
+                    numerosDespachos.add(despacho.getNumeroDespacho());
+                }
             }
+            cbNumeroDespacho.setItems(FXCollections.observableArrayList(numerosDespachos));
+        } catch (RuntimeException e) {
+            // exp: avisa si la BD falla al cargar los números de despacho.
+            Alertas.error("No se pudieron cargar los despachos.");
+            cbNumeroDespacho.setItems(FXCollections.observableArrayList());
         }
-        cbNumeroDespacho.setItems(FXCollections.observableArrayList(numerosDespachos));
     }
 
 

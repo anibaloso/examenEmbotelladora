@@ -1,6 +1,10 @@
 package divas.pruebaexamen.model;
 
+import java.util.List;
+
 public class AguaEmbotellada extends Producto {
+
+    public static final List<String> TIPOS_AGUA = List.of("Purificada", "Mineral", "Saborizada");
 
     private String tipoAgua;
     private String origen;
@@ -22,6 +26,11 @@ public class AguaEmbotellada extends Producto {
         this.tipoAgua = tipoAgua;
     }
 
+    public static boolean esTipoAguaValido(String tipoAgua) {
+        return tipoAgua != null && TIPOS_AGUA.stream()
+                .anyMatch(tipo -> tipo.equalsIgnoreCase(tipoAgua.trim()));
+    }
+
     public String getOrigen() {
         return origen;
     }
@@ -30,13 +39,10 @@ public class AguaEmbotellada extends Producto {
         this.origen = origen;
     }
 
-    public double getValorTotal() {
-        return calcularPrecio();
-    }
-
     @Override
     public double calcularPrecio() {
-        double resultado = super.precioUnitario * super.stock;
+        // exp: Aplica al precio base el recargo definido por el tipo de agua.
+        double resultado = super.precioUnitario;
 
         double porcentaje = 1;
         if (tipoAgua.equalsIgnoreCase("saborizada")) {

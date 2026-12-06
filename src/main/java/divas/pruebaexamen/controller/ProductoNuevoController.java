@@ -30,7 +30,7 @@ public class ProductoNuevoController {
     @FXML private TextField textFieldVolumen;
     @FXML private TextField tfNivelGasificacion;
     @FXML private TextField tfSabor;
-    @FXML private TextField tfTipoAgua;
+    @FXML private ComboBox<String> cbTipoAgua;
     @FXML private TextField tfOrigen;
     @FXML private TextField tfPorcentajeFruta;
     @FXML private CheckBox chkConservantes;
@@ -44,6 +44,7 @@ public class ProductoNuevoController {
     @FXML
     private void initialize(){
         cbTipoBebida.getItems().setAll("Carbonatada","Natural","Agua");
+        cbTipoAgua.getItems().setAll(AguaEmbotellada.TIPOS_AGUA);
         cbTipoBebida.valueProperty().addListener((obs, oldVal,newVal)-> seleccionTipo());
         seleccionTipo();
     }
@@ -86,9 +87,9 @@ public class ProductoNuevoController {
 
     private Producto registrar(){
 
-        String codigo=textFieldCodigo.getText().trim();
+        String codigo=leerTextoObligatorio(textFieldCodigo.getText(), "Código");
         String tipoBebida= cbTipoBebida.getValue();
-        String nombre= textFieldNombre.getText().trim();
+        String nombre=leerTextoObligatorio(textFieldNombre.getText(), "Nombre");
         double precioUnitario = leerDecimal(textFieldPrecioUnitario.getText(), "Precio Unitario");
         int stock = leerEntero(textFieldStock.getText(), "Stock");
         int volumen = leerEntero(textFieldVolumen.getText(), "Volumen ml.");
@@ -104,7 +105,12 @@ public class ProductoNuevoController {
             return new BebidaNatural(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,porcentajeFruta,conservantes);
 
         }else{
-            String tipoAgua=leerSoloLetras(tfTipoAgua.getText().trim(),"Tipo de Agua");
+            String tipoAgua=cbTipoAgua.getValue();
+            if (!AguaEmbotellada.esTipoAguaValido(tipoAgua)) {
+                throw new IllegalArgumentException(
+                        "Selecciona un tipo de agua: Purificada, Mineral o Saborizada."
+                );
+            }
             String origen=leerSoloLetras(tfOrigen.getText().trim(),"Origen");
             return new AguaEmbotellada(codigo,tipoBebida,nombre,precioUnitario,stock,volumen,tipoAgua,origen);
 
@@ -134,6 +140,15 @@ public class ProductoNuevoController {
             throw new IllegalArgumentException(
                     "El campo \"" + nombreCampo + "\" debe ser un número entero, sin puntos ni comas. Ejemplo: 1000");
         }
+    }
+
+    // exp: Rechaza valores vacíos o compuestos solo por espacios antes de crear el producto.
+    private String leerTextoObligatorio(String texto, String nombreCampo) {
+        String valor = texto == null ? "" : texto.trim();
+        if (valor.isEmpty()) {
+            throw new IllegalArgumentException("El campo \"" + nombreCampo + "\" es obligatorio.");
+        }
+        return valor;
     }
 
     private double leerDecimal(String texto, String nombreCampo) {
@@ -181,7 +196,7 @@ public class ProductoNuevoController {
         textFieldVolumen.clear();
         tfNivelGasificacion.clear();
         tfSabor.clear();
-        tfTipoAgua.clear();
+        cbTipoAgua.getSelectionModel().clearSelection();
         tfOrigen.clear();
         tfPorcentajeFruta.clear();
         chkConservantes.setSelected(false);
@@ -215,7 +230,10 @@ public class ProductoNuevoController {
             tfPorcentajeFruta.setText(String.valueOf(bebida.getPorcentajeFruta()));
             chkConservantes.setSelected(bebida.isContieneConservantes());
         } else if (producto instanceof AguaEmbotellada agua) {
-            tfTipoAgua.setText(agua.getTipoAgua());
+            cbTipoAgua.setValue(AguaEmbotellada.TIPOS_AGUA.stream()
+                    .filter(tipo -> tipo.equalsIgnoreCase(agua.getTipoAgua()))
+                    .findFirst()
+                    .orElse(null));
             tfOrigen.setText(agua.getOrigen());
         }
     }

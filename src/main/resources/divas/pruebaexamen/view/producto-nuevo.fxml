@@ -67,7 +67,7 @@
                <children>
                   <Label text="Tipo de Agua" />
                   <Label text="Origen" GridPane.rowIndex="1" />
-                  <TextField fx:id="tfTipoAgua" promptText="Saborizada, Mineral, etc" GridPane.columnIndex="1" />
+                  <ComboBox fx:id="cbTipoAgua" promptText="Seleccione tipo de agua" GridPane.columnIndex="1" />
                   <TextField fx:id="tfOrigen" promptText="Manantial, Cordillera, etc " GridPane.columnIndex="1" GridPane.rowIndex="1" />
                </children>
             </GridPane>

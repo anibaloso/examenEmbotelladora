@@ -1,13 +1,13 @@
 package divas.pruebaexamen.model;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 
 public class Despacho {
 
     private String numeroDespacho;
-    private Date fecha;
+    private LocalDate fecha;
     private Cliente cliente;
     private List<DetalleDespacho> detalles;
     // exp: el estado se guarda como enum directamente, sin clase envoltorio.
@@ -18,7 +18,7 @@ public class Despacho {
         this.estado = EstadoDespacho.PENDIENTE;
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, List<DetalleDespacho> detalles, EstadoDespacho estado) {
+    public Despacho(String numeroDespacho, LocalDate fecha, Cliente cliente, List<DetalleDespacho> detalles, EstadoDespacho estado) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
@@ -27,7 +27,7 @@ public class Despacho {
         this.estado = estado;
     }
 
-    public Despacho(String numeroDespacho, Date fecha, Cliente cliente, EstadoDespacho estado) {
+    public Despacho(String numeroDespacho, LocalDate fecha, Cliente cliente, EstadoDespacho estado) {
         this.numeroDespacho = numeroDespacho;
         this.fecha = fecha;
         this.cliente = cliente;
@@ -42,11 +42,11 @@ public class Despacho {
         this.numeroDespacho = numeroDespacho;
     }
 
-    public Date getFecha() {
+    public LocalDate getFecha() {
         return fecha;
     }
 
-    public void setFecha(Date fecha) {
+    public void setFecha(LocalDate fecha) {
         this.fecha = fecha;
     }
 
@@ -87,8 +87,9 @@ public class Despacho {
             this.detalles = new ArrayList<>();
         }
 
+        // exp: Congela en el detalle el precio calculado por unidad en el momento de agregarlo.
         DetalleDespacho detalle = new DetalleDespacho(
-                producto, cantidad, producto.getPrecioUnitario()
+                producto, cantidad, producto.calcularPrecio()
         );
 
         this.detalles.add(detalle);

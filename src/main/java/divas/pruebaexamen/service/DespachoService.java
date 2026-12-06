@@ -38,6 +38,12 @@ public class DespachoService {
     public void agregarDetalle(Despacho despacho, DetalleDespacho detalle)
             throws DespachoInvalidoException, StockInsuficienteException {
         validarDetalle(despacho, detalle);
+        // exp: El servicio fija el precio vigente calculado para persistirlo como parte del detalle.
+        double precioAplicado = detalle.getProducto().calcularPrecio();
+        if (!Double.isFinite(precioAplicado) || precioAplicado <= 0) {
+            throw new DespachoInvalidoException("El precio calculado del producto no es válido.");
+        }
+        detalle.setPrecio(precioAplicado);
         despachoRepository.agregarDetalleDespacho(despacho, detalle);
     }
 
@@ -74,9 +80,6 @@ public class DespachoService {
                     detalle.getCantidad(),
                     detalle.getProducto().getStock()
             );
-        }
-        if (detalle.getPrecio() <= 0) {
-            throw new DespachoInvalidoException("El precio del detalle debe ser mayor que cero.");
         }
         if (despacho.getNumeroDespacho() == null
                 && (despacho.getFecha() == null || despacho.getCliente() == null)) {

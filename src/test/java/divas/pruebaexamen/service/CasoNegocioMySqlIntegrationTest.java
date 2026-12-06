@@ -11,6 +11,15 @@ import divas.pruebaexamen.model.EstadoDespacho;
 import divas.pruebaexamen.model.Producto;
 import divas.pruebaexamen.repository.DespachoRepository;
 import divas.pruebaexamen.repository.ProductoRepository;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.ButtonBase;
+import javafx.scene.image.WritableImage;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,11 +29,17 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -38,6 +53,7 @@ class CasoNegocioMySqlIntegrationTest {
     private static String originalUrl;
     private static String originalUser;
     private static String originalPassword;
+    private static boolean javaFxStarted;
 
     private final ProductoRepository productoRepository = new ProductoRepository();
     private final ProductoService productoService = new ProductoService(productoRepository);
@@ -81,6 +97,9 @@ class CasoNegocioMySqlIntegrationTest {
         restaurarPropiedad(ConexionBD.URL_PROPERTY, originalUrl);
         restaurarPropiedad(ConexionBD.USER_PROPERTY, originalUser);
         restaurarPropiedad(ConexionBD.PASS_PROPERTY, originalPassword);
+        if (javaFxStarted) {
+            Platform.exit();
+        }
     }
 
     @BeforeEach
@@ -229,6 +248,115 @@ class CasoNegocioMySqlIntegrationTest {
                 .mostrarTodosDespachos().get(0).getEstado());
     }
 
+    @Test
+    void conservaPrecioCalculadoEnDetalleAunqueLuegoCambieElPrecioDelProducto() throws Exception {
+        Producto producto = new BebidaCarbonatada(
+                "P001", "Carbonatada", "Bebida con recargo", 1000.0, 20, 500, 60.0, "Cola"
+        );
+        productoRepository.agregar(producto);
+        Despacho despacho = despachoPendiente();
+
+        despachoService.agregarDetalle(
+                despacho,
+                new DetalleDespacho(producto, 2, producto.getPrecioUnitario())
+        );
+        productoService.actualizar(new BebidaCarbonatada(
+                "P001", "Carbonatada", "Bebida con recargo", 1500.0, 20, 500, 60.0, "Cola"
+        ));
+
+        DetalleDespacho detalleGuardado = despachoService
+                .listarDetalles(Integer.parseInt(despacho.getNumeroDespacho()))
+                .get(0);
+
+        assertEquals(1200.0, detalleGuardado.getPrecio(), 0.001);
+        assertEquals(2400.0, detalleGuardado.calcularSubtotal(), 0.001);
+    }
+
+    @Test
+    void persisteYRecuperaFechaDespachoComoLocalDate() throws Exception {
+        LocalDate fecha = LocalDate.of(2026, 12, 6);
+        Producto producto = producto("P001", "Bebida de prueba", 1000.0, 20);
+        productoRepository.agregar(producto);
+        Cliente cliente = cliente("11.111.111-1");
+        clienteService.registrar(cliente);
+        Despacho despacho = new Despacho(null, fecha, cliente, EstadoDespacho.PENDIENTE);
+
+        despachoService.agregarDetalle(despacho, new DetalleDespacho(producto, 1, 1000.0));
+
+        assertEquals(fecha, despachoService.listarDespachos().get(0).getFecha());
+    }
+
+    @Test
+    void cargaTodasLasVistasFxmlYNavegaPorLasSeccionesDelMenu() throws Exception {
+        iniciarJavaFx();
+
+        FutureTask<Void> prueba = new FutureTask<>(() -> {
+            List<String> vistas = List.of(
+                    "agregar-producto-despacho.fxml",
+                    "cliente-nuevo.fxml",
+                    "clientes.fxml",
+                    "confirmar-despacho.fxml",
+                    "consultar-despacho.fxml",
+                    "consultar-inventario.fxml",
+                    "crear-despacho.fxml",
+                    "historial-despachos.fxml",
+                    "mostrar-despacho.fxml",
+                    "pantalla-principal.fxml",
+                    "producto-nuevo.fxml",
+                    "productos.fxml",
+                    "registrar-produccion.fxml"
+            );
+            for (String nombreVista : vistas) {
+                String ruta = "/divas/pruebaexamen/view/" + nombreVista;
+                var recurso = getClass().getResource(ruta);
+                assertNotNull(recurso, "No se encontró " + ruta);
+                Parent vista = new FXMLLoader(recurso).load();
+                assertNotNull(vista, "No se pudo cargar " + ruta);
+                new Scene(vista);
+                vista.applyCss();
+                vista.layout();
+                WritableImage captura = vista.snapshot(null, null);
+                assertTrue(captura.getWidth() > 0 && captura.getHeight() > 0,
+                        "La vista no se pudo renderizar: " + ruta);
+            }
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/view/pantalla-principal.fxml")
+            );
+            BorderPane dashboard = loader.load();
+            Node vistaInicio = dashboard.getCenter();
+            Node vistaAnterior = vistaInicio;
+            VBox menu = (VBox) dashboard.getLeft();
+
+            for (String seccion : List.of("Productos", "Inventario", "Despachos", "Clientes")) {
+                ButtonBase boton = menu.getChildren().stream()
+                        .filter(ButtonBase.class::isInstance)
+                        .map(ButtonBase.class::cast)
+                        .filter(elemento -> seccion.equals(elemento.getText()))
+                        .findFirst()
+                        .orElseThrow(() -> new AssertionError("No se encontró la sección " + seccion));
+                boton.fire();
+                assertNotNull(dashboard.getCenter(), "La sección " + seccion + " no cargó.");
+                assertNotSame(vistaAnterior, dashboard.getCenter(),
+                        "La sección " + seccion + " no cambió la vista central.");
+                vistaAnterior = dashboard.getCenter();
+            }
+
+            ButtonBase inicio = menu.getChildren().stream()
+                    .filter(ButtonBase.class::isInstance)
+                    .map(ButtonBase.class::cast)
+                    .filter(elemento -> "Inicio".equals(elemento.getText()))
+                    .findFirst()
+                    .orElseThrow(() -> new AssertionError("No se encontró la sección Inicio"));
+            inicio.fire();
+            assertSame(vistaInicio, dashboard.getCenter());
+            return null;
+        });
+
+        Platform.runLater(prueba);
+        prueba.get(60, TimeUnit.SECONDS);
+    }
+
     private static void crearEsquema() throws SQLException {
         try (Connection connection = ConexionBD.getConnection();
              Statement statement = connection.createStatement()) {
@@ -303,6 +431,15 @@ class CasoNegocioMySqlIntegrationTest {
         }
     }
 
+    private static void iniciarJavaFx() throws InterruptedException {
+        CountDownLatch iniciado = new CountDownLatch(1);
+        Platform.startup(iniciado::countDown);
+        javaFxStarted = true;
+        if (!iniciado.await(10, TimeUnit.SECONDS)) {
+            throw new IllegalStateException("JavaFX no se inició dentro del tiempo esperado.");
+        }
+    }
+
     private static Producto producto(String codigo, String nombre, double precio, int stock) {
         return new BebidaCarbonatada(
                 codigo,
@@ -323,6 +460,6 @@ class CasoNegocioMySqlIntegrationTest {
     private Despacho despachoPendiente() throws SQLException {
         Cliente cliente = cliente("11.111.111-1");
         clienteService.registrar(cliente);
-        return new Despacho(null, new Date(), cliente, EstadoDespacho.PENDIENTE);
+        return new Despacho(null, LocalDate.now(), cliente, EstadoDespacho.PENDIENTE);
     }
 }

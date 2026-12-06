@@ -6,6 +6,7 @@ import divas.pruebaexamen.exception.DespachoInvalidoException;
 import divas.pruebaexamen.exception.ProductoNoEncontradoException;
 import divas.pruebaexamen.exception.StockInsuficienteException;
 
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -15,7 +16,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class DespachoRepository {
@@ -178,7 +178,7 @@ public class DespachoRepository {
                 + "VALUES (?, ?, ?, ?)";
 
         try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setDate(1, new java.sql.Date(despacho.getFecha().getTime()));
+            ps.setDate(1, java.sql.Date.valueOf(despacho.getFecha()));
             ps.setString(2, despacho.getCliente().getRut());
             ps.setString(3, "");
             ps.setString(4, despacho.getEstado().name());
@@ -198,7 +198,7 @@ public class DespachoRepository {
     // Lee el despacho y los datos del cliente desde la fila devuelta por el JOIN.
     private Despacho mapearDespacho(ResultSet rs) throws SQLException {
         String numDespacho=rs.getString("num_despacho");
-        Date fecha=rs.getDate("fecha");
+        LocalDate fecha = rs.getDate("fecha").toLocalDate();
         String estadoTexto=rs.getString("estado");
 
         // exp: convierte el texto de la BD al enum, con PENDIENTE como respaldo.

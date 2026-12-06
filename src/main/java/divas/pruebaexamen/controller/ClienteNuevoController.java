@@ -2,7 +2,7 @@ package divas.pruebaexamen.controller;
 
 import divas.pruebaexamen.exception.ProductoDuplicadoException;
 import java.sql.SQLException;
-import divas.pruebaexamen.repository.ClienteRepository;;
+import divas.pruebaexamen.repository.ClienteRepository;
 import divas.pruebaexamen.modelo.Cliente;
 import divas.pruebaexamen.util.Alertas;
 import javafx.event.ActionEvent;

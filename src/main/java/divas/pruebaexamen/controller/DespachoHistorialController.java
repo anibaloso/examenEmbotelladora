@@ -7,18 +7,22 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.List;
 
 public class DespachoHistorialController {
 
 
-    // Componentes inyectados desde muestra-productos.fxml.
+    // Componentes inyectados desde historial-despachos.fxml.
     // Los fx:id del FXML deben coincidir con estos nombres para que JavaFX los conecte.
 
     @FXML private TableView<Despacho> tvHistorialDespachos;
@@ -78,6 +82,27 @@ public class DespachoHistorialController {
             Alertas.error("No se pudo cargar el historial: " + e.getMessage());
         }
     }
+
+    // exp: Carga el formulario de creación en el centro del dashboard.
+    @FXML
+    private void iniciarNuevoDespacho(ActionEvent event) {
+        Node origen = (Node) event.getSource();
+        if (!(origen.getScene().getRoot() instanceof BorderPane dashboard)) {
+            Alertas.error("Inicia el flujo de despacho desde el dashboard.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/divas/pruebaexamen/crear-despacho.fxml")
+            );
+            Parent formulario = loader.load();
+            dashboard.setCenter(formulario);
+        } catch (IOException e) {
+            Alertas.errorVista("Nuevo despacho", e);
+        }
+    }
+
     // Cierra la ventana actual del historial.
     // Obtiene el Stage desde el control que disparó el evento.
     @FXML

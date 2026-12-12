@@ -14,8 +14,8 @@ public class Despacho {
     private EstadoDespacho estado;
 
     public Despacho() {
-        // exp: todo despacho nuevo parte en PENDIENTE.
-        this.estado = EstadoDespacho.PENDIENTE;
+        // exp: todo despacho nuevo parte en INGRESADO.
+        this.estado = EstadoDespacho.INGRESADO;
     }
 
     public Despacho(String numeroDespacho, LocalDate fecha, Cliente cliente, List<DetalleDespacho> detalles, EstadoDespacho estado) {

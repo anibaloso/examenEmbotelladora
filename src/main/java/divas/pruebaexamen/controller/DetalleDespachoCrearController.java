@@ -26,44 +26,49 @@ import java.util.Locale;
 
 public class DetalleDespachoCrearController {
 
-    // exp: Ahora los combos guardan objetos completos para obtener número, código, precio y stock.
-    @FXML private ComboBox<Despacho> cbNumeroDespachos;
-    @FXML private ComboBox<Producto> cbCodigoProducto;
-    @FXML private TextField txtCantidad;
-
+    // exp: Ahora los combos guardan objetos completos para obtener número, código,
+    // precio y stock.
+    @FXML
+    private ComboBox<Despacho> cbNumeroDespachos;
+    @FXML
+    private ComboBox<Producto> cbCodigoProducto;
+    @FXML
+    private TextField txtCantidad;
 
     private final DespachoService despachoService = new DespachoService();
     private final ProductoService productoService = new ProductoService();
 
     @FXML
-    public void initialize(){
+    public void initialize() {
         cargarNumeroDespachos();
         cargarNombreProductos();
     }
 
-    private void cargarNumeroDespachos(){
+    private void cargarNumeroDespachos() {
         List<Despacho> despachos;
         try {
             despachos = despachoService.listarDespachos();
         } catch (RuntimeException e) {
-            // exp: avisa si la BD falla al cargar los despachos pendientes.
+            // exp: avisa si la BD falla al cargar los despachos
             Alertas.error("No se pudieron cargar los despachos.");
             cbNumeroDespachos.setItems(FXCollections.observableArrayList());
             return;
         }
 
-        List<Despacho> pendientes = new ArrayList<>();
+        List<Despacho> ingresados = new ArrayList<>();
 
-        // exp: Solo se pueden agregar productos a despachos que siguen PENDIENTES.
+        // exp: Solo se pueden agregar productos a despachos que siguen INGRESADOS.
         for (Despacho despacho : despachos) {
-            if (despacho.getEstado() == EstadoDespacho.PENDIENTE) {
-                pendientes.add(despacho);
+            if (despacho.getEstado() == EstadoDespacho.INGRESADO
+                    || despacho.getEstado() == EstadoDespacho.PENDIENTE) {
+                ingresados.add(despacho);
             }
         }
 
-        cbNumeroDespachos.setItems(FXCollections.observableArrayList(pendientes));
+        cbNumeroDespachos.setItems(FXCollections.observableArrayList(ingresados));
 
-        // exp: El cell factory y el button cell muestran un texto amigable sin perder el objeto Despacho.
+        // exp: El cell factory y el button cell muestran un texto amigable sin perder
+        // el objeto Despacho.
         cbNumeroDespachos.setCellFactory(lista -> new ListCell<Despacho>() {
             @Override
             protected void updateItem(Despacho despacho, boolean empty) {
@@ -81,7 +86,8 @@ public class DetalleDespachoCrearController {
         });
     }
 
-    // exp: Arma el texto visible del despacho usando su número y el nombre del cliente.
+    // exp: Arma el texto visible del despacho usando su número y el nombre del
+    // cliente.
     private String textoDespacho(Despacho despacho) {
         String numero = despacho.getNumeroDespacho() != null
                 ? despacho.getNumeroDespacho()
@@ -95,7 +101,7 @@ public class DetalleDespachoCrearController {
         return "N° " + numero + " - " + cliente;
     }
 
-    private void cargarNombreProductos(){
+    private void cargarNombreProductos() {
         List<Producto> productos;
         try {
             productos = productoService.listarProductos();
@@ -106,7 +112,8 @@ public class DetalleDespachoCrearController {
 
         cbCodigoProducto.setItems(FXCollections.observableArrayList(productos));
 
-        // exp: El combo muestra nombre, código y stock, pero conserva el Producto completo.
+        // exp: El combo muestra nombre, código y stock, pero conserva el Producto
+        // completo.
         cbCodigoProducto.setCellFactory(lista -> new ListCell<Producto>() {
             @Override
             protected void updateItem(Producto producto, boolean empty) {
@@ -124,7 +131,8 @@ public class DetalleDespachoCrearController {
         });
     }
 
-    // exp: Arma el texto visible del producto con los datos que se usarán al guardar el detalle.
+    // exp: Arma el texto visible del producto con los datos que se usarán al
+    // guardar el detalle.
     private String textoProducto(Producto producto) {
         NumberFormat pesos = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"));
         return producto.getNombre()
@@ -150,7 +158,7 @@ public class DetalleDespachoCrearController {
         Producto producto = cbCodigoProducto.getValue();
 
         if (despacho == null) {
-            Alertas.validacion("Selecciona un despacho pendiente.");
+            Alertas.validacion("Selecciona un despacho pendiente o ingresado.");
             return;
         }
 
@@ -178,10 +186,10 @@ public class DetalleDespachoCrearController {
             return;
         }
 
-        // exp: El detalle conserva el precio unitario calculado al momento de agregar el producto.
+        // exp: El detalle conserva el precio unitario calculado al momento de agregar
+        // el producto.
         DetalleDespacho detalle = new DetalleDespacho(
-                producto, cantidad, producto.calcularPrecio()
-        );
+                producto, cantidad, producto.calcularPrecio());
 
         boolean esPrimerProducto = despacho.getNumeroDespacho() == null;
 
@@ -212,7 +220,7 @@ public class DetalleDespachoCrearController {
     }
 
     @FXML
-    private void cancelar(ActionEvent event){
+    private void cancelar(ActionEvent event) {
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         stage.close();
     }

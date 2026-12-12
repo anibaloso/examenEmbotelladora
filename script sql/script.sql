@@ -39,8 +39,8 @@ CREATE TABLE despacho (
     fecha        DATE         NOT NULL,
     rut_cliente  VARCHAR(15)  NOT NULL,
     detalles     VARCHAR(200) NOT NULL DEFAULT '',
-    estado       ENUM('PENDIENTE', 'CONFIRMADO', 'CANCELADO')
-                               NOT NULL DEFAULT 'PENDIENTE',
+    estado       ENUM('INGRESADO','PENDIENTE', 'CONFIRMADO', 'CANCELADO')
+                               NOT NULL DEFAULT 'INGRESADO',
     PRIMARY KEY (num_despacho),
     CONSTRAINT fk_despacho_cliente
         FOREIGN KEY (rut_cliente) REFERENCES cliente(rut)

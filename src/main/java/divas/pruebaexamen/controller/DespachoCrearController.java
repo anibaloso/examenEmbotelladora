@@ -109,8 +109,8 @@ public class DespachoCrearController {
                 return;
             }
 
-            // exp: todo despacho nuevo se crea explícitamente en PENDIENTE.
-            EstadoDespacho estado = EstadoDespacho.PENDIENTE;
+            // exp: todo despacho nuevo se crea explícitamente en INGRESADO.
+            EstadoDespacho estado = EstadoDespacho.INGRESADO;
 
             Despacho despacho = new Despacho(
                     null,

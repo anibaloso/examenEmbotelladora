@@ -30,18 +30,26 @@ public class DespachoHistorialController {
 
     private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-
     // Componentes inyectados desde historial-despachos.fxml.
-    // Los fx:id del FXML deben coincidir con estos nombres para que JavaFX los conecte.
+    // Los fx:id del FXML deben coincidir con estos nombres para que JavaFX los
+    // conecte.
 
-    @FXML private TableView<Despacho> tvHistorialDespachos;
-    @FXML private TableColumn<Despacho, String> colNumeroDespacho;
-    @FXML private TableColumn<Despacho, String> colNombreCliente;
-    @FXML private TableColumn<Despacho, String> colFecha;
-    @FXML private TableColumn<Despacho, String> colEstado;
-    @FXML private Button btnAgregarDetalle;
-    @FXML private Button btnRevisarConfirmar;
-    @FXML private Button btnCancelarDespacho;
+    @FXML
+    private TableView<Despacho> tvHistorialDespachos;
+    @FXML
+    private TableColumn<Despacho, String> colNumeroDespacho;
+    @FXML
+    private TableColumn<Despacho, String> colNombreCliente;
+    @FXML
+    private TableColumn<Despacho, String> colFecha;
+    @FXML
+    private TableColumn<Despacho, String> colEstado;
+    @FXML
+    private Button btnAgregarDetalle;
+    @FXML
+    private Button btnRevisarConfirmar;
+    @FXML
+    private Button btnCancelarDespacho;
 
     private final DespachoService despachoService = new DespachoService();
 
@@ -51,8 +59,7 @@ public class DespachoHistorialController {
     @FXML
     public void initialize() {
         // Columnas
-        colNumeroDespacho.setCellValueFactory(cell ->
-                new SimpleStringProperty(cell.getValue().getNumeroDespacho()));
+        colNumeroDespacho.setCellValueFactory(cell -> new SimpleStringProperty(cell.getValue().getNumeroDespacho()));
 
         colNombreCliente.setCellValueFactory(cell -> {
             Despacho despacho = cell.getValue();
@@ -80,14 +87,15 @@ public class DespachoHistorialController {
             return new SimpleStringProperty(estado);
         });
         tvHistorialDespachos.getSelectionModel().selectedItemProperty().addListener(
-                (observable, anterior, seleccionado) -> actualizarAcciones(seleccionado)
-        );
+                (observable, anterior, seleccionado) -> actualizarAcciones(seleccionado));
         actualizarAcciones(null);
-        //Ejecuta el metodo cargarHistorial
+        // Ejecuta el metodo cargarHistorial
         cargarHistorial();
     }
+
     // Consulta los despachos en la BD y los carga en la TableView.
-    // FXCollections.observableArrayList permite que JavaFX muestre la lista en la tabla.
+    // FXCollections.observableArrayList permite que JavaFX muestre la lista en la
+    // tabla.
     private void cargarHistorial() {
         try {
             List<Despacho> despachos = despachoService.listarDespachos();
@@ -99,13 +107,16 @@ public class DespachoHistorialController {
         }
     }
 
-    // exp: Solo habilita acciones de edición para despachos pendientes seleccionados.
+    // exp: Solo habilita acciones de edición para despachos pendientes
+    // seleccionados.
     private void actualizarAcciones(Despacho despacho) {
-        boolean pendiente = despacho != null
-                && despacho.getEstado() == EstadoDespacho.PENDIENTE;
-        btnAgregarDetalle.setDisable(!pendiente);
-        btnRevisarConfirmar.setDisable(!pendiente);
-        btnCancelarDespacho.setDisable(!pendiente);
+        boolean editable = despacho != null
+                && (despacho.getEstado() == EstadoDespacho.INGRESADO
+                        || despacho.getEstado() == EstadoDespacho.PENDIENTE);
+
+        btnAgregarDetalle.setDisable(!editable);
+        btnRevisarConfirmar.setDisable(!editable);
+        btnCancelarDespacho.setDisable(!editable);
     }
 
     // exp: Abre el flujo de despacho en una ventana modal desde el historial.
@@ -113,8 +124,7 @@ public class DespachoHistorialController {
     private void iniciarNuevoDespacho(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/view/crear-despacho.fxml")
-            );
+                    getClass().getResource("/divas/pruebaexamen/view/crear-despacho.fxml"));
             Parent formulario = loader.load();
 
             Stage ventana = new Stage();
@@ -140,8 +150,7 @@ public class DespachoHistorialController {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/view/agregar-producto-despacho.fxml")
-            );
+                    getClass().getResource("/divas/pruebaexamen/view/agregar-producto-despacho.fxml"));
             Parent formulario = loader.load();
             DetalleDespachoCrearController controller = loader.getController();
             controller.setDespachoActual(despacho);
@@ -163,8 +172,7 @@ public class DespachoHistorialController {
 
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/divas/pruebaexamen/view/confirmar-despacho.fxml")
-            );
+                    getClass().getResource("/divas/pruebaexamen/view/confirmar-despacho.fxml"));
             Parent formulario = loader.load();
             DespachoConfirmarController controller = loader.getController();
             controller.seleccionarDespacho(despacho);
@@ -188,8 +196,7 @@ public class DespachoHistorialController {
         confirmacion.setHeaderText(null);
         confirmacion.setContentText(
                 "¿Cancelar el despacho N.º " + despacho.getNumeroDespacho()
-                        + " de " + nombreCliente(despacho) + "?"
-        );
+                        + " de " + nombreCliente(despacho) + "?");
         if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) {
             return;
         }
@@ -205,18 +212,23 @@ public class DespachoHistorialController {
         }
     }
 
-    private Despacho obtenerDespachoPendiente() {
-        Despacho despacho = tvHistorialDespachos.getSelectionModel().getSelectedItem();
-        if (despacho == null) {
-            Alertas.validacion("Selecciona un despacho de la tabla.");
-            return null;
-        }
-        if (despacho.getEstado() != EstadoDespacho.PENDIENTE) {
-            Alertas.advertencia("Solo se pueden modificar despachos pendientes.");
-            return null;
-        }
-        return despacho;
+   private Despacho obtenerDespachoPendiente() {
+    Despacho despacho = tvHistorialDespachos.getSelectionModel().getSelectedItem();
+
+    if (despacho == null) {
+        Alertas.validacion("Selecciona un despacho de la tabla.");
+        return null;
     }
+
+    if (despacho.getEstado() != EstadoDespacho.INGRESADO
+            && despacho.getEstado() != EstadoDespacho.PENDIENTE) {
+        Alertas.advertencia(
+                "Solo se pueden modificar despachos ingresados o pendientes.");
+        return null;
+    }
+
+    return despacho;
+}
 
     private void mostrarModal(Parent contenido, String titulo) {
         Stage ventana = new Stage();

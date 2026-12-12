@@ -65,8 +65,12 @@ public class DespachoService {
         if (despacho == null || detalle == null) {
             throw new DespachoInvalidoException("El despacho y su detalle son obligatorios.");
         }
-        if (despacho.getEstado() != EstadoDespacho.PENDIENTE) {
-            throw new DespachoInvalidoException("Solo se pueden modificar despachos pendientes.");
+EstadoDespacho estado = despacho.getEstado();
+
+        if (estado != EstadoDespacho.INGRESADO
+        && estado != EstadoDespacho.PENDIENTE) {
+            throw new DespachoInvalidoException(
+            "Solo se pueden modificar despachos ingresados o pendientes.");
         }
         if (detalle.getProducto() == null) {
             throw new DespachoInvalidoException("El detalle debe incluir un producto.");
